@@ -9,7 +9,7 @@ URL='https://nkuchenov-hash.github.io/etnika-website/site/' if LIVE else (ROOT/'
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for w,h in [(1920,1080),(2048,736),(1662,896),(1440,900),(1366,768),(2560,1080),(1024,768),(390,844)]:
-        page=browser.new_page(viewport={'width':w,'height':h})
+        page=browser.new_page(viewport={'width':w,'height':h},has_touch=w<=760,is_mobile=w<=760)
         for i in range(12 if LIVE else 1):
             page.goto(URL+(f'?build={BUILD}&run={os.getenv("GITHUB_RUN_ID","local")}&attempt={i}' if LIVE else ''),wait_until='load')
             if page.locator('meta[name="etnika-build"]').get_attribute('content')==BUILD:break
@@ -53,28 +53,39 @@ with sync_playwright() as p:
         page.mouse.move(0,0)
         page.wait_for_timeout(450)
         assert root.locator('.p27-mono').evaluate_all("a=>a.every(e=>getComputedStyle(e).opacity==='1')")
-        root.screenshot(path=str(OUT/f'etnika-process-final-{w}.png'))
         photo=root.locator('.p27-photo').nth(2)
         descriptions=root.locator('.p27-desc')
-        expected='0' if w>1100 else '1'
+        desktop_hover=page.evaluate("matchMedia('(min-width:1101px) and (any-pointer:fine),(min-width:1101px) and (pointer:none)').matches")
+        print('Pointer and idle opacity',w,desktop_hover,descriptions.evaluate_all("a=>a.map(e=>getComputedStyle(e).opacity)"),flush=True)
+        assert desktop_hover==(w>1100), 'Desktop and touch test context mismatch'
+        expected='0' if desktop_hover else '1'
         assert descriptions.evaluate_all("a=>a.map(e=>getComputedStyle(e).opacity)")==[expected]*5
+        root.screenshot(path=str(OUT/f'etnika-process-final-{w}.png'))
         height_before=root.evaluate("r=>r.getBoundingClientRect().height")
-        photo.hover();page.wait_for_timeout(480)
-        if w>1100:
-            assert descriptions.evaluate_all("a=>a.map(e=>getComputedStyle(e).opacity)")==['0','0','1','0','0']
-            assert photo.locator('img').evaluate_all("a=>a.every(e=>new DOMMatrix(getComputedStyle(e).transform).a>1.035)")
-            assert abs(root.evaluate("r=>r.getBoundingClientRect().height")-height_before)<1
+        if w>760:
+            photo.hover();page.wait_for_timeout(480)
+            if desktop_hover:
+                assert descriptions.evaluate_all("a=>a.map(e=>getComputedStyle(e).opacity)")==['0','0','1','0','0']
+                assert photo.locator('img').evaluate_all("a=>a.every(e=>new DOMMatrix(getComputedStyle(e).transform).a>1.035)")
+                assert abs(root.evaluate("r=>r.getBoundingClientRect().height")-height_before)<1
+            else:
+                assert descriptions.evaluate_all("a=>a.every(e=>getComputedStyle(e).opacity==='1')")
+            assert photo.locator('.p27-mono').evaluate("e=>getComputedStyle(e).opacity")=='0'
+            root.screenshot(path=str(OUT/f'etnika-process-final-hover-{w}.png'))
+            page.mouse.move(0,0);page.wait_for_timeout(480)
+            assert photo.locator('.p27-mono').evaluate("e=>getComputedStyle(e).opacity")=='1'
+            if desktop_hover:
+                assert descriptions.evaluate_all("a=>a.every(e=>getComputedStyle(e).opacity==='0')")
+                assert photo.locator('img').evaluate_all("a=>a.every(e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).a-1)<.001)")
+            photo.click();page.mouse.move(0,0)
         else:
-            assert descriptions.evaluate_all("a=>a.every(e=>getComputedStyle(e).opacity==='1')")
-        assert photo.locator('.p27-mono').evaluate("e=>getComputedStyle(e).opacity")=='0'
-        root.screenshot(path=str(OUT/f'etnika-process-final-hover-{w}.png'))
-        page.mouse.move(0,0);page.wait_for_timeout(480)
-        assert photo.locator('.p27-mono').evaluate("e=>getComputedStyle(e).opacity")=='1'
-        if w>1100:
-            assert descriptions.evaluate_all("a=>a.every(e=>getComputedStyle(e).opacity==='0')")
-            assert photo.locator('img').evaluate_all("a=>a.every(e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).a-1)<.001)")
-        photo.click();page.mouse.move(0,0);page.wait_for_timeout(480)
+            photo.tap()
+        page.wait_for_timeout(480)
         assert photo.get_attribute('aria-pressed')=='true'
+        assert photo.locator('.p27-mono').evaluate("e=>getComputedStyle(e).opacity")=='0'
+        if w<=760:
+            assert descriptions.evaluate_all("a=>a.every(e=>getComputedStyle(e).opacity==='1')")
+            root.screenshot(path=str(OUT/f'etnika-process-final-hover-{w}.png'))
         root.locator('.p27-title').first.click()
         root.locator('.epi-modal.open').wait_for(state='visible')
         page.keyboard.press('Escape')

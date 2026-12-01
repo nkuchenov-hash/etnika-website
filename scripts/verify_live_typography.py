@@ -22,7 +22,9 @@ def check(page,label):
         section=page.locator("#"+key)
         phrase=section.locator(".phrase")
         actual=" ".join(phrase.inner_text().split())
-        assert actual==expected,(key,actual)
+        assert actual.casefold()==expected.casefold(),(key,actual)
+        if key in ('p25','p26'):
+            assert actual==actual.upper(),(key,'Expected uppercase visual typography',actual)
         for img in section.locator("img").all():
             img.evaluate("async e=>{await e.decode()}")
             assert img.evaluate("e=>e.naturalWidth>0")

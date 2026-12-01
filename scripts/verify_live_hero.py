@@ -100,6 +100,8 @@ with sync_playwright() as pw:
         space.screenshot(path=str(OUT/f"etnika-live-space-{width}x{height}.png"))
         extra=page.locator('#etnika-extra')
         assert extra.locator('.ee-title').inner_text().strip()=="Дополнительные услуги"
+        assert extra.locator('.ee-title').evaluate("e=>getComputedStyle(e).textTransform")=="none"
+        assert extra.locator('.ee-title').evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")<=36
         assert extra.locator('.ee-item:visible').count()==3
         assert not extra.locator('.ee-gallery').is_visible()
         extra.screenshot(path=str(OUT/f"etnika-live-extras-{width}x{height}.png"))

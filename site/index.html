@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261201-december-revision-v4">
+<meta name="etnika-build" content="20261201-december-revision-v5">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -14235,10 +14235,10 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
  #etnika-review-flow #etnika-process-interactive .p27-title{white-space:nowrap}
 }
 /* V36: paired photo/caption interaction, stable editorial geometry. */
-@media(min-width:1101px) and (hover:hover) and (pointer:fine){
+@media(min-width:1101px) and (any-pointer:fine),(min-width:1101px) and (pointer:none){
  #etnika-process-interactive .p27-photo img{transform:scale(var(--p27-zoom,1));transform-origin:50% 50%;transition:transform 420ms cubic-bezier(.22,.65,.35,1)}
  #etnika-process-interactive .p27-photo .p27-mono{opacity:var(--p27-mono-opacity,1);transition:opacity 420ms cubic-bezier(.22,.65,.35,1),transform 420ms cubic-bezier(.22,.65,.35,1)}
- #etnika-process-interactive .p27-desc{opacity:var(--p27-desc-opacity,0);transform:translateY(var(--p27-desc-offset,8px));transition:opacity 280ms ease,transform 320ms cubic-bezier(.22,.65,.35,1)}
+ #etnika-review-flow #etnika-process-interactive .p27-desc{opacity:var(--p27-desc-opacity,0)!important;transform:translateY(var(--p27-desc-offset,8px));transition:opacity 280ms ease,transform 320ms cubic-bezier(.22,.65,.35,1)}
  #etnika-process-interactive :is(.p27-photo,.p27-step).is-active{--p27-zoom:1.045;--p27-mono-opacity:0;--p27-desc-opacity:1;--p27-desc-offset:0px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -14690,7 +14690,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
   // A single selection owns both the image and its caption. Hover previews
   // are temporary; a click pins the pair until a different step is entered.
   let activeId=null,pinned=false,activeSource=null;
-  const hoverMedia=window.matchMedia('(hover:hover) and (pointer:fine)');
+  const hoverMedia=window.matchMedia('(any-pointer:fine), (pointer:none)');
   function renderSelection(){
     grid.querySelectorAll('.p27-photo,.p27-step').forEach(el=>{
       const active=el.dataset.step===activeId;
@@ -16257,10 +16257,7 @@ host.dataset.initialized='true';})();
     </div>
 
     <div class="ee-copy">
-      <h2 class="ee-title">
-        Подчеркните образ
-        <span>деталями</span>
-      </h2>
+      <h2 class="ee-title">Дополнительные услуги</h2>
 
       <div class="ee-list">
         <div class="ee-item">
@@ -17328,19 +17325,17 @@ host.dataset.initialized='true';})();
 #etnika-space-photo .spf-inner-nav{position:absolute;z-index:5;right:18px;bottom:18px;display:flex;gap:8px}
 #etnika-space-photo .spf-inner-nav button{background:#fff;color:#161616;border:0;width:44px;height:44px;font:400 23px Forum,serif;cursor:pointer}
 #etnika-space-photo .spf-inner-nav button:disabled{opacity:.35}
-#etnika-review-flow #etnika-extra{height:auto!important;min-height:0!important;max-height:none!important;padding:26px 0 40px!important}
+#etnika-review-flow > section#etnika-extra{height:auto!important;min-height:0!important;max-height:none!important;padding:26px var(--et-u-edge) 40px!important}
 #etnika-review-flow #etnika-extra .ee-gallery{display:none!important}
-#etnika-review-flow #etnika-extra .ee-shell{display:block!important;height:auto!important;min-height:0!important}
+#etnika-review-flow #etnika-extra .ee-shell{display:block!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;width:100%!important}
 #etnika-review-flow #etnika-extra .ee-copy{width:100%!important;max-width:none!important;margin:0!important;display:block!important}
-#etnika-review-flow #etnika-extra .ee-title{font:400 clamp(24px,2.1vw,36px)/1.15 Forum,serif!important;margin:0 0 14px!important;text-transform:none!important}
+#etnika-review-flow #etnika-extra h2.ee-title{font:400 clamp(24px,2.1vw,36px)/1.15 Forum,serif!important;margin:0 0 14px!important;letter-spacing:normal!important;text-transform:none!important}
 #etnika-review-flow #etnika-extra .ee-list{display:block!important;max-width:760px}
 #etnika-review-flow #etnika-extra .ee-item{min-height:0!important;padding:12px 0!important}
 @media(min-width:1101px){#etnika-review-flow #etnika-block-02-final .etnika-about-left{gap:clamp(26px,3vw,48px)!important}#etnika-review-flow #etnika-block-02-final .etnika-about-mosaic{gap:clamp(16px,2vw,30px)!important}}
 @media(max-width:700px){#etnika-review-flow #etnika-space-photo .spf-main{height:clamp(340px,56svh,520px)!important}#etnika-space-photo .spf-inner-nav{right:12px;bottom:12px}}
 </style>
-<script id="etnika-dec01-final-order">
-(function(){const gift=document.getElementById('etnika-gift'),faq=document.getElementById('etnika-faq'),extra=document.getElementById('etnika-extra'),prices=document.getElementById('etnika-prices-clear');if(gift&&faq)gift.after(faq);if(prices&&extra)prices.after(extra);if(extra){const h=extra.querySelector('.ee-title');if(h)h.textContent='Дополнительные услуги';}})();
-</script>
+<!-- December ordering and subsection title are now defined in the canonical markup/bootstrap. -->
 <style id="etnika-dec01-blog-review">
 #etnika-review-flow > section#etnika-stories[data-gallery="goals-20261201"] .story-card[data-format="blog"] img{transform:scale(1.48)!important;transform-origin:60% 90%!important}
 #etnika-review-flow > section#etnika-stories[data-gallery="goals-20261201"] .story-card[data-format="blog"]:is(:hover,:focus-visible) img{transform:scale(1.52)!important}

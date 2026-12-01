@@ -5,7 +5,7 @@ import re
 import sys
 import time
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, Error as PlaywrightError
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports"
@@ -26,9 +26,17 @@ def number(value):
 def get_build(page):
     for attempt in range(12 if LIVE else 1):
         url = BASE + (f"?build={BUILD}&pricing={os.getenv('GITHUB_RUN_ID','local')}&attempt={attempt}" if LIVE else "")
-        response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
-        if page.locator('meta[name="etnika-build"]').get_attribute("content") == BUILD:
-            return
+        try:
+            response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_load_state("load", timeout=45000)
+            if page.locator('meta[name="etnika-build"]').get_attribute("content") == BUILD:
+                page.wait_for_function("() => !!document.querySelector('#etnika-review-flow > #etnika-prices-clear #etnika-tariff-host[data-initialized=true]')", timeout=15000)
+                page.evaluate("() => document.fonts.ready")
+                return
+        except PlaywrightError as error:
+            print(f"Navigation attempt {attempt+1}: {error}",flush=True)
+            if not LIVE:
+                raise
         time.sleep(3)
     raise AssertionError("Wrong deployed build")
 
@@ -42,7 +50,6 @@ with sync_playwright() as pw:
         section = page.locator('#etnika-prices-clear[data-tariff-build="anna-v24"]')
         host = section.locator('#etnika-tariff-host[data-initialized="true"]')
         host.wait_for(timeout=15000)
-        page.evaluate("() => document.fonts.ready")
         section.scroll_into_view_if_needed()
         assert host.locator("#base-panel").is_visible()
         assert not host.locator(".format-switch").is_visible(), "Thematic sets must not be offered"
