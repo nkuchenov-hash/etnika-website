@@ -70,9 +70,11 @@ jobs:
           assert '#etnika-faq{\n  --paper:#f3f0eb !important;' in canonical, 'Before visit background mismatch'
           ids=('etnika-hero','etnika-stories','etnika-space-photo','etnika-studio-features','etnika-block-02-final','etnika-process-interactive','etnika-faq','etnika-prices-clear','etnika-extra','etnika-faq-tariffs','etnika-gift','etnika-contacts-source')
           assert all('id="'+v+'"' in canonical for v in ids), 'Canonical site content lost'
-          assert 'assets/etnika-portrait-dark.jpg' in canonical, 'Site photo missing'
-          for asset in ('etnika-portrait-beige.jpg','etnika-portrait-dark.jpg','etnika-portrait-etnika.jpg','etnika-bw-portrait.jpg','etnika-bw-guest.jpg','etnika-studio.jpg'):
-            assert pathlib.Path('site/assets/'+asset).is_file(), 'Photo asset missing: '+asset
+          assets=set(re.findall(r"assets/[A-Za-z0-9._/-]+?\.(?:webp|jpe?g|png|gif|svg|ttf|woff2|mp4)(?=[\s\"'`?);,<>]|$)",canonical,re.I))
+          assert len(assets)>=50, 'Unexpectedly few canonical assets'
+          for asset in assets:
+            assert pathlib.Path('site',asset).is_file(), 'Referenced asset missing: '+asset
+          assert all('assets/portfolio/goals-20261201/'+name+'.jpg' in assets for name in ('individual','date','kids','pregnancy','marketplace','blog','family','business')), 'Approved eight-photo gallery missing'
           html=pathlib.Path('index.html').read_text(encoding='utf-8')
           js=html.rsplit('<script>',1)[1].split('</script>',1)[0]
           assert 'data/state.json?' in js, 'Dashboard must read GitHub statuses'

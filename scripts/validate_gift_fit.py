@@ -205,8 +205,10 @@ with sync_playwright() as pw:
             el => el.id)""")
         assert sequence.index("etnika-faq-tariffs")+1 == sequence.index("etnika-gift"), (
             f"{label}: gift must be immediately after tariffs FAQ: {sequence}")
-        assert sequence.index("etnika-gift")+1 == sequence.index("etnika-reviews"), (
-            f"{label}: reviews must follow gift, not replace it: {sequence}")
+        assert sequence.index("etnika-gift")+1 == sequence.index("etnika-faq"), (
+            f"{label}: Before Visit FAQ must follow gift: {sequence}")
+        assert sequence.index("etnika-faq")+1 == sequence.index("etnika-reviews"), (
+            f"{label}: reviews must follow Before Visit FAQ: {sequence}")
         assert v["section"]["height"]>=min(400,visible_height-2), (
             f"{label}: gift visually collapsed, scrolling will skip it: {v}")
         page.screenshot(path=str(REPORTS/f"etnika-gift-{label}.png"),

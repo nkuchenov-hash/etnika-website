@@ -49,17 +49,17 @@ with sync_playwright() as pw:
         path=REPORTS/f'etnika-stories-cta-{w}x{h}.png'
         page.screenshot(path=str(path),full_page=False)
         print(f"STORIES {w}x{h}: {v}",flush=True)
-        assert v['cards']==14,f"{w}x{h}: missing photo cards: {v}"
+        assert v['cards']==8,f"{w}x{h}: missing photo cards: {v}"
         assert v['grid']['bottom']<=v['cta']['top']-8,f"{w}x{h}: CTA overlaps photo grid: {v}"
         assert v['cta']['bottom']+v['padding']<=v['section']['bottom']+3,f"{w}x{h}: CTA overflows the section: {v}"
         assert v['next']['top']>=v['section']['bottom']-3,f"{w}x{h}: next block overlaps gallery: {v}"
         assert v['delta']>=65,f"{w}x{h}: adding CTA does not increase gallery section height enough: {v}"
         assert 'n1268189.yclients.com' in v['link'],f"{w}x{h}: booking link changed: {v}"
         cards=page.locator('#etnika-stories .story-card')
-        expected_cols=7 if w>1100 else 4 if w>650 else 2
+        expected_cols=4 if w>650 else 2
         cols=page.locator('#etnika-stories .stories-grid').evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")
         assert cols==expected_cols, f"{w}x{h}: unexpected number of columns {cols}"
-        assert cards.count()==14
+        assert cards.count()==8
         for card in cards.all():
             image=card.locator('img')
             src=image.get_attribute('src')
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
             card.evaluate("(e) => e.click()")
             modal=page.locator('#etnika-stories-gallery')
             assert modal.get_attribute('aria-hidden')=='false', f"Viewer did not open: {src}"
-            assert modal.locator('.gallery-main').get_attribute('src')==src, f"Wrong image: {src}"
+            assert modal.locator('.gallery-main').get_attribute('src')==card.get_attribute('href'), f"Wrong full-quality gallery image: {src}"
             page.keyboard.press('Escape')
             assert modal.get_attribute('aria-hidden')=='true'
         page.close()

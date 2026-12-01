@@ -8,6 +8,7 @@ on:
       - 'site/**'
       - 'scripts/verify_live_*.py'
       - 'scripts/validate_*.py'
+      - 'scripts/prepare_december_assets.py'
       - 'data/**'
       - 'docs/**'
       - 'index.html'
@@ -35,6 +36,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install image preparation dependency
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+
       - name: Prepare static site
         run: |
           set -eu
@@ -47,6 +51,8 @@ jobs:
           cp site/etnika-map.css site/etnika-map.js _site/site/
           cp site/prices-v3.css site/prices-v3.js _site/site/
           cp -R site/assets _site/site/
+          python3 scripts/prepare_december_assets.py --source site --target _site/site
+          test -s _site/site/assets/december-display-manifest.json
           test -s _site/site/prices-v3.css
           test -s _site/site/prices-v3.js
           cp -R data docs _site/

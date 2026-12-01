@@ -5,7 +5,7 @@ import re
 import sys
 import time
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, Error as PlaywrightError
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports"
@@ -20,9 +20,18 @@ STUDIO = [("0",3,"december-hall-mirror.jpg"),("1",3,"light-wide.webp"),("2",2,"d
 def open_page(page):
     for attempt in range(12 if LIVE else 1):
         url = BASE + (f"?build={BUILD}&hero={os.getenv('GITHUB_RUN_ID','local')}&attempt={attempt}" if LIVE else "")
-        page.goto(url,wait_until="domcontentloaded",timeout=45000)
-        if page.locator('meta[name="etnika-build"]').get_attribute("content")==BUILD:
-            return
+        try:
+            page.goto(url,wait_until="domcontentloaded",timeout=45000)
+            page.wait_for_load_state("load",timeout=45000)
+            if page.locator('meta[name="etnika-build"]').get_attribute("content")==BUILD:
+                page.wait_for_function("() => document.querySelectorAll('#etnika-review-flow > section').length >= 12")
+                page.evaluate("() => document.fonts.ready")
+                page.wait_for_timeout(400)
+                return
+        except PlaywrightError as error:
+            print(f"Navigation attempt {attempt+1}: {error}",flush=True)
+            if not LIVE:
+                raise
         time.sleep(3)
     raise AssertionError("Wrong published build")
 
@@ -37,9 +46,6 @@ with sync_playwright() as pw:
         errors=[]
         page.on("pageerror",lambda e: errors.append(str(e)))
         open_page(page)
-        page.wait_for_function("() => document.querySelectorAll('#etnika-review-flow > section').length >= 12")
-        page.evaluate("() => document.fonts.ready")
-        page.wait_for_timeout(400)
         metrics=page.evaluate("""() => {
           const flow=document.getElementById('etnika-review-flow');
           const h=document.getElementById('etnika-hero'), r=h.getBoundingClientRect();
