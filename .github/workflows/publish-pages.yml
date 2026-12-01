@@ -6,8 +6,8 @@ on:
     # Rebuild Pages only when deployed content or this workflow changes.
     paths:
       - 'site/**'
-      - 'scripts/verify_live_hero.py'
-      - 'scripts/verify_live_contacts.py'
+      - 'scripts/verify_live_*.py'
+      - 'scripts/validate_*.py'
       - 'data/**'
       - 'docs/**'
       - 'index.html'
@@ -43,6 +43,7 @@ jobs:
           cp site/index.html _site/site/index.html
           cp site/tariffs-draft.html _site/site/tariffs-draft.html
           cp site/stories-variants.html _site/site/stories-variants.html
+          cp site/typography-preview.html _site/site/typography-preview.html
           cp site/etnika-map.css site/etnika-map.js _site/site/
           cp site/prices-v3.css site/prices-v3.js _site/site/
           cp -R site/assets _site/site/
@@ -57,7 +58,9 @@ jobs:
           grep -q 'noindex,nofollow' _site/site/tariffs-draft.html
           test -s _site/site/stories-variants.html
           grep -q 'noindex,nofollow' _site/site/stories-variants.html
-          test "$(find _site/site -maxdepth 1 -name '*.html' | wc -l)" -eq 3
+          test -s _site/site/typography-preview.html
+          grep -q 'noindex,nofollow' _site/site/typography-preview.html
+          test "$(find _site/site -maxdepth 1 -name '*.html' | wc -l)" -eq 4
           echo 'Prepared canonical ETNIKA site and isolated tariff draft'
 
       - name: Configure Pages
@@ -81,7 +84,7 @@ jobs:
     name: Verify published site (non-blocking)
     needs: deploy
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -114,6 +117,10 @@ jobs:
           name: etnika-live-about
           path: reports/etnika-about-reference-*
           if-no-files-found: ignore
+
+      - name: Verify isolated December typography preview
+        if: always()
+        run: python3 scripts/verify_live_typography.py
 
       - name: Verify published final process block
         if: always()
@@ -148,5 +155,9 @@ jobs:
             reports/etnika-live-first-screen-*.png
             reports/etnika-live-prices-*.png
             reports/etnika-live-contacts-*.png
+            reports/etnika-live-stories-*.png
+            reports/etnika-live-space-*.png
+            reports/etnika-live-extras-*.png
+            reports/etnika-live-typography-*.png
           if-no-files-found: ignore
 
