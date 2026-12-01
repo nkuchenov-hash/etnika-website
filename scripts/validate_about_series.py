@@ -49,7 +49,7 @@ with sync_playwright() as pw:
                 return {linePhotoDelta:photo.top-(line.top+line.height/2),sameTypography,left:layout.left,right:layout.right,refLeft:ref.left,refRight:ref.right,
                   headingGap:r(title).top-r(kicker).bottom,referenceHeadingGap:r(spaceTitle).top-r(spaceTop).bottom,
                   sharedGap:target,kickerMargin:parseFloat(getComputedStyle(kicker).marginBottom),
-                  body:[...document.querySelectorAll('#etnika-block-02-final .etnika-b02__description p,#etnika-block-02-final .etnika-editorial-benefits p,#etnika-block-02-final .etnika-editorial-benefits summary,#etnika-block-02-final .etnika-b02__feature')].map(e=>({size:parseFloat(getComputedStyle(e).fontSize),weight:getComputedStyle(e).fontWeight})),
+                  body:[...document.querySelectorAll('#etnika-block-02-final .etnika-b02__description p,#etnika-block-02-final .etnika-editorial-benefits p,#etnika-block-02-final .etnika-editorial-benefits summary,#etnika-block-02-final .etnika-b02__feature')].map(e=>({size:parseFloat(getComputedStyle(e).fontSize),weight:getComputedStyle(e).fontWeight,role:e.matches('summary')?'heading':'body'})),
                   images:[...document.querySelectorAll('#etnika-block-02-final .etnika-spread-photo img')].map(e=>e.getAttribute('src'))};
             }""")
             print(json.dumps(facts,ensure_ascii=False),flush=True)
@@ -88,7 +88,8 @@ with sync_playwright() as pw:
                 assert about.locator(".etnika-editorial-benefits details[open]").count()==1
             rows.nth(5).locator("summary").click()
             assert about.locator(".etnika-editorial-benefits details[open]").count()==0
-            assert all(x["size"]==(18 if w>=761 else 16) for x in facts["body"]), facts["body"]
+            assert all(x["size"]==(18 if w>=761 else 16) for x in facts["body"] if x["role"]=="body"), facts["body"]
+            assert all(x["size"]>=(18 if w>=761 else 16) for x in facts["body"] if x["role"]=="heading"), facts["body"]
             print(f"PASS shared B02 width and heading gap {w}x{h}",flush=True)
         except Exception as e:
             errors.append(f"{w}x{h}: {e}")

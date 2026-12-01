@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261201-december-revision-v2">
+<meta name="etnika-build" content="20261201-december-revision-v3">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15261,8 +15261,8 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
 
     <div class="spf-gallery">
       <div class="spf-main" tabindex="0" aria-label="Главная фотография пространства студии">
-        <img class="spf-img spf-main-img" src="assets/studio/studio-red.webp" alt="Пространство студии ЭТНИКА">
-        <div class="spf-counter">01 / 03</div><div class="spf-inner-nav" role="group" aria-label="Фотографии категории"><button type="button" class="spf-prev" aria-label="Предыдущая фотография">←</button><button type="button" class="spf-next" aria-label="Следующая фотография">→</button></div>
+        <img class="spf-img spf-main-img" src="assets/studio/december-hall-mirror.jpg" alt="Пространство студии ЭТНИКА">
+        <div class="spf-counter" aria-live="polite">01 / 03</div><div class="spf-inner-nav" role="group" aria-label="Фотографии категории"><button type="button" class="spf-prev" aria-label="Предыдущая фотография">←</button><button type="button" class="spf-next" aria-label="Следующая фотография">→</button></div>
         <div class="spf-label">
           <h3 class="spf-label-title spf-main-title">Зал 46 м²</h3>
           <div class="spf-label-sub spf-main-sub">Самый большой автопортретный зал ЭТНИКА рассчитан на компанию до 8 человек.</div>
@@ -15332,7 +15332,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
       {
         "title": "Зал 46 м²",
         "sub": "Просторная съёмочная зона ЭТНИКА: фон, оборудование и пространство для свободных ракурсов.",
-        "image": "assets/studio/studio-red.webp"
+        "image": "assets/studio/december-hall-mirror.jpg"
       },
       {
         "title": "Съёмочная зона с фоном",
@@ -15372,7 +15372,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
       {
         "title": "Лаунж-зона с диваном",
         "sub": "Отдельное место, где можно подготовиться к съёмке или сделать паузу. Для гостей предусмотрены чай, кофе и вода.",
-        "image": "assets/studio/lounge-sofa.webp"
+        "image": "assets/studio/december-hall-lounge.jpg"
       },
       {
         "title": "Зона отдыха",
@@ -15466,6 +15466,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
 
     tabs.forEach(function(tab, idx){
       tab.classList.toggle('is-active', idx === sectionIndex);
+      tab.setAttribute('aria-pressed',String(idx === sectionIndex));
     });
   }
 
@@ -17345,7 +17346,7 @@ host.dataset.initialized='true';})();
 #etnika-review-flow > section#etnika-stories[data-gallery="goals-20261201"] .story-card[data-format="blog"]:is(:hover,:focus-visible) img{transform:scale(1.52)!important}
 #etnika-review-photo-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:12px;background:#171717;color:#fff;border:0;width:min(94vw,1100px);max-width:94vw;max-height:94dvh;overflow:auto;z-index:2147483647}
 #etnika-review-photo-dialog::backdrop{background:rgba(0,0,0,.84)}
-#etnika-review-photo-dialog .erpd-head{display:flex;justify-content:space-between;align-items:center;padding:0 6px 10px;gap:12px;font:400 14px Geologica,Arial,sans-serif}
+#etnika-review-photo-dialog .erpd-head{display:flex;justify-content:space-between;align-items:center;padding:0 6px 10px;gap:12px;font:400 var(--etnika-body-size,18px) Geologica,Arial,sans-serif}
 #etnika-review-photo-dialog button{width:44px;height:44px;border:1px solid #888;background:transparent;color:#fff;font-size:23px;cursor:pointer}
 #etnika-review-photo-dialog button[hidden]{display:none}
 #etnika-review-photo-dialog .erpd-stage{display:flex;justify-content:center;align-items:center;gap:8px;min-width:0}

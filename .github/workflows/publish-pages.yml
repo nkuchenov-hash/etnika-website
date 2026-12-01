@@ -116,6 +116,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Verify published final process block
+        if: always()
         run: python3 scripts/validate_process_final.py --live
 
       - name: Upload final process screenshots
@@ -127,12 +128,15 @@ jobs:
           if-no-files-found: ignore
 
       - name: Verify live contacts spacing and removed schematic caption
+        if: always()
         run: python3 scripts/verify_live_contacts.py
 
       - name: Verify published pricing composition, navigation and tariff interactions
+        if: always()
         run: python3 scripts/verify_live_prices.py
 
       - name: Verify the published first screen on desktop and mobile
+        if: always()
         run: python3 scripts/verify_live_hero.py
 
       - name: Upload actual published-site screenshots
