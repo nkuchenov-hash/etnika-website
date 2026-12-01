@@ -1,80 +1,88 @@
 #!/usr/bin/env python3
-"""Verify the integrated V24 tariff block on the published main site."""
+"""Verify December base-only tariffs; archived sets must remain inaccessible."""
 import os
+import re
+import sys
+import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-BASE = "https://nkuchenov-hash.github.io/etnika-website/site/"
-SHA = os.environ.get("GITHUB_SHA", "manual")[:12]
-OUT = Path("reports")
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "reports"
 OUT.mkdir(exist_ok=True)
+LIVE = "--local" not in sys.argv
+BUILD = re.search(r'<meta name="etnika-build" content="([^"]+)"', (ROOT / "site/index.html").read_text()).group(1)
+BASE = "https://nkuchenov-hash.github.io/etnika-website/site/" if LIVE else (ROOT / "site/index.html").as_uri()
 BOOKING = "https://n1268189.yclients.com/"
+MATRIX = {
+    "Белый": {"weekday": (5000, 9000), "weekend": (6000, 11000)},
+    "Красный": {"weekday": (6000, 11000), "weekend": (7000, 12000)},
+    "Чёрный": {"weekday": (6000, 11000), "weekend": (7000, 12000)},
+    "Бежевый": {"weekday": (6000, 11000), "weekend": (7000, 12000)},
+}
+def number(value):
+    return int("".join(c for c in value if c.isdigit()))
 
-def number(text):
-    return int("".join(c for c in text if c.isdigit()))
+def get_build(page):
+    for attempt in range(12 if LIVE else 1):
+        url = BASE + (f"?build={BUILD}&pricing={os.getenv('GITHUB_RUN_ID','local')}&attempt={attempt}" if LIVE else "")
+        response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        if page.locator('meta[name="etnika-build"]').get_attribute("content") == BUILD:
+            return
+        time.sleep(3)
+    raise AssertionError("Wrong deployed build")
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True)
-    for width, height in ((1920,1080),(1366,768),(1200,800),(390,844)):
+    for width, height in ((1920,1080),(1366,768),(1200,800),(768,1024),(390,844),(360,800)):
         page = browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.goto(BASE + "?pricing-check=" + SHA,wait_until="domcontentloaded",timeout=50000)
+        get_build(page)
         section = page.locator('#etnika-prices-clear[data-tariff-build="anna-v24"]')
         host = section.locator('#etnika-tariff-host[data-initialized="true"]')
         host.wait_for(timeout=15000)
         page.evaluate("() => document.fonts.ready")
-        page.evaluate("""() => {
-          const e=document.getElementById('etnika-prices-clear');
-          const h=document.getElementById('etnika-site-header');
-          window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(h?h.getBoundingClientRect().height:0),behavior:'instant'});
-        }""")
-        page.wait_for_timeout(350)
-        assert host.locator('[data-set-choice]').count()==7
-        assert number(host.locator('#set-total').inner_text())==3500
-        assert host.locator('#set-book').get_attribute('href')==BOOKING
-        assert page.evaluate("document.documentElement.scrollWidth") <= width+2
+        section.scroll_into_view_if_needed()
+        assert host.locator("#base-panel").is_visible()
+        assert not host.locator(".format-switch").is_visible(), "Thematic sets must not be offered"
+        assert not host.locator("#set-panel").is_visible()
+        assert host.locator("[data-bg]:visible").count() == 4
+        assert host.locator("[data-min]:visible").count() == 2
+        assert host.locator("[data-day]:visible").count() == 2
+        assert number(host.locator("#total").inner_text()) == 6000, "Default: red, weekday, 45 min"
+        assert host.locator('#book').get_attribute('href') == BOOKING
+        for img in host.locator('#base-panel img').all():
+            img.evaluate("async e=>{e.loading='eager';await e.decode()}")
+            assert img.evaluate("e=>e.complete && e.naturalWidth>0"), "Unloaded tariff photo"
+        initial = host.locator('#book').bounding_box()
+        for background, days in MATRIX.items():
+            host.locator(f'[data-bg="{background}"]').click()
+            assert host.locator('[data-bg][aria-pressed="true"]').count() == 1
+            assert host.locator('#selected-bg').inner_text() == background + " фон"
+            assert host.locator('#bg-ideas').inner_text().startswith("Подойдёт для:")
+            for day, expected in days.items():
+                host.locator(f'[data-day="{day}"]').click()
+                assert host.locator('[data-day][aria-pressed="true"]').count() == 1
+                for index, minutes in enumerate(("45","90")):
+                    host.locator(f'[data-min="{minutes}"]').click()
+                    assert host.locator('[data-min][aria-pressed="true"]').count() == 1
+                    assert number(host.locator('#total').inner_text()) == expected[index], (background,day,minutes)
+                    assert number(host.locator(f'[data-min="{minutes}"] .price').inner_text()) == expected[index]
+                    assert f"{minutes} минут" in host.locator('#selected-bg-meta').inner_text()
+                    assert ("до 4 человек" if minutes=="45" else "до 6 человек") in host.locator('#selected-bg-meta').inner_text()
+                    assert not host.locator('#set-panel').is_visible()
+                    assert host.locator('#book').get_attribute('href') == BOOKING
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), "Page overflows viewport"
         page.screenshot(path=str(OUT/f"etnika-live-prices-{width}x{height}.png"))
         section.screenshot(path=str(OUT/f"etnika-live-prices-section-{width}x{height}.png"))
-        def geometry():
-            return host.evaluate("""e=>{
-              const r=e.shadowRoot,p=r.querySelector('.stage:not([hidden])'),b=p.querySelector('.order a').getBoundingClientRect(),
-                h=e.getBoundingClientRect(),t=r.querySelector('.tariff-title').getBoundingClientRect();
-              return {left:b.left,width:b.width,top:b.top-h.top,titleLeft:t.left};
-            }""")
-        first = geometry()
-        host.locator('[data-format="base"]').click()
-        page.wait_for_timeout(200)
-        second = geometry()
-        assert abs(first["titleLeft"]-second["titleLeft"])<=2, (first,second)
-        if width>1000:
-            assert abs(first["left"]-second["left"])<=2 and abs(first["width"]-second["width"])<=2, (first,second)
-            assert abs(first["top"]-second["top"])<=3, (first,second)
-        assert host.locator('[data-bg]').count()==4
-        host.locator('[data-bg="Белый"]').click()
-        assert number(host.locator('#total').inner_text())==5000
-        host.locator('[data-min="90"]').click()
-        assert number(host.locator('#total').inner_text())==9000
-        host.locator('[data-day="weekend"]').click()
-        assert number(host.locator('#total').inner_text())==11000
-        assert "90 минут" in host.locator('#selected-bg-meta').inner_text()
-        assert host.locator('#book').get_attribute('href')==BOOKING
-        for img in host.locator('#base-panel img').all():
-            img.evaluate("e=>e.decode()")
-            assert img.evaluate("e=>e.complete && e.naturalWidth>0")
-        section.screenshot(path=str(OUT/f"etnika-live-prices-background-{width}x{height}.png"))
-        host.locator('#base-panel details summary').click()
-        assert host.locator('#base-panel details').get_attribute('open') is not None
-        assert host.locator('#base-panel details li').count()==13
-        host.locator('#base-panel details summary').click()
-        host.locator('[data-format="set"]').click()
-        assert number(host.locator('#set-total').inner_text())==4200
-        host.locator('[data-set-choice="5"]').click()
-        assert number(host.locator('#set-total').inner_text())==20000
-        host.locator('#set-panel details summary').click()
-        assert host.locator('#set-panel details').get_attribute('open') is not None
-        assert host.locator('#set-panel details li').count()>0
+        details=host.locator('#base-panel details')
+        details.locator("summary").click()
+        assert details.get_attribute("open") is not None
+        assert details.locator("li").count()==13
+        details.locator("summary").click()
+        assert details.get_attribute("open") is None
         assert not errors, errors
-        print(f"{width}x{height}: tariff formats, pricing, booking, inclusions and geometry passed",flush=True)
+        print(f"PASS {width}x{height}: 16 price combinations, background photos, booking URL, inclusions, archived sets hidden",flush=True)
         page.close()
     browser.close()
