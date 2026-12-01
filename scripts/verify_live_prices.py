@@ -55,6 +55,9 @@ with sync_playwright() as pw:
         assert not host.locator(".format-switch").is_visible(), "Thematic sets must not be offered"
         assert not host.locator("#set-panel").is_visible()
         assert host.locator("[data-bg]:visible").count() == 4
+        if width<=700:
+            boxes=host.locator("[data-bg]:visible").evaluate_all("a=>a.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})")
+            assert len({round(b["y"]) for b in boxes})==1 and all(b["w"]>=65 and b["h"]>=44 for b in boxes),boxes
         assert host.locator("[data-min]:visible").count() == 2
         assert host.locator("[data-day]:visible").count() == 2
         assert number(host.locator("#total").inner_text()) == 6000, "Default: red, weekday, 45 min"

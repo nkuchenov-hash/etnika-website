@@ -15,7 +15,7 @@ BUILD = re.search(r'<meta name="etnika-build" content="([^"]+)"',(ROOT/"site/ind
 BASE = "https://nkuchenov-hash.github.io/etnika-website/site/" if LIVE else (ROOT/"site/index.html").as_uri()
 ORDER = ["etnika-hero","etnika-block-02-final","etnika-space-photo","etnika-stories","etnika-process-interactive","etnika-prices-clear","etnika-extra","etnika-faq-tariffs","etnika-gift","etnika-faq","etnika-reviews","etnika-contacts-source"]
 BOOKING = "https://n1268189.yclients.com/"
-STUDIO = [("0",3,"december-hall-mirror.jpg"),("1",3,"light-wide.webp"),("2",2,"december-hall-lounge.jpg"),("3",3,"props-shelf.webp"),("4",2,"mirror-studio.webp")]
+STUDIO = [("0",4,"december-hall-mirror.jpg"),("1",3,"light-wide.webp"),("2",2,"december-hall-lounge.jpg"),("3",3,"props-shelf.webp"),("4",2,"mirror-studio.webp")]
 
 def open_page(page):
     for attempt in range(12 if LIVE else 1):
@@ -103,6 +103,15 @@ with sync_playwright() as pw:
             space.locator('.spf-prev').click()
             assert photo.get_attribute('src')==paths[-1],(index,paths)
         space.locator('.spf-tab[data-index="0"]').click()
+        assert space.locator('.spf-main-img').evaluate("e=>getComputedStyle(e).objectFit")=="contain"
+        geometry=space.evaluate("""e=>{const r=s=>e.querySelector(s).getBoundingClientRect();const photo=r('.spf-photo-frame'), label=r('.spf-label'),bar=r('.spf-toolbar'),nav=r('.spf-nav');return {photoBottom:photo.bottom,labelTop:label.top,labelBottom:label.bottom,toolbarTop:bar.top,toolbarBottom:bar.bottom,navTop:nav.top,navWidth:nav.width,navScroll:e.querySelector('.spf-nav').scrollWidth,tabBoxes:[...e.querySelectorAll('.spf-tab')].map(t=>({x:t.getBoundingClientRect().left,right:t.getBoundingClientRect().right,w:t.getBoundingClientRect().width,h:t.getBoundingClientRect().height,sw:t.scrollWidth,cw:t.clientWidth}))}}""")
+        assert geometry['labelTop']>=geometry['photoBottom']-1 and geometry['toolbarTop']>=geometry['photoBottom']-1,geometry
+        assert geometry['navTop']>=max(geometry['toolbarBottom'],geometry['labelBottom'])-1,geometry
+        assert geometry['navScroll']<=geometry['navWidth']+2,geometry
+        assert all(t['x']>=-1 and t['right']<=width+1 and t['sw']<=t['cw']+2 and t['h']>=44 for t in geometry['tabBoxes']),geometry
+        if width<=700:
+            assert geometry['toolbarBottom']<=geometry['labelTop']+1,geometry
+        assert page.evaluate("document.getElementById('etnika-review-flow').nextElementSibling?.id==='etnika-site-footer'")
         space.screenshot(path=str(OUT/f"etnika-live-space-{width}x{height}.png"))
         extra=page.locator('#etnika-extra')
         assert extra.locator('.ee-title').inner_text().strip()=="Дополнительные услуги"
@@ -118,6 +127,6 @@ with sync_playwright() as pw:
         assert overlap<=2,overlap
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),"Horizontal overflow"
         assert not errors,errors
-        print(f"PASS {width}x{height}: static hero, ordered sections, eight gallery photos, all 13 studio photographs, compact extras, process and viewport",flush=True)
+        print(f"PASS {width}x{height}: static hero, ordered sections, eight gallery photos, all 14 studio photographs, compact extras, process and viewport",flush=True)
         page.close()
     browser.close()

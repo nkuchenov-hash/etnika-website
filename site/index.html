@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261201-december-revision-v6">
+<meta name="etnika-build" content="20261201-december-revision-v7">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15261,11 +15261,13 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
 
     <div class="spf-gallery">
       <div class="spf-main" tabindex="0" aria-label="Главная фотография пространства студии">
-        <img class="spf-img spf-main-img" src="assets/studio/december-hall-mirror.jpg" alt="Пространство студии ЭТНИКА">
-        <div class="spf-counter" aria-live="polite">01 / 03</div><div class="spf-inner-nav" role="group" aria-label="Фотографии категории"><button type="button" class="spf-prev" aria-label="Предыдущая фотография">←</button><button type="button" class="spf-next" aria-label="Следующая фотография">→</button></div>
-        <div class="spf-label">
-          <h3 class="spf-label-title spf-main-title">Зал 46 м²</h3>
-          <div class="spf-label-sub spf-main-sub">Самый большой автопортретный зал ЭТНИКА рассчитан на компанию до 8 человек.</div>
+        <div class="spf-photo-frame"><img class="spf-img spf-main-img" src="assets/studio/december-hall-mirror.jpg" alt="Пространство студии ЭТНИКА" loading="lazy" decoding="async"></div>
+        <div class="spf-meta">
+          <div class="spf-label">
+            <h3 class="spf-label-title spf-main-title">Зал 46 м²</h3>
+            <div class="spf-label-sub spf-main-sub">Самый большой автопортретный зал ЭТНИКА рассчитан на компанию до 8 человек.</div>
+          </div>
+          <div class="spf-toolbar"><div class="spf-counter" aria-live="polite">01 / 04</div><div class="spf-inner-nav" role="group" aria-label="Фотографии категории"><button type="button" class="spf-prev" aria-label="Предыдущая фотография">←</button><button type="button" class="spf-next" aria-label="Следующая фотография">→</button></div></div>
         </div>
       </div>
 
@@ -15340,6 +15342,11 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
         "image": "assets/studio/studio-white.webp"
       },
       {
+        "title": "Бежевый фон — вариант оформления",
+        "sub": "Художественная визуализация студии, предоставленная ЭТНИКА.",
+        "image": "assets/studio/december-beige-visualization.jpg"
+      },
+      {
         "title": "Мебель для съёмки",
         "sub": "Стулья и реквизит можно использовать для разных постановок и образов.",
         "image": "assets/studio/studio-furniture.webp"
@@ -15375,9 +15382,9 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
         "image": "assets/studio/december-hall-lounge.jpg"
       },
       {
-        "title": "Зона отдыха",
-        "sub": "Мебель студии позволяет спокойно подготовиться и сменить образ перед съёмкой.",
-        "image": "assets/studio/lounge-seats.webp"
+        "title": "Зона отдыха — общий вид",
+        "sub": "Отдельное место для подготовки к съёмке и отдыха.",
+        "image": "assets/studio/lounge-sofa.webp"
       }
     ]
   },
@@ -15412,7 +15419,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
       {
         "title": "Пульт для съёмки",
         "sub": "Кадр можно сделать самостоятельно с помощью пульта управления.",
-        "image": "assets/process-20261106/step-3-red-large.webp"
+        "image": "assets/studio/camera-remote.webp"
       }
     ]
   }
@@ -15514,6 +15521,9 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
   function cyclePhoto(delta){var count=sections[sectionIndex].photos.length;var idx=(slotOrder[0]+delta+count)%count;var order=[idx];for(var i=0;i<count;i++)if(i!==idx)order.push(i);slotOrder=order;render();restartAuto();}
   block.querySelector('.spf-prev').addEventListener('click',function(){cyclePhoto(-1)});
   block.querySelector('.spf-next').addEventListener('click',function(){cyclePhoto(1)});
+  block.querySelector('.spf-main').addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();cyclePhoto(e.key==='ArrowLeft'?-1:1);}
+  });
   resetThumbOnExit(side1);
   resetThumbOnExit(side2);
 
@@ -15548,8 +15558,9 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
   }
 
   function startAuto(){
-    if(reduceMotion || document.hidden || !visible || timer) return;
-    timer = window.setInterval(nextSection, 10000);
+    // The room photographs stay on the selected view while the visitor reads.
+    // Automatic cycling used to replace the photo while a mobile user read its caption.
+    return;
   }
 
   function stopAuto(){
@@ -16171,6 +16182,20 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 .tariffs-main{padding-top:calc(var(--etnika-section-outer,clamp(72px,9svh,112px)) + 14px)}
 @media(max-width:1000px){
  .tariffs-main{padding-top:calc(var(--etnika-section-outer,clamp(36px,6svh,60px)) + 7px)}
+}
+/* Compact touch selection: all four backdrop samples are visible in one row. */
+@media(max-width:700px){
+ #base-panel .backdrops{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+ #base-panel .backdrop{min-width:0!important}
+ #base-panel .backdrop .image{aspect-ratio:3/4!important}
+ #base-panel .backdrop .name{font:400 16px/1.3 var(--etnika-font-ui)!important;letter-spacing:-.03em;white-space:nowrap}
+ #base-panel .backdrop .caption{padding:9px 0!important}
+ #base-panel .etnika-bg-ideas{font-size:16px!important;margin:14px 0 0!important}
+ #base-panel.unified{row-gap:22px!important}
+ #base-panel .booking h2,#base-panel .scene h2{margin-bottom:12px!important}
+ #base-panel .duration,#base-panel .duration:last-child{padding:10px 0!important}
+ #base-panel .booking .note{margin-top:16px!important}
+ #base-panel .booking .order{padding-top:16px!important}
 }
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2></div>
@@ -16912,7 +16937,7 @@ host.dataset.initialized='true';})();
  for(const id of ids){const item=document.getElementById(id);if(item)flow.appendChild(item);}
  // Keep the site-wide footer outside <main>, after the last content block.
  const footer=document.getElementById('etnika-site-footer');
- if(footer)document.body.appendChild(footer);
+ if(footer&&flow)flow.after(footer);
  // Re-evaluate the fixed header only after all sections are in their final order.
  requestAnimationFrame(()=>window.dispatchEvent(new Event('scroll')));
  const links=document.querySelectorAll('#etnika-hero a[href="#etnika-process-interactive"]');links.forEach(x=>x.href='#etnika-process-interactive');
@@ -17336,6 +17361,77 @@ host.dataset.initialized='true';})();
 @media(max-width:700px){#etnika-review-flow #etnika-space-photo .spf-main{height:clamp(340px,56svh,520px)!important}#etnika-space-photo .spf-inner-nav{right:12px;bottom:12px}}
 </style>
 <!-- December ordering and subsection title are now defined in the canonical markup/bootstrap. -->
+
+<style id="etnika-dec02-room-gallery">
+/* One uncropped image, distinct caption and navigation, no carousel text overlay. */
+#etnika-review-flow > section#etnika-space-photo .spf-shell{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-gallery{
+ flex:0 0 auto!important;display:block!important;min-height:0!important;margin:0!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-main{
+ display:block!important;position:relative!important;height:auto!important;min-height:0!important;max-height:none!important;
+ width:100%!important;overflow:visible!important;background:transparent!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-main::before,
+#etnika-review-flow #etnika-space-photo .spf-main::after{display:none!important}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame{
+ position:relative;display:grid;place-items:center;overflow:hidden;
+ width:100%;aspect-ratio:16/9;max-height:68svh;background:#151515;
+}
+#etnika-review-flow #etnika-space-photo .spf-main .spf-main-img{
+ display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-meta{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;
+ padding:20px 0 0;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:18px;
+}
+#etnika-review-flow #etnika-space-photo .spf-main .spf-label{
+ position:static!important;inset:auto!important;width:auto!important;max-width:760px!important;
+ margin:0!important;padding:0!important;background:none!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-main .spf-label-title{font-size:clamp(25px,2.1vw,38px)!important;margin:0!important}
+#etnika-review-flow #etnika-space-photo .spf-main .spf-label-sub{
+ visibility:visible!important;opacity:1!important;max-height:none!important;height:auto!important;overflow:visible!important;
+ display:block!important;transform:none!important;color:#e3e3e3!important;margin-top:8px!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-toolbar{display:flex;align-items:center;gap:18px;white-space:nowrap;min-width:0}
+#etnika-review-flow #etnika-space-photo .spf-counter{
+ position:static!important;inset:auto!important;display:block!important;color:#fff!important;padding:0!important;
+ text-shadow:none!important;font-size:16px!important;white-space:nowrap;
+}
+#etnika-review-flow #etnika-space-photo .spf-inner-nav{position:static!important;display:flex!important;gap:8px;align-items:center}
+#etnika-review-flow #etnika-space-photo .spf-inner-nav button{flex:0 0 44px;min-height:44px}
+#etnika-review-flow #etnika-space-photo .spf-nav{
+ margin:18px 0 0!important;flex:0 0 auto!important;overflow:visible!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-nav .spf-tab{
+ width:auto!important;min-width:0!important;max-width:none!important;min-height:54px!important;white-space:normal!important;
+ overflow-wrap:normal!important;text-align:left!important;padding:12px!important;color:#c5c5c5!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-nav .spf-tab.is-active{color:#fff!important}
+@media(max-width:1000px){
+ #etnika-review-flow #etnika-space-photo .spf-photo-frame{max-height:58svh;aspect-ratio:16/10}
+ #etnika-review-flow #etnika-space-photo .spf-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+ #etnika-review-flow #etnika-space-photo .spf-shell{gap:0!important}
+ #etnika-review-flow #etnika-space-photo .spf-head{margin-bottom:18px!important}
+ #etnika-review-flow #etnika-space-photo .spf-photo-frame{max-height:none;aspect-ratio:4/3}
+ #etnika-review-flow #etnika-space-photo .spf-meta{grid-template-columns:1fr;gap:12px;padding:14px 0 16px}
+ #etnika-review-flow #etnika-space-photo .spf-toolbar{grid-row:1;justify-content:space-between}
+ #etnika-review-flow #etnika-space-photo .spf-main .spf-label-title{font-size:25px!important}
+ #etnika-review-flow #etnika-space-photo .spf-main .spf-label-sub{font-size:16px!important;line-height:1.5!important}
+ #etnika-review-flow #etnika-space-photo .spf-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:14px!important}
+ #etnika-review-flow #etnika-space-photo .spf-nav .spf-tab{min-height:48px!important;font-size:14px!important;line-height:1.25!important}
+ #etnika-review-flow #etnika-space-photo .spf-nav .spf-tab:last-child{grid-column:1/-1!important}
+ #etnika-review-flow #etnika-space-photo .spf-nav .spf-tab:nth-child(odd){border-left:0!important}
+}
+</style>
 <style id="etnika-dec01-blog-review">
 #etnika-review-flow > section#etnika-stories[data-gallery="goals-20261201"] .story-card[data-format="blog"] img{transform:scale(1.48)!important;transform-origin:60% 90%!important}
 #etnika-review-flow > section#etnika-stories[data-gallery="goals-20261201"] .story-card[data-format="blog"]:is(:hover,:focus-visible) img{transform:scale(1.52)!important}

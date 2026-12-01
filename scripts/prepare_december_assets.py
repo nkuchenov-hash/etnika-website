@@ -16,6 +16,7 @@ plans = [
     ('assets/portfolio/goals-20261201/blog.jpg', 'assets/portfolio/goals-20261201/blog-display.jpg', 3000, 92),
     ('assets/studio/december-hall-lounge.jpg', 'assets/studio/december-hall-lounge.jpg', 1920, 94),
     ('assets/studio/december-hall-mirror.jpg', 'assets/studio/december-hall-mirror.jpg', 1920, 94),
+    ('assets/studio/december-beige-visualization.jpg', 'assets/studio/december-beige-visualization.jpg', 1920, 92),
 ]
 
 def sha256(path):
