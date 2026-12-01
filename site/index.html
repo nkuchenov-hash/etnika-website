@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261201-december-revision-v3">
+<meta name="etnika-build" content="20261201-december-revision-v4">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -16910,9 +16910,9 @@ host.dataset.initialized='true';})();
  document.querySelectorAll('#etnika-block-02-final .etnika-b02__slide').forEach(img=>{
    img.loading='eager';img.decoding='async';img.style.objectPosition='center 38%';
  });
- const ids=['etnika-hero','etnika-block-02-final','etnika-space-photo','etnika-stories','etnika-process-interactive','etnika-faq','etnika-prices-clear','etnika-extra','etnika-faq-tariffs','etnika-gift','etnika-reviews','etnika-contacts-source'];
+ const ids=['etnika-hero','etnika-block-02-final','etnika-space-photo','etnika-stories','etnika-process-interactive','etnika-prices-clear','etnika-extra','etnika-faq-tariffs','etnika-gift','etnika-faq','etnika-reviews','etnika-contacts-source'];
  const flow=document.getElementById('etnika-review-flow');
- for(const id of ids){const item=document.getElementById(id);if(item&&!flow.contains(item))flow.appendChild(item);}
+ for(const id of ids){const item=document.getElementById(id);if(item)flow.appendChild(item);}
  // Keep the site-wide footer outside <main>, after the last content block.
  const footer=document.getElementById('etnika-site-footer');
  if(footer)document.body.appendChild(footer);
