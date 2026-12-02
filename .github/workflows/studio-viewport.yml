@@ -27,16 +27,20 @@ jobs:
                   for n in range(5):
                       s.locator('.spf-tab').nth(n).click()
                       s.locator('.spf-main-img').evaluate('e=>e.decode()')
+                      page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
                       result=s.evaluate("""s=>{
                         const q=x=>s.querySelector(x),b=e=>e.getBoundingClientRect();
                         const v=b(q('.spf-view')),f=b(q('.spf-photo-frame')),n=b(q('.spf-nav')),section=b(s),shell=b(q('.spf-shell')),next=b(s.nextElementSibling);
                         const padding=parseFloat(getComputedStyle(s).paddingBottom)||0;
                         const header=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--etnika-nav-height'))||60;
-                        return {view:v.height,expected:innerHeight-header,photo:f.height,nav:n.height,sectionBottom:section.bottom,navBottom:n.bottom,shellBottom:shell.bottom,nextTop:next.top,padding,photoBottom:f.bottom,navTop:n.top,tabSize:parseFloat(getComputedStyle(q('.spf-tab')).fontSize),tabBottom:Math.max(...Array.from(s.querySelectorAll('.spf-tab'),e=>b(e).bottom)),visible:document.elementFromPoint(n.left+5,n.top+5)?.closest('#etnika-space-photo')!==null};
+                        return {viewTop:v.top,viewBottom:v.bottom,headerBottom:document.getElementById('etnika-site-header').getBoundingClientRect().bottom,viewportBottom:document.documentElement.clientHeight,view:v.height,expected:innerHeight-header,photo:f.height,nav:n.height,sectionBottom:section.bottom,navBottom:n.bottom,shellBottom:shell.bottom,nextTop:next.top,padding,photoBottom:f.bottom,navTop:n.top,tabSize:parseFloat(getComputedStyle(q('.spf-tab')).fontSize),tabBottom:Math.max(...Array.from(s.querySelectorAll('.spf-tab'),e=>b(e).bottom)),visible:document.elementFromPoint(n.left+5,n.top+5)?.closest('#etnika-space-photo')!==null};
                       }""")
                       print(w,h,n,result,flush=True)
                       assert abs(result['view']-result['expected'])<=2,result
                       assert result['photo']>0 and result['nav']>=44,result
+                      assert result['viewTop']>=result['headerBottom']-2,result
+                      assert result['viewBottom']<=result['viewportBottom']+2,result
+                      page.screenshot(path=f'reports/space-{w}x{h}-tab-{n+1}.png')
                       assert result['navBottom']<=result['shellBottom']+1,result
                       assert result['navBottom']+result['padding']<=result['sectionBottom']+2,result
                       assert result['nextTop']>=result['sectionBottom']-1,result
