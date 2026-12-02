@@ -16091,24 +16091,23 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 .tariffs-main{min-height:0;padding-bottom:clamp(64px,8svh,112px)}
 @media(max-width:1000px){.tariffs-main{padding-bottom:clamp(44px,6svh,64px)}}
 
-/* A single balanced composition: the width of the left column is the actual
-   width of its photos. No unused track between photos and booking. */
+/* Balanced two-by-two editorial samples: wider crops with a modest
+   height budget. Keep the booking flow in normal document order. */
 @media(min-width:1001px){
- #base-panel{--bg-grid-gap:clamp(16px,1.4vw,24px);--bg-photo-h:clamp(200px,calc((100svh - 250px)/2),340px);--bg-grid-w:calc(var(--bg-photo-h)*1.5 + var(--bg-grid-gap))}
- #base-panel.unified{grid-template-columns:minmax(0,var(--bg-grid-w)) minmax(0,1fr);column-gap:clamp(65px,6.5vw,150px);align-items:start}
- #base-panel .backdrops{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--bg-grid-gap);width:100%;max-width:none;align-items:start}
- #base-panel .backdrop .image{aspect-ratio:3/4;max-height:none}
- #base-panel .backdrop .caption{padding:8px 0 9px}
+ #base-panel.unified{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:clamp(64px,6.8vw,144px);align-items:start}
+ #base-panel .backdrops{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.15vw,20px);width:100%;max-width:none;align-items:start}
+ #base-panel .backdrop .image{aspect-ratio:auto;height:clamp(140px,calc((100svh - 420px)/2),245px);max-height:none}
+ #base-panel .backdrop .image img{object-fit:cover;object-position:center 12%}
+ #base-panel .backdrop .caption{padding:7px 0 8px}
  #base-panel .backdrop .name{font-size:clamp(24px,1.7vw,32px)}
- #base-panel .etnika-bg-ideas{margin-top:16px}
- #base-panel .booking{align-self:start;min-width:0;height:auto}
- #base-panel .booking-before-order{display:flex;flex-direction:column;justify-content:space-between;min-height:var(--bg-booking-before,0px)}
- #base-panel .booking-before-order [aria-label="Время съёмки"]{display:flex;flex-direction:column;flex:1;justify-content:space-evenly}
- #base-panel .booking .duration{padding:clamp(12px,2svh,24px) 0}
+ #base-panel .etnika-bg-ideas{margin-top:14px}
+ #base-panel .booking{align-self:start;min-width:0;height:auto;justify-content:flex-start}
+ #base-panel .booking-before-order{display:flow-root;min-height:0}
+ #base-panel .booking-before-order [aria-label="Время съёмки"]{display:block}
+ #base-panel .booking .duration,#base-panel .booking .duration:last-child{padding:clamp(12px,1.7svh,19px) 0}
  #base-panel .booking .order{margin-top:0}
 }
 @media(min-width:1001px) and (max-width:1250px){
- #base-panel{--bg-grid-w:min(41vw,calc(var(--bg-photo-h)*1.5 + var(--bg-grid-gap)))}
  #base-panel.unified{column-gap:clamp(38px,5vw,65px)}
 }
 @media(min-width:701px) and (max-width:1000px){
@@ -16151,9 +16150,6 @@ function render(){buttons('[data-format]').forEach(b=>b.setAttribute('aria-press
 buttons('[data-format]').forEach(b=>b.addEventListener('click',()=>{format=b.dataset.format;render()}));buttons('[data-bg]').forEach(b=>b.addEventListener('click',()=>{bg=b.dataset.bg;render()}));buttons('[data-day]').forEach(b=>b.addEventListener('click',()=>{day=b.dataset.day;render()}));buttons('[data-min]').forEach(b=>b.addEventListener('click',()=>{mins=b.dataset.min;render()}));buttons('[data-set-choice]').forEach(b=>b.addEventListener('click',()=>{selectedSet=Number(b.dataset.setChoice);root.querySelector('#set-panel .set-full').open=false;render()}));render()})();
 
 
-/* Keep the purchase group aligned with the actual photo grid, not the
-   viewport. Opening inclusions does not change the purchase position. */
-(()=>{const panel=root.getElementById('base-panel'),scene=panel.querySelector('.scene'),before=panel.querySelector('.booking-before-order'),order=panel.querySelector('.order'),details=panel.querySelector('.set-full'),summary=details.querySelector('summary');let queued=false;function align(){queued=false;if(panel.hidden||innerWidth<=1000){panel.style.removeProperty('--bg-booking-before');return;}const target=Math.max(0,Math.ceil(scene.getBoundingClientRect().height-order.getBoundingClientRect().height-summary.getBoundingClientRect().height-(parseFloat(getComputedStyle(details).marginTop)||0)));const value=target+'px';if(panel.style.getPropertyValue('--bg-booking-before')!==value)panel.style.setProperty('--bg-booking-before',value);}function schedule(){if(!queued){queued=true;requestAnimationFrame(align)}}if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(schedule);[scene,order,summary].forEach(e=>observer.observe(e));}window.addEventListener('resize',schedule,{passive:true});if(document.fonts)document.fonts.ready.then(schedule);schedule();})();
 host.dataset.initialized='true';})();
 </script>
 </section>
