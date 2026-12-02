@@ -14191,7 +14191,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
 }
 </style>
 <style id="etnika-process-photo-strip-v27">
-#etnika-review-flow > section#etnika-process-interactive{padding:var(--etnika-section-outer) 0!important;background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important}
+#etnika-review-flow > section#etnika-process-interactive{padding:var(--etnika-section-outer) 0 calc(var(--etnika-section-outer) * .5)!important;background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important}
 #etnika-review-flow #etnika-process-interactive .p27-shell{margin:0 var(--et-u-edge);min-width:0}
 #etnika-process-interactive .p27-kicker{display:flex;align-items:center;gap:16px;margin:0 0 var(--etnika-editorial-heading-gap)!important;font:200 var(--etnika-overline-size,11px)/1.4 Geologica,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
 #etnika-process-interactive .p27-kicker i{height:1px;flex:1;background:#c9c4bf}
@@ -16056,10 +16056,11 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 .order a{text-decoration:none;box-sizing:border-box}
 #base-panel .booking .order a,#set-panel .booking .order a{font:400 18px/1.5 var(--etnika-font-ui)}
 
-/* Follow the canonical section spacing, including the preceding FAQ rule midpoint. */
-.tariffs-main{padding-top:calc(var(--etnika-section-outer,clamp(72px,9svh,112px)) + 14px)}
+/* Process and tariffs share one section interval (half on each side).
+   Keep the tariff bottom inset and the process caption grid unchanged. */
+.tariffs-main{padding-top:calc(var(--etnika-section-outer,clamp(72px,9svh,112px)) * .5)}
 @media(max-width:1000px){
- .tariffs-main{padding-top:calc(var(--etnika-section-outer,clamp(36px,6svh,60px)) + 7px)}
+ .tariffs-main{padding-top:calc(var(--etnika-section-outer,clamp(36px,6svh,60px)) * .5)}
 }
 /* Compact touch selection: all four backdrop samples are visible in one row. */
 @media(max-width:700px){
