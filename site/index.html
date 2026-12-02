@@ -16081,6 +16081,15 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
    content height. Keep a modest gap before additional services. */
 .tariffs-main{min-height:0;padding-bottom:clamp(64px,8svh,112px)}
 @media(max-width:1000px){.tariffs-main{padding-bottom:clamp(44px,6svh,64px)}}
+
+/* Larger backdrop photographs, arranged as a two-by-two editorial grid.
+   Portrait proportions stay intact; cap the grid on ultrawide screens. */
+@media(min-width:701px){
+ #base-panel .backdrops{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,1.5vw,28px);width:100%;max-width:880px}
+ #base-panel .backdrop .image{aspect-ratio:3/4}
+ #base-panel .backdrop .caption{padding:10px 0}
+ #base-panel .etnika-bg-ideas{max-width:880px}
+}
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2></div>
 <div class="choice-header"><div class="format-switch" hidden aria-hidden="true" role="group" aria-label="Формат съёмки">
