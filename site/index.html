@@ -16141,6 +16141,33 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 #base-panel .tariff-duration-ideas{margin:clamp(16px,2.4svh,26px) 0 0;color:#77716e;font:100 var(--etnika-body-size)/1.55 var(--etnika-font-ui)}
 #base-panel .booking .tariff-duration-ideas + .note{margin-top:12px}
 @media(max-width:700px){#base-panel .backdrop{padding-bottom:5px}#base-panel .tariff-duration-ideas{margin-top:16px;font-size:16px}}
+
+/* Editorial backdrop selection: reveal the color over the image, never below it. */
+#base-panel .backdrop{padding:0!important;border:0!important}
+#base-panel .backdrop .image{position:relative;isolation:isolate}
+#base-panel .bg-selection-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(12px,1.5vw,24px);background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.68) 100%);color:#fff;opacity:0;transition:opacity .2s ease;pointer-events:none}
+#base-panel .bg-selection-name{font:400 clamp(18px,1.7vw,29px)/1.1 Forum,Georgia,serif;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+#base-panel .bg-selection-check{position:absolute;right:clamp(12px,1.3vw,20px);top:clamp(12px,1.3vw,20px);width:32px;height:32px;background:var(--red);color:white;display:none;align-items:center;justify-content:center}
+#base-panel .bg-selection-check svg{width:21px;height:21px;display:block}
+#base-panel .backdrop[aria-pressed=true] .bg-selection-overlay,#base-panel .backdrop:focus-visible .bg-selection-overlay{opacity:1}
+#base-panel .backdrop[aria-pressed=true] .bg-selection-check{display:flex}
+#base-panel .backdrop:focus:not(:focus-visible) .image{outline:none}
+@media(hover:hover){#base-panel .backdrop:hover .bg-selection-overlay{opacity:1}}
+#base-panel .tariff-duration-ideas{color:#48413e;font-weight:300;line-height:1.55;margin-top:clamp(19px,2.7svh,30px)}
+#base-panel .booking .tariff-duration-ideas + .note{margin-top:clamp(14px,1.9svh,22px)}
+@media(min-width:1001px){
+ #base-panel.unified{column-gap:clamp(84px,8.3vw,180px)}
+ #base-panel .backdrops{gap:clamp(22px,1.65vw,32px)}
+ .tariffs-main .tariff-heading-row{margin-bottom:clamp(50px,6.7svh,80px)}
+ #base-panel .tariff-step{margin-bottom:clamp(28px,3.5svh,40px)}
+}
+@media(min-width:1001px) and (max-width:1250px){#base-panel.unified{column-gap:clamp(48px,5.5vw,75px)}}
+@media(max-width:700px){
+ #base-panel .bg-selection-overlay{padding:5px;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.78) 100%)}
+ #base-panel .bg-selection-name{font:400 12px/1.1 Geologica,Arial,sans-serif}
+ #base-panel .bg-selection-check{width:20px;height:20px;right:4px;top:4px}
+ #base-panel .bg-selection-check svg{width:14px;height:14px}
+}
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading tariff-heading-row"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2><div class="choice-header tariff-day-choice"><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div></div>
 <div class="choice-header tariff-format-choice" hidden><div class="format-switch" hidden aria-hidden="true" role="group" aria-label="Формат съёмки">
@@ -16148,10 +16175,10 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 <button class="format-tab" data-format="base" aria-pressed="true" aria-controls="base-panel"><span class="format-name">Съёмка на фоне</span><span class="format-desc">Выберите фон и время</span></button></div></div>
 <div class="stage unified" id="base-panel">
 <section class="scene" aria-label="Цвет фона"><h2 class="tariff-step"><span class="tariff-step-num" aria-hidden="true">01</span>Выберите фон</h2><div class="backdrops" role="group" aria-label="Цвет фона">
-<button class="backdrop" data-bg="Белый" aria-pressed="false" aria-label="Белый фон" title="Белый фон"><span class="image"><img src="assets/extra/bg-model-white.webp" alt="Пример съёмки на белом фоне"></span></button>
-<button class="backdrop" data-bg="Красный" aria-pressed="true" aria-label="Красный фон" title="Красный фон"><span class="image"><img src="assets/extra/bg-model-red.webp" alt="Пример съёмки на красном фоне"></span></button>
-<button class="backdrop" data-bg="Чёрный" aria-pressed="false" aria-label="Чёрный фон" title="Чёрный фон"><span class="image"><img src="assets/extra/bg-model-black.webp" alt="Пример съёмки на чёрном фоне"></span></button>
-<button class="backdrop" data-bg="Бежевый" aria-pressed="false" aria-label="Бежевый фон" title="Бежевый фон"><span class="image"><img src="assets/etnika-portrait-beige.jpg" alt="Пример съёмки на бежевом фоне"></span></button>
+<button class="backdrop" data-bg="Белый" aria-pressed="false" aria-label="Белый фон"><span class="image"><img src="assets/extra/bg-model-white.webp" alt="Пример съёмки на белом фоне"><span class="bg-selection-overlay" aria-hidden="true"><span class="bg-selection-name">Белый фон</span><span class="bg-selection-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span></span></span></button>
+<button class="backdrop" data-bg="Красный" aria-pressed="true" aria-label="Красный фон"><span class="image"><img src="assets/extra/bg-model-red.webp" alt="Пример съёмки на красном фоне"><span class="bg-selection-overlay" aria-hidden="true"><span class="bg-selection-name">Красный фон</span><span class="bg-selection-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span></span></span></button>
+<button class="backdrop" data-bg="Чёрный" aria-pressed="false" aria-label="Чёрный фон"><span class="image"><img src="assets/extra/bg-model-black.webp" alt="Пример съёмки на чёрном фоне"><span class="bg-selection-overlay" aria-hidden="true"><span class="bg-selection-name">Чёрный фон</span><span class="bg-selection-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span></span></span></button>
+<button class="backdrop" data-bg="Бежевый" aria-pressed="false" aria-label="Бежевый фон"><span class="image"><img src="assets/etnika-portrait-beige.jpg" alt="Пример съёмки на бежевом фоне"><span class="bg-selection-overlay" aria-hidden="true"><span class="bg-selection-name">Бежевый фон</span><span class="bg-selection-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span></span></span></button>
 </div></section>
 <section class="booking" aria-label="Продолжительность съёмки"><div class="booking-before-order"><h2 class="panel-heading tariff-step"><span class="tariff-step-num" aria-hidden="true">02</span>Выберите время съёмки</h2><div role="group" aria-label="Время съёмки">
 <button class="duration" data-min="45" aria-pressed="true"><span class="indicator" aria-hidden="true"></span><span class="label">45 минут</span><span class="price">6 000 ₽</span><span class="capacity">До 4 человек</span></button>
