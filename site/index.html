@@ -16113,19 +16113,41 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 @media(min-width:701px) and (max-width:1000px){
  #base-panel .backdrops{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 }
+
+/* Day switch joins the main headline; the two selection steps start directly below. */
+.tariffs-main .tariff-heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(20px,3vw,54px);margin-bottom:clamp(28px,4.2svh,48px)}
+.tariffs-main .tariff-heading-row .tariff-title{min-width:0;margin:0}
+.tariffs-main .tariff-day-choice{flex:none;margin:0;padding:0;align-items:flex-end}
+.tariffs-main .tariff-day-choice .modes{margin:0;padding:0}
+#base-panel .tariff-step{display:flex;align-items:baseline;gap:14px;margin:0 0 clamp(16px,2.1svh,24px)}
+#base-panel .tariff-step-num{font:400 clamp(22px,1.8vw,32px)/1 Forum,Georgia,serif;color:var(--red)}
+#base-panel .booking-before-order{min-height:0;display:flow-root}
+#base-panel .booking-before-order [aria-label="Время съёмки"]{display:block}
+@media(min-width:1001px) and (max-width:1450px){
+ .tariffs-main .tariff-heading-row{align-items:flex-end;flex-wrap:wrap;gap:12px}
+ .tariffs-main .tariff-day-choice{margin-left:auto}
+}
+@media(max-width:1000px){
+ .tariffs-main .tariff-heading-row{flex-wrap:wrap;gap:18px;margin-bottom:26px}
+ .tariffs-main .tariff-day-choice{margin-left:auto}
+}
+@media(max-width:700px){
+ #base-panel .tariff-step{gap:10px;font-size:28px;margin-bottom:14px}
+ #base-panel .tariff-step-num{font-size:23px}
+}
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
-<div class="heading"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2></div>
-<div class="choice-header"><div class="format-switch" hidden aria-hidden="true" role="group" aria-label="Формат съёмки">
+<div class="heading tariff-heading-row"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2><div class="choice-header tariff-day-choice"><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div></div>
+<div class="choice-header tariff-format-choice" hidden><div class="format-switch" hidden aria-hidden="true" role="group" aria-label="Формат съёмки">
 <button class="format-tab" data-format="set" aria-pressed="false" aria-controls="set-panel"><span class="format-name">Тематические сеты</span><span class="format-desc">Готовые пакеты под вашу задачу</span></button>
-<button class="format-tab" data-format="base" aria-pressed="true" aria-controls="base-panel"><span class="format-name">Съёмка на фоне</span><span class="format-desc">Выберите фон и время</span></button></div><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div>
+<button class="format-tab" data-format="base" aria-pressed="true" aria-controls="base-panel"><span class="format-name">Съёмка на фоне</span><span class="format-desc">Выберите фон и время</span></button></div></div>
 <div class="stage unified" id="base-panel">
-<section class="scene" aria-label="Цвет фона"><h2>Фон</h2><div class="backdrops" role="group" aria-label="Цвет фона">
+<section class="scene" aria-label="Цвет фона"><h2 class="tariff-step"><span class="tariff-step-num" aria-hidden="true">01</span>Выберите фон</h2><div class="backdrops" role="group" aria-label="Цвет фона">
 <button class="backdrop" data-bg="Белый" aria-pressed="false"><span class="image"><img src="assets/extra/bg-model-white.webp" alt="Пример съёмки на белом фоне"></span><span class="caption"><span class="name">Белый</span></span></button>
 <button class="backdrop" data-bg="Красный" aria-pressed="true"><span class="image"><img src="assets/extra/bg-model-red.webp" alt="Пример съёмки на красном фоне"></span><span class="caption"><span class="name">Красный</span></span></button>
 <button class="backdrop" data-bg="Чёрный" aria-pressed="false"><span class="image"><img src="assets/extra/bg-model-black.webp" alt="Пример съёмки на чёрном фоне"></span><span class="caption"><span class="name">Чёрный</span></span></button>
 <button class="backdrop" data-bg="Бежевый" aria-pressed="false"><span class="image"><img src="assets/etnika-portrait-beige.jpg" alt="Пример съёмки на бежевом фоне"></span><span class="caption"><span class="name">Бежевый</span></span></button>
 </div><p class="etnika-bg-ideas" id="bg-ideas" aria-live="polite">Подойдёт для: индивидуального портрета, фото для блога, fashion-съёмки.</p></section>
-<section class="booking" aria-label="Продолжительность съёмки"><div class="booking-before-order"><h2 class="panel-heading">Время съёмки</h2><div role="group" aria-label="Время съёмки">
+<section class="booking" aria-label="Продолжительность съёмки"><div class="booking-before-order"><h2 class="panel-heading tariff-step"><span class="tariff-step-num" aria-hidden="true">02</span>Выберите время съёмки</h2><div role="group" aria-label="Время съёмки">
 <button class="duration" data-min="45" aria-pressed="true"><span class="indicator" aria-hidden="true"></span><span class="label">45 минут</span><span class="price">6 000 ₽</span><span class="capacity">До 4 человек</span></button>
 <button class="duration" data-min="90" aria-pressed="false"><span class="indicator" aria-hidden="true"></span><span class="label">90 минут</span><span class="price">11 000 ₽</span><span class="capacity">До 6 человек</span></button>
 </div>
