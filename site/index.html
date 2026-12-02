@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261202-december-revision-v15">
+<meta name="etnika-build" content="20261202-december-revision-v16">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15349,13 +15349,23 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     "photos": [
       {
         "title": "Зал 46 м²",
-        "sub": "Просторная съёмочная зона с фонами, светом и большим зеркалом.",
+        "sub": "Съёмочная зона с фонами, светом и большим зеркалом.",
         "image": "assets/studio/december-hall-mirror.jpg"
       },
       {
         "title": "Съёмочная зона с фонами",
-        "sub": "Белый и цветные фоны, пространство для портретов и съёмки в полный рост.",
+        "sub": "Белый и цветные фоны для портретов и съёмки в полный рост.",
         "image": "assets/studio/december-hall-lounge.jpg"
+      },
+      {
+        "title": "Красный фон",
+        "sub": "Цветной фон для выразительных портретов.",
+        "image": "assets/studio/studio-red.webp"
+      },
+      {
+        "title": "Белый фон",
+        "sub": "Нейтральное пространство для съёмки.",
+        "image": "assets/studio/studio-white.webp"
       }
     ]
   },
@@ -15364,14 +15374,18 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     "photos": [
       {
         "title": "Студийный свет",
-        "sub": "Софтбокс на стойке в обновлённом съёмочном зале. Фрагмент общего кадра.",
-        "image": "assets/studio/december-hall-mirror.jpg",
-        "crop": [
-          0.43,
-          0.16,
-          0.34,
-          0.65
-        ]
+        "sub": "Профессиональные источники света и софтбоксы.",
+        "image": "assets/studio/light-set.webp"
+      },
+      {
+        "title": "Световое оборудование",
+        "sub": "Источники света и насадки.",
+        "image": "assets/studio/light-close.webp"
+      },
+      {
+        "title": "Съёмочная схема",
+        "sub": "Расположение света относительно фона.",
+        "image": "assets/studio/light-wide.webp"
       }
     ]
   },
@@ -15379,26 +15393,9 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     "name": "Лаунж-зона",
     "photos": [
       {
-        "title": "Лаунж-зона с диваном",
-        "sub": "Место для подготовки к съёмке и отдыха. Фрагмент общего кадра.",
-        "image": "assets/studio/december-hall-lounge.jpg",
-        "crop": [
-          0.62,
-          0.21,
-          0.38,
-          0.66
-        ]
-      },
-      {
         "title": "Зона отдыха",
-        "sub": "Диван, столик и мягкий свет в обновлённом пространстве. Другой ракурс.",
-        "image": "assets/studio/december-hall-mirror.jpg",
-        "crop": [
-          0.31,
-          0.3,
-          0.27,
-          0.39
-        ]
+        "sub": "Место для подготовки к съёмке и отдыха.",
+        "image": "assets/studio/lounge-sofa.webp"
       }
     ]
   },
@@ -15406,26 +15403,29 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     "name": "Реквизит",
     "photos": [
       {
-        "title": "Стул для съёмки",
-        "sub": "Деревянный стул на белом фоне. Фрагмент кадра студии.",
-        "image": "assets/studio/december-hall-lounge.jpg",
-        "crop": [
-          0.085,
-          0.47,
-          0.29,
-          0.53
-        ]
+        "title": "Мебель для съёмки",
+        "sub": "Кресла, стулья и табуреты для разных образов.",
+        "image": "assets/studio/studio-furniture.webp"
       },
       {
-        "title": "Рейл и образы",
-        "sub": "Рейл с одеждой рядом со съёмочной зоной. Фрагмент кадра студии.",
-        "image": "assets/studio/december-hall-lounge.jpg",
-        "crop": [
-          0.4,
-          0.25,
-          0.25,
-          0.55
-        ]
+        "title": "Кресла и стулья",
+        "sub": "Разнообразие форм и фактур.",
+        "image": "assets/studio/lounge-chairs.webp"
+      },
+      {
+        "title": "Реквизит на стеллаже",
+        "sub": "Предметы для создания образа.",
+        "image": "assets/studio/props-shelf.webp"
+      },
+      {
+        "title": "Книги и аксессуары",
+        "sub": "Детали для портретной съёмки.",
+        "image": "assets/studio/props-books.webp"
+      },
+      {
+        "title": "Детали",
+        "sub": "Кинохлопушка и журналы.",
+        "image": "assets/studio/props-details.webp"
       }
     ]
   },
@@ -15434,33 +15434,21 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     "photos": [
       {
         "title": "Зеркало и съёмочная зона",
-        "sub": "Большое зеркало в обновлённом зале. Фрагмент общего кадра.",
-        "image": "assets/studio/december-hall-mirror.jpg",
-        "crop": [
-          0.71,
-          0.075,
-          0.29,
-          0.925
-        ]
+        "sub": "Большое зеркало для самостоятельной съёмки.",
+        "image": "assets/studio/mirror-studio.webp"
       }
     ]
   }
 ];
   var sectionIndex=0, photoIndex=0;
   function fit(){
-    var p=sections[sectionIndex].photos[photoIndex], c=p.crop||[0,0,1,1];
-    // Fill the entire viewport frame without distorting the source image.
-    // Expand narrow detail crops as needed to keep the designated subject in view.
-    var w=frame.clientWidth,h=frame.clientHeight,sw=1920,sh=1080;
-    if(!w||!h)return;
-    var scale=Math.max(w/sw,h/sh,Math.min(w/(sw*c[2]),h/(sh*c[3])));
-    var iw=sw*scale,ih=sh*scale;
-    var x=Math.min(0,Math.max(w-iw,w/2-(c[0]+c[2]/2)*iw));
-    var y=Math.min(0,Math.max(h-ih,h/2-(c[1]+c[3]/2)*ih));
-    img.style.setProperty('--spf-img-w',iw+'px');
-    img.style.setProperty('--spf-img-h',ih+'px');
-    img.style.setProperty('--spf-img-x',x+'px');
-    img.style.setProperty('--spf-img-y',y+'px');
+    // Preserve each original image's proportions; no artificial detail zoom.
+    img.style.setProperty('--spf-img-w','100%');
+    img.style.setProperty('--spf-img-h','100%');
+    img.style.setProperty('--spf-img-x','0px');
+    img.style.setProperty('--spf-img-y','0px');
+    img.style.setProperty('object-fit','cover','important');
+    img.style.setProperty('object-position','center','important');
   }
   function render(){
     var group=sections[sectionIndex],p=group.photos[photoIndex];
