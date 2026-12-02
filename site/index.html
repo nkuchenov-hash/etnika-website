@@ -17462,5 +17462,88 @@ host.dataset.initialized='true';})();
 <script id="etnika-dec01-review-photos">
 (function(){const section=document.getElementById('etnika-reviews'),d=document.getElementById('etnika-review-photo-dialog');if(!section||!d||!d.showModal)return;const img=d.querySelector('img'),prev=d.querySelector('.erpd-prev'),next=d.querySelector('.erpd-next'),close=d.querySelector('.erpd-close'),count=d.querySelector('.erpd-count');let urls=[],index=0,trigger=null;function render(){img.src=urls[index];count.textContent=(index+1)+' / '+urls.length;prev.hidden=next.hidden=urls.length<2;}function step(delta){index=(index+delta+urls.length)%urls.length;render()}section.addEventListener('click',function(e){const a=e.target.closest('a.urw-media-item');if(!a||a.querySelector('.urw-play')||!a.querySelector('img'))return;e.preventDefault();e.stopImmediatePropagation();const group=a.closest('.urw-media');const photos=Array.from(group.querySelectorAll('a.urw-media-item')).filter(x=>!x.querySelector('.urw-play')&&x.querySelector('img'));urls=photos.map(x=>x.href);index=photos.indexOf(a);trigger=a;render();d.showModal();close.focus();},true);prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));close.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});d.addEventListener('close',()=>{if(trigger&&trigger.isConnected)trigger.focus();img.removeAttribute('src')});})();
 </script>
+<style id="etnika-gift-visible-viewport-20261202">
+/* Fill the real browser content area, not the physical display. The fixed
+   header is deducted exactly once. Keep all existing padding/type/gaps. */
+@media(min-width:1101px){
+  #etnika-review-flow > section#etnika-gift,
+  #etnika-review-flow > section#etnika-gift .eg-shell.eg-shell{
+    min-height:var(--gift-visible-height,calc(100dvh - var(--etnika-nav-height,60px)))!important;
+  }
+}
+#etnika-review-flow > section#etnika-gift{
+  scroll-margin-top:0!important;
+}
+</style>
+<script id="etnika-gift-visible-viewport-20261202-js">
+(function(){
+  const gift=document.getElementById('etnika-gift');
+  const header=document.getElementById('etnika-site-header');
+  if(!gift||!header)return;
+  const hash='#etnika-gift';
+  let active=false,stopTimer=0,frame=0,observer=null;
+  function size(){
+    const available=Math.max(0,document.documentElement.clientHeight-header.getBoundingClientRect().bottom);
+    const value=available+'px';
+    if(gift.style.getPropertyValue('--gift-visible-height')!==value)
+      gift.style.setProperty('--gift-visible-height',value);
+  }
+  function align(){
+    frame=0;
+    if(!active)return;
+    size();
+    const delta=gift.getBoundingClientRect().top-header.getBoundingClientRect().bottom;
+    if(Math.abs(delta)>0.75)window.scrollTo({top:Math.max(0,window.scrollY+delta),behavior:'instant'});
+  }
+  function schedule(){
+    if(active&&!frame)frame=requestAnimationFrame(align);
+  }
+  function stop(){
+    active=false;
+    clearTimeout(stopTimer);
+    if(frame){cancelAnimationFrame(frame);frame=0;}
+    if(observer){observer.disconnect();observer=null;}
+  }
+  function navigate(){
+    stop();
+    active=true;
+    size();
+    align();
+    if('ResizeObserver' in window){
+      observer=new ResizeObserver(schedule);
+      const flow=gift.parentElement;
+      if(flow){
+        for(const section of flow.children){
+          if(section===gift)break;
+          observer.observe(section);
+        }
+      }
+      observer.observe(header);
+    }
+    requestAnimationFrame(schedule);
+    if(document.fonts)document.fonts.ready.then(schedule);
+    stopTimer=setTimeout(stop,1800);
+  }
+  function onResize(){size();schedule();}
+  size();
+  window.addEventListener('resize',onResize,{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(onResize).observe(header);
+  for(const name of ['wheel','touchstart','pointerdown','keydown'])
+    window.addEventListener(name,stop,{passive:true,capture:true});
+  document.addEventListener('click',function(e){
+    const link=e.target.closest('a[href="#etnika-gift"]');
+    if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(location.hash!==hash)history.pushState(null,'',hash);
+    navigate();
+  });
+  window.addEventListener('hashchange',function(){if(location.hash===hash)navigate();else stop();});
+  if(location.hash===hash){
+    navigate();
+    window.addEventListener('load',function(){if(active)schedule();},{once:true});
+  }
+})();
+</script>
+
 </body>
 </html>
