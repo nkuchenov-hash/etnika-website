@@ -16214,6 +16214,11 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
  #base-panel .tariff-duration-ideas{font-size:16px}
  #base-panel .booking .order{padding-top:26px!important}
 }
+
+/* Subtle editorial rule between the main heading and the two selection steps.
+   Redistribute existing whitespace rather than increasing section height. */
+.tariffs-main .tariff-heading-row{position:relative;padding-bottom:clamp(20px,2.7svh,32px);border-bottom:1px solid rgba(21,19,19,.14);margin-bottom:clamp(24px,4svh,48px)}
+@media(max-width:1000px){.tariffs-main .tariff-heading-row{padding-bottom:16px;margin-bottom:20px}}
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading tariff-heading-row"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2><div class="choice-header tariff-day-choice"><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div></div>
 <div class="choice-header tariff-format-choice" hidden><div class="format-switch" hidden aria-hidden="true" role="group" aria-label="Формат съёмки">
