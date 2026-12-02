@@ -1,0 +1,56 @@
+name: Audit ETNIKA horizontal layout
+on:
+  push:
+    branches: [main]
+    paths: ['site/index.html', 'site/*.css', '.github/workflows/width-audit.yml']
+  workflow_dispatch:
+concurrency:
+  group: etnika-width-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --disable-pip-version-check playwright==1.56.0
+      - name: Measure rendered layout at seven viewport widths
+        run: |
+          python3 -m http.server 8765 > /tmp/etnika-http.log 2>&1 &
+          python3 - <<'PY'
+          import json, shutil
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("google-chrome-stable"), args=["--no-sandbox"])
+              page = browser.new_page(viewport={"width":1440,"height":900})
+              page.goto("http://127.0.0.1:8765/site/", wait_until="domcontentloaded")
+              page.wait_for_timeout(1800)
+              for w,h in [(1920,1080),(1440,900),(1366,768),(1200,800),(1024,768),(768,1024),(390,844),(375,667),(320,640)]:
+                  page.set_viewport_size({"width":w,"height":h})
+                  page.wait_for_timeout(600)
+                  result = page.evaluate(r"""() => {
+                    const vw=document.documentElement.clientWidth, root=document.querySelector('#etnika-review-flow');
+                    const name=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).slice(0,3).join('.'):'');
+                    const section=e=>e.closest('section')?.id||'outside';
+                    const rows=[];
+                    for(const e of document.querySelectorAll('body *')){
+                      if(e.closest('svg,dialog:not([open])')||!e.getClientRects().length)continue;
+                      const cs=getComputedStyle(e),r=e.getBoundingClientRect();
+                      if(cs.visibility==='hidden'||!r.width||!r.height)continue;
+                      let left=r.left,right=r.right;
+                      let a=e.parentElement;
+                      while(a&&a!==document.body&&a!==document.documentElement){
+                        const st=getComputedStyle(a);
+                        if(/hidden|clip|auto|scroll/.test(st.overflowX)){
+                          const ar=a.getBoundingClientRect();left=Math.max(left,ar.left);right=Math.min(right,ar.right);
+                        }
+                        a=a.parentElement;
+                      }
+                      if(left<-2||right>vw+2)rows.push({el:name(e),section:section(e),l:Math.round(left),r:Math.round(right),w:Math.round(r.width),p:name(e.parentElement)});
+                    }
+                    const secs=[...document.querySelectorAll('#etnika-review-flow > section, #etnika-site-header')].map(e=>{const r=e.getBoundingClientRect();return {id:e.id,l:Math.round(r.left),r:Math.round(r.right),width:e.clientWidth,scroll:e.scrollWidth};});
+                    return {vw,body:document.body.scrollWidth,doc:document.documentElement.scrollWidth,root:root?.scrollWidth,offenders:rows.sort((a,b)=>Math.max(-b.l,b.r-vw)-Math.max(-a.l,a.r-vw)).slice(0,20),sections:secs.filter(x=>x.scroll>x.width+2||x.l<-2||x.r>vw+2)};
+                  }""")
+                  print("WIDTH_AUDIT",w,h,json.dumps(result,ensure_ascii=False),flush=True)
+              browser.close()
+          PY
