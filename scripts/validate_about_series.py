@@ -12,7 +12,7 @@ chrome=shutil.which("google-chrome") or shutil.which("google-chrome-stable") or 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,executable_path=chrome)
     errors=[]
-    for w,h in [(766,685),(1366,768),(1600,900),(1920,1080),(2560,1080),(390,844),(375,667)]:
+    for w,h in [(766,685),(1200,800),(1366,768),(1440,900),(1600,900),(1920,1080),(2560,1080),(3440,1440),(390,844),(375,667)]:
         page=browser.new_page(viewport={"width":w,"height":h},device_scale_factor=1)
         try:
             for attempt in range(12 if LIVE else 1):
@@ -65,7 +65,19 @@ with sync_playwright() as pw:
             assert abs(facts["kickerMargin"]-facts["sharedGap"])<=2, facts
             assert len(set(facts["images"]))==4
             assert facts["sameTypography"], facts
-            if w>1100: assert abs(facts["linePhotoDelta"])<=1, facts
+            if w>1100:
+                assert abs(facts["linePhotoDelta"])<=1, facts
+                composition=about.evaluate("""e=>{
+                    const box=s=>e.querySelector(s).getBoundingClientRect();
+                    const intro=box('.etnika-about-intro'), desc=box('.etnika-b02__description'), list=box('.etnika-b02__features'), why=box('#etnika-studio-features'), heading=box('#etnika-why-title');
+                    const pictures=[...e.querySelectorAll('.bp-frame img')].map(i=>i.getBoundingClientRect());
+                    return {gap:heading.top-list.bottom,descriptionWidth:desc.width,featuresWidth:list.width,introWidth:intro.width,columns:getComputedStyle(e.querySelector('.etnika-b02__features')).gridTemplateColumns.split(' ').length,clear: pictures.every(p=>p.left>=intro.right-1 || p.right<=intro.left || p.bottom<=intro.top || p.top>=intro.bottom)&&pictures.every(p=>p.left>=why.right-1 || p.right<=why.left || p.bottom<=why.top || p.top>=why.bottom)};
+                }""")
+                print("Connected text composition",w,h,composition,flush=True)
+                assert 38<=composition['gap']<=62, composition
+                assert composition['descriptionWidth']<=composition['introWidth']*.85 and composition['descriptionWidth']<=621,composition
+                assert composition['featuresWidth']<=composition['introWidth']*.85 and composition['columns']==1,composition
+                assert composition['clear'],composition
             rows=about.locator(".etnika-editorial-benefits details")
             # In current Chromium, verify actual intermediate heights in both directions.
             motion=rows.first.evaluate("""async d => {
