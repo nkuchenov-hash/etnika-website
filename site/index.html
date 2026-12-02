@@ -16082,13 +16082,21 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 .tariffs-main{min-height:0;padding-bottom:clamp(64px,8svh,112px)}
 @media(max-width:1000px){.tariffs-main{padding-bottom:clamp(44px,6svh,64px)}}
 
-/* Larger backdrop photographs, arranged as a two-by-two editorial grid.
-   Portrait proportions stay intact; cap the grid on ultrawide screens. */
-@media(min-width:701px){
- #base-panel .backdrops{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,1.5vw,28px);width:100%;max-width:880px}
- #base-panel .backdrop .image{aspect-ratio:3/4}
- #base-panel .backdrop .caption{padding:10px 0}
- #base-panel .etnika-bg-ideas{max-width:880px}
+/* Two-by-two backdrop selector with a viewport-height budget, not width-driven
+   oversized portraits. Preserve full portraits and keep booking within reach. */
+@media(min-width:1001px){
+ #base-panel{--bg-grid-gap:clamp(14px,1.3svh,22px);--bg-photo-h:clamp(140px,calc((100svh - 370px)/2),290px)}
+ #base-panel .backdrops{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--bg-grid-gap);width:min(100%,calc(var(--bg-photo-h)*1.5 + var(--bg-grid-gap)));max-width:none;align-items:start}
+ #base-panel .backdrop .image{aspect-ratio:3/4;max-height:var(--bg-photo-h)}
+ #base-panel .backdrop .caption{padding:7px 0 8px}
+ #base-panel .backdrop .name{font-size:clamp(23px,1.65vw,30px)}
+ #base-panel .etnika-bg-ideas{margin-top:16px}
+}
+@media(min-width:1001px) and (max-height:780px){
+ #base-panel{--bg-photo-h:clamp(125px,calc((100svh - 330px)/2),225px)}
+}
+@media(min-width:701px) and (max-width:1000px){
+ #base-panel .backdrops{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 }
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2></div>
