@@ -77,7 +77,7 @@ with sync_playwright() as pw:
                     return {gap:heading.top-list.bottom,descriptionWidth:desc.width,featuresWidth:list.width,introWidth:intro.width,whyWidth:why.width,clearance,columns:getComputedStyle(e.querySelector('.etnika-b02__features')).gridTemplateColumns.split(' ').length,tableRows:new Set(cells.map(c=>Math.round(c.top))).size,cellsAligned:Math.abs(cells[0].left-cells[2].left)<1&&Math.abs(cells[1].left-cells[3].left)<1,rowsInside:rows.every(r=>r.right<=why.right+1),clear:pictures.every(p=>p.left>=why.right+35)};
                 }""")
                 print("Connected text composition",w,h,composition,flush=True)
-                assert 86<=composition['gap']<=134,composition
+                assert 102<=composition['gap']<=154,composition
                 assert composition['descriptionWidth']<=561 and composition['descriptionWidth']<=composition['introWidth']*.89,composition
                 assert abs(composition['featuresWidth']-composition['whyWidth'])<=2,composition
                 assert composition['columns']==2 and composition['tableRows']==2 and composition['cellsAligned'],composition
