@@ -16219,6 +16219,17 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 #base-panel .tariff-step{position:relative}
 #base-panel .tariff-step::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * clamp(12px,1.65svh,19px));height:1px;background:rgba(21,19,19,.14);pointer-events:none}
 @media(max-width:700px){#base-panel .tariff-step::after{bottom:-9px}}
+
+/* Proximity: duration and its recommendation form one group; surcharge,
+   total and booking form a separate purchase group. No artificial row stretch. */
+#base-panel .tariff-recommendation{margin-top:clamp(10px,1.8svh,20px)}
+#base-panel .booking .order{padding-top:clamp(32px,4.6svh,52px)}
+#base-panel .booking .order .tariff-extra-guest{margin:0 0 4px;line-height:1.55}
+@media(max-width:1000px){#base-panel .tariff-recommendation{margin-top:14px}}
+@media(max-width:700px){
+ #base-panel .booking .order{padding-top:30px!important}
+ #base-panel .booking .order .tariff-extra-guest{margin:0 0 2px!important}
+}
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading tariff-heading-row"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2><div class="choice-header tariff-day-choice"><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div></div>
 <div class="choice-header tariff-format-choice" hidden><div class="format-switch" hidden aria-hidden="true" role="group" aria-label="Формат съёмки">
@@ -16236,8 +16247,7 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 <button class="duration" data-min="90" aria-pressed="false"><span class="indicator" aria-hidden="true"></span><span class="label">90 минут</span><span class="price">11 000 ₽</span><span class="capacity">До 6 человек</span></button>
 </div>
 <div class="tariff-recommendation"><span class="tariff-rec-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h5l2.5-4h9L23 10h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z"/><circle cx="16" cy="18" r="6"/><path d="M25 14h1"/></svg></span><div class="tariff-rec-copy"><p class="tariff-rec-title">Подойдёт для</p><p class="tariff-duration-ideas" id="duration-ideas" aria-live="polite">индивидуального портрета, съёмки вдвоём или короткой семейной фотосессии.</p></div></div>
-<p class="note">Дополнительный человек — 1 000 ₽ сверх лимита тарифа.</p>
-</div><div class="order"><div class="order-total" aria-live="polite"><div class="order-price" id="total">6 000 ₽</div><div class="order-summary" id="selection"><span id="selected-bg">Красный фон</span><span id="selected-bg-meta">45 минут · до 4 человек</span></div></div><a id="book" href="https://n1268189.yclients.com/" target="_blank" rel="noopener">Забронировать <span aria-hidden="true">↗</span></a></div></section><details class="included set-full tariff-base-included"><summary>Что входит в стоимость</summary><ul><li>Безлимитное число кадров</li><li>Цветные или ч/б фото на выбор</li><li>Портретные и в полный рост фото</li><li>Цветокоррекция base</li><li>Cхема света на выбор</li><li>Ретушь семи фотографий ИИ</li><li>Гайд c фотопозированием</li><li>Готовые фото течение 24 часов после съёмки</li><li>Дизайнерские стулья</li><li>Реквизит</li><li>Гримерная зона</li><li>Отпариватель</li><li>Wi-Fi, колонка Алиса с Яндекс Плюсом.</li></ul></details>
+</div><div class="order"><p class="note tariff-extra-guest">Дополнительный человек — 1 000 ₽ сверх лимита тарифа.</p><div class="order-total" aria-live="polite"><div class="order-price" id="total">6 000 ₽</div><div class="order-summary" id="selection"><span id="selected-bg">Красный фон</span><span id="selected-bg-meta">45 минут · до 4 человек</span></div></div><a id="book" href="https://n1268189.yclients.com/" target="_blank" rel="noopener">Забронировать <span aria-hidden="true">↗</span></a></div></section><details class="included set-full tariff-base-included"><summary>Что входит в стоимость</summary><ul><li>Безлимитное число кадров</li><li>Цветные или ч/б фото на выбор</li><li>Портретные и в полный рост фото</li><li>Цветокоррекция base</li><li>Cхема света на выбор</li><li>Ретушь семи фотографий ИИ</li><li>Гайд c фотопозированием</li><li>Готовые фото течение 24 часов после съёмки</li><li>Дизайнерские стулья</li><li>Реквизит</li><li>Гримерная зона</li><li>Отпариватель</li><li>Wi-Fi, колонка Алиса с Яндекс Плюсом.</li></ul></details>
 
 </div>
 <div class="stage unified" id="set-panel" hidden>
