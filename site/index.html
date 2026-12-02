@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261201-december-revision-v7">
+<meta name="etnika-build" content="20261202-december-revision-v8">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -36,8 +36,8 @@ window.addEventListener('pageshow',function(event){
 }
 </style>
 
-<link rel="preload" as="image" href="assets/hero-carousel/scarf-from-approved-reference-20261104.webp" media="(min-width:761px)">
-<link rel="preload" as="image" href="assets/hero-carousel/scarf-mobile-v2.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="assets/hero-carousel/hero-paper-wide.jpg" media="(min-width:761px)">
+<link rel="preload" as="image" href="assets/hero-carousel/hero-paper-mobile.jpg" media="(max-width:760px)">
 <style>
 #etnika-block-02-final{
   --paper:#f3f0eb;
@@ -14348,16 +14348,16 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
 </header>
 <div id="etnika-brand-flight" class="esh__flight" aria-hidden="true">ЭТНИКА</div>
 <main id="etnika-review-flow" aria-label="Главная страница ЭТНИКА">
-<section id="etnika-hero" class="etnika-carousel" aria-label="ЭТНИКА — студия автопортрета" data-static="true">
+<section id="etnika-hero" class="etnika-carousel is-red" aria-label="ЭТНИКА — студия автопортрета" data-static="true">
 <div class="ec-slidebox" aria-hidden="true">
-  <div class="ec-slide ec-slide--scarf is-current" data-tone="dark" data-name="Красная ткань на чёрном"><picture><source media="(max-width:760px)" srcset="assets/hero-carousel/scarf-mobile-v2.webp"><img class="ec-photo" src="assets/hero-carousel/scarf-from-approved-reference-20261104.webp" alt="" decoding="async" fetchpriority="high"></picture></div>
+  <div class="ec-slide ec-slide--red is-current" data-tone="dark" data-name="Красный бумажный фон — новая съёмка"><picture><source media="(max-width:760px)" srcset="assets/hero-carousel/hero-paper-mobile.jpg"><img class="ec-photo" src="assets/hero-carousel/hero-paper-wide.jpg" width="2752" height="1536" alt="" decoding="async" fetchpriority="high"></picture></div>
 </div>
 <div class="ec-shell">
   <header class="ec-top"><div class="ec-award" aria-label="Хорошее место 2026"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 45" aria-hidden="true"><path d="M18 43S33 28 33 16.5A15 15 0 1 0 3 16.5C3 28 18 43 18 43Z" fill="none" stroke="#d21b27" stroke-width="2.3"/><circle cx="18" cy="16" r="5.5" fill="none" stroke="#d21b27" stroke-width="2"/></svg><span>Хорошее<br>место 2026</span></div></header>
   <div class="ec-content"><div class="ec-lockup"><h1 class="ec-brand">ЭТНИКА</h1><img class="ec-love" src="assets/hero-carousel/love-heart-reference.png" alt="это по любви" width="174" height="190"></div><h2 class="ec-heading">Профессиональные снимки<br>без фотографа</h2><div class="ec-actions"><a class="ec-book ec-book--primary" href="https://n1268189.yclients.com/" target="_blank" rel="noopener noreferrer"><span>Выбрать время</span><span class="ec-arrow" aria-hidden="true">→</span></a><a class="ec-book ec-book--secondary" href="#etnika-process-interactive"><span>Как это работает</span><span class="ec-arrow" aria-hidden="true">↓</span></a></div></div>
   <div class="ec-bottom"><div>Ленинская Слобода, 26А<br>Автозаводская · Москва</div><div class="ec-controls" role="group" aria-label="Выбор фотографии"><button class="ec-dot" type="button" aria-label="Показать: красный бумажный фон" aria-current="true" data-slide="0"></button><button class="ec-dot" type="button" aria-label="Показать: девушка с красной тканью" aria-current="false" data-slide="1"></button><button class="ec-dot" type="button" aria-label="Показать: чёрно-белый портрет" aria-current="false" data-slide="2"></button><button class="ec-dot" type="button" aria-label="Показать: оригинальный светлый фон" aria-current="false" data-slide="3"></button></div><div>10:00–22:00<br>7 дней в неделю</div></div>
 </div>
-<p class="ec-screenreader" role="status" aria-live="polite" id="etnika-slide-status">Девушка с красной тканью.</p>
+<p class="ec-screenreader" role="status" aria-live="polite" id="etnika-slide-status">Красный бумажный фон.</p>
 </section>
 </main>
 
@@ -17344,6 +17344,13 @@ host.dataset.initialized='true';})();
 
 <style id="etnika-dec01-revision">
 #etnika-hero[data-static] .ec-slide:not(.is-current),#etnika-hero[data-static] .ec-controls{display:none!important}
+/* Static hero has exactly two visible metadata columns. Hidden carousel
+   controls must never shift the opening hours into the middle column. */
+#etnika-hero.etnika-carousel[data-static] .ec-bottom{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+}
+#etnika-hero.etnika-carousel[data-static] .ec-bottom>div:first-child{grid-column:1!important;grid-row:1!important;text-align:left!important}
+#etnika-hero.etnika-carousel[data-static] .ec-bottom>div:last-child{grid-column:2!important;grid-row:1!important;text-align:right!important}
 #etnika-review-flow #etnika-space-photo .spf-gallery{display:block!important;grid-template-columns:1fr!important;height:auto!important;min-height:0!important;max-height:none!important}
 #etnika-review-flow #etnika-space-photo .spf-side{display:none!important}
 #etnika-review-flow #etnika-space-photo .spf-main{position:relative!important;width:100%!important;height:clamp(360px,65svh,760px)!important;max-height:none!important;min-height:0!important}

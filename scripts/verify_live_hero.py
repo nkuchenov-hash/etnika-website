@@ -70,6 +70,11 @@ with sync_playwright() as pw:
         assert hero.locator('.ec-book--primary').get_attribute('href')==BOOKING
         assert hero.locator('.ec-book--secondary').get_attribute('href')=='#etnika-process-interactive'
         check_image(hero.locator('.ec-photo'))
+        assert hero.locator('.ec-slide--red.is-current').count()==1, 'Wrong static hero photograph'
+        assert hero.locator('.ec-photo').evaluate("e=>e.currentSrc").endswith("hero-paper-mobile.jpg" if width<=760 else "hero-paper-wide.jpg")
+        bottom=hero.locator('.ec-bottom').evaluate("""e=>{const b=e.getBoundingClientRect(),a=e.firstElementChild.getBoundingClientRect(),z=e.lastElementChild.getBoundingClientRect();return {left:a.left-b.left,right:b.right-z.right,bottom:Math.abs(a.bottom-z.bottom),align:getComputedStyle(e.lastElementChild).textAlign,hours:e.lastElementChild.textContent.trim(),cols:getComputedStyle(e).gridTemplateColumns.split(' ').length}}""")
+        assert abs(bottom['left'])<=2 and abs(bottom['right'])<=2 and bottom['bottom']<=2 and bottom['cols']==2 and bottom['align']=='right' and '7 дней в неделю' in bottom['hours'],bottom
+        print(f"PASS HERO {width}x{height}: red original, address left, hours right",flush=True)
         page.screenshot(path=str(OUT/f"etnika-live-first-screen-{width}x{height}.png"))
         stories=page.locator('#etnika-stories')
         cards=stories.locator('.story-card')
