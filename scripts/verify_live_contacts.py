@@ -11,7 +11,7 @@ BASE = "https://nkuchenov-hash.github.io/etnika-website/site/"
 SHA = os.environ.get("GITHUB_SHA", "manual")[:12]
 OUT = Path("reports")
 OUT.mkdir(exist_ok=True)
-SIZES = [(1440, 900), (1366, 768), (390, 844)]
+SIZES = [(1920, 1080), (1558, 886), (1440, 900), (1366, 768), (390, 844)]
 MEASURE = r"""() => {
   const section = document.getElementById('etnika-contacts-source');
   const copy = section?.querySelector('.location-copy');
@@ -20,10 +20,21 @@ MEASURE = r"""() => {
   const line = reviews?.querySelector('.etnika-editorial-top');
   const rect = e => e.getBoundingClientRect();
   const pc = getComputedStyle(copy);
+  const header = document.querySelector('#etnika-site-header');
+  const booking = copy.querySelector('.btn');
+  const map = section.querySelector('.location-map');
   const pr = getComputedStyle(reviews);
   return {
     viewport: [innerWidth, innerHeight],
     sectionHeight: rect(section).height,
+    availableHeight: innerHeight - rect(header).height,
+    headerHeight: rect(header).height,
+    headingY: rect(heading).top,
+    bookingBottom: rect(booking).bottom,
+    mapHeight: rect(map).height,
+    sectionTop: rect(section).top,
+    sectionBottom: rect(section).bottom,
+    bodyFont: getComputedStyle(copy.querySelector('p.etnika-route')).fontSize,
     copyHeight: rect(copy).height,
     padTop: parseFloat(pc.paddingTop),
     padBottom: parseFloat(pc.paddingBottom),
@@ -37,10 +48,12 @@ MEASURE = r"""() => {
 }"""
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(headless=True)
+    import shutil
+    local_chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable")
+    browser = pw.chromium.launch(headless=True, **({"executable_path": local_chrome} if local_chrome else {}))
     for width, height in SIZES:
         page = browser.new_page(viewport={"width": width, "height": height})
-        page.goto(BASE + f"?contacts-check={SHA}", wait_until="load", timeout=50000)
+        page.goto(os.environ.get("ETNIKA_TEST_URL", BASE) + f"?contacts-check={SHA}", wait_until="load", timeout=50000)
         page.locator("#etnika-contacts-source h2").wait_for(timeout=20000)
         # Some on-page navigation/redirect scripts can replace the document
         # just after DOMContentLoaded. Retry the *read-only* measurements.
@@ -48,7 +61,11 @@ with sync_playwright() as pw:
         for navigation_retry in range(8):
             try:
                 page.evaluate("() => document.fonts.ready")
-                page.locator("#etnika-contacts-source").scroll_into_view_if_needed()
+                page.evaluate("""() => {
+                  const el=document.querySelector('#etnika-contacts-source');
+                  const header=document.querySelector('#etnika-site-header');
+                  window.scrollTo({top:el.getBoundingClientRect().top+scrollY-header.getBoundingClientRect().height,behavior:'instant'});
+                }""")
                 page.wait_for_timeout(500)
                 data = page.evaluate(MEASURE)
                 break
@@ -68,6 +85,10 @@ with sync_playwright() as pw:
         if width >= 1101:
             assert abs(data["headingOffset"] - data["padTop"]) <= 1.1, ("Extra gap above contacts heading", data)
             assert abs(data["sectionHeight"] - data["copyHeight"]) <= 1.1, ("Contacts section stretches past content", data)
+            assert data["sectionHeight"] <= data["availableHeight"] + 2, ("Contacts exceed usable desktop viewport", data)
+            assert data["headingY"] >= data["headerHeight"] - 2, ("Heading behind fixed header", data)
+            assert data["bookingBottom"] <= height + 2, ("Booking button below viewport", data)
+            assert data["bodyFont"] == "18px", ("Desktop body type changed", data)
         page.locator("#etnika-contacts-source").screenshot(path=str(OUT / f"etnika-live-contacts-{width}x{height}.png"), timeout=30000)
         page.close()
     browser.close()
