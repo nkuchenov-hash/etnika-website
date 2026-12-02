@@ -16230,6 +16230,21 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
  #base-panel .booking .order{padding-top:30px!important}
  #base-panel .booking .order .tariff-extra-guest{margin:0 0 2px!important}
 }
+
+/* Heading hierarchy: keep the numbered headings visually distinct from
+   their options, with a larger heading-to-content gap than between options. */
+#base-panel .scene h2.tariff-step,#base-panel .booking h2.tariff-step{margin-bottom:clamp(38px,4.7svh,54px)}
+#base-panel .tariff-step::after{bottom:-13px}
+#base-panel .booking .duration .label,#base-panel .booking .duration .price{font-size:clamp(28px,2.1vw,37px)}
+#base-panel .booking .duration,#base-panel .booking .duration:last-child{padding:clamp(10px,1.3svh,15px) 0}
+@media(max-width:1000px){
+ #base-panel .scene h2.tariff-step,#base-panel .booking h2.tariff-step{margin-bottom:34px}
+}
+@media(max-width:700px){
+ #base-panel .scene h2.tariff-step,#base-panel .booking h2.tariff-step{margin-bottom:30px!important}
+ #base-panel .tariff-step::after{bottom:-10px}
+ #base-panel .booking .duration .label,#base-panel .booking .duration .price{font-size:28px}
+}
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading tariff-heading-row"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2><div class="choice-header tariff-day-choice"><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div></div>
 <div class="choice-header tariff-format-choice" hidden><div class="format-switch" hidden aria-hidden="true" role="group" aria-label="Формат съёмки">
