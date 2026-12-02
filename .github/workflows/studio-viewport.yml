@@ -1,0 +1,56 @@
+name: Studio gallery viewport regression
+on:
+  push:
+    branches: [main]
+    paths: ['site/index.html', '.github/workflows/studio-viewport.yml']
+  workflow_dispatch:
+jobs:
+  gallery:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Measure gallery and section boundaries
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          Path('reports').mkdir(exist_ok=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for w,h in [(1920,1080),(1662,896),(1366,768),(1280,600),(390,844),(375,667)]:
+                  page=browser.new_page(viewport={'width':w,'height':h})
+                  page.goto(Path('site/index.html').resolve().as_uri(),wait_until='domcontentloaded')
+                  page.evaluate('document.fonts.ready')
+                  s=page.locator('#etnika-space-photo')
+                  for n in range(5):
+                      s.locator('.spf-tab').nth(n).click()
+                      s.locator('.spf-main-img').evaluate('e=>e.decode()')
+                      result=s.evaluate("""s=>{
+                        const q=x=>s.querySelector(x),b=e=>e.getBoundingClientRect();
+                        const v=b(q('.spf-view')),f=b(q('.spf-photo-frame')),n=b(q('.spf-nav')),section=b(s),shell=b(q('.spf-shell')),next=b(s.nextElementSibling);
+                        const padding=parseFloat(getComputedStyle(s).paddingBottom)||0;
+                        const header=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--etnika-nav-height'))||60;
+                        return {view:v.height,expected:innerHeight-header,photo:f.height,nav:n.height,sectionBottom:section.bottom,navBottom:n.bottom,shellBottom:shell.bottom,nextTop:next.top,padding,photoBottom:f.bottom,navTop:n.top,tabSize:parseFloat(getComputedStyle(q('.spf-tab')).fontSize),tabBottom:Math.max(...Array.from(s.querySelectorAll('.spf-tab'),e=>b(e).bottom)),visible:document.elementFromPoint(n.left+5,n.top+5)?.closest('#etnika-space-photo')!==null};
+                      }""")
+                      print(w,h,n,result,flush=True)
+                      assert abs(result['view']-result['expected'])<=2,result
+                      assert result['photo']>0 and result['nav']>=44,result
+                      assert result['navBottom']<=result['shellBottom']+1,result
+                      assert result['navBottom']+result['padding']<=result['sectionBottom']+2,result
+                      assert result['nextTop']>=result['sectionBottom']-1,result
+                      assert result['photoBottom']<=result['navTop']+1,result
+                      assert result['tabBottom']<=result['navBottom']+1,result
+                      assert 12<=result['tabSize']<=14,result
+                  s.locator('.spf-tab').first.click()
+                  s.locator('.spf-view').evaluate("e=>window.scrollBy(0,e.getBoundingClientRect().top- (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--etnika-nav-height'))||60))")
+                  page.screenshot(path=f'reports/space-{w}x{h}.png')
+                  page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-viewport-screenshots
+          path: reports/
