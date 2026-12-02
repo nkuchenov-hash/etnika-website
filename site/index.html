@@ -16115,12 +16115,12 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 }
 
 /* Day switch joins the main headline; the two selection steps start directly below. */
-.tariffs-main .tariff-heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(20px,3vw,54px);margin-bottom:clamp(28px,4.2svh,48px)}
+.tariffs-main .tariff-heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(20px,3vw,54px);margin-bottom:clamp(44px,6svh,72px)}
 .tariffs-main .tariff-heading-row .tariff-title{min-width:0;margin:0}
 .tariffs-main .tariff-day-choice{flex:none;margin:0;padding:0;align-items:flex-end}
 .tariffs-main .tariff-day-choice .modes{margin:0;padding:0}
-#base-panel .tariff-step{display:flex;align-items:baseline;gap:14px;margin:0 0 clamp(16px,2.1svh,24px)}
-#base-panel .tariff-step-num{font:400 clamp(22px,1.8vw,32px)/1 Forum,Georgia,serif;color:var(--red)}
+#base-panel .tariff-step{display:flex;align-items:baseline;gap:16px;margin:0 0 clamp(24px,3svh,36px)}
+#base-panel .tariff-step-num{font:inherit;letter-spacing:inherit;color:var(--red);flex:none}
 #base-panel .booking-before-order{min-height:0;display:flow-root}
 #base-panel .booking-before-order [aria-label="Время съёмки"]{display:block}
 @media(min-width:1001px) and (max-width:1450px){
@@ -16128,12 +16128,11 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
  .tariffs-main .tariff-day-choice{margin-left:auto}
 }
 @media(max-width:1000px){
- .tariffs-main .tariff-heading-row{flex-wrap:wrap;gap:18px;margin-bottom:26px}
+ .tariffs-main .tariff-heading-row{flex-wrap:wrap;gap:18px;margin-bottom:36px}
  .tariffs-main .tariff-day-choice{margin-left:auto}
 }
 @media(max-width:700px){
- #base-panel .tariff-step{gap:10px;font-size:28px;margin-bottom:14px}
- #base-panel .tariff-step-num{font-size:23px}
+ #base-panel .tariff-step{gap:10px;font-size:28px;margin-bottom:20px!important}
 }
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading tariff-heading-row"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2><div class="choice-header tariff-day-choice"><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div></div>
