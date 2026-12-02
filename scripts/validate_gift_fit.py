@@ -8,7 +8,7 @@ REPORTS = ROOT / "reports"
 REPORTS.mkdir(exist_ok=True)
 
 SIZES = [(1102, 600), (1280, 720), (1366, 768), (1440, 900),
-         (1671, 896), (1920, 1080), (390, 844), (375, 667), (768, 1024)]
+         (1536, 874), (1638, 932), (1671, 896), (1920, 1080), (390, 844), (375, 667), (768, 1024)]
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True)
@@ -18,14 +18,19 @@ with sync_playwright() as pw:
         page.goto((ROOT / "site/index.html").as_uri(),
                   wait_until="domcontentloaded", timeout=45000)
         page.wait_for_function("() => document.querySelector('#etnika-review-flow > section#etnika-gift')")
-        page.evaluate("""() => {
-            document.documentElement.style.scrollBehavior='auto';
-            const g=document.querySelector('#etnika-review-flow > section#etnika-gift');
-            const header=document.getElementById('etnika-site-header');
-            const top=g.getBoundingClientRect().top+window.scrollY;
-            window.scrollTo(0,top-header.getBoundingClientRect().height);
-        }""")
-        page.wait_for_timeout(180)
+        # Use the actual navigation handler instead of artificially positioning
+        # the section, which previously hid the beige strip regression.
+        page.evaluate("() => document.fonts.ready")
+        link = page.locator('#etnika-site-header a[href="#etnika-gift"]:visible').first
+        if link.count():
+            link.click()
+        else:
+            page.locator('#etnika-site-header a[href="#etnika-gift"]').first.evaluate("(a) => a.click()")
+        page.wait_for_function("""() => Math.abs(
+            document.getElementById('etnika-gift').getBoundingClientRect().top -
+            document.getElementById('etnika-site-header').getBoundingClientRect().bottom
+        ) <= 2""", timeout=10000)
+        page.wait_for_timeout(400)
         v = page.evaluate("""() => {
             const root=document.querySelector('#etnika-review-flow > section#etnika-gift');
             const el=s=>root.querySelector(s);
@@ -180,7 +185,12 @@ with sync_playwright() as pw:
             assert v[elem]["bottom"] <= v["section"]["bottom"]+2, f"{label}: {elem} clipped at section end: {v}"
         # The section prefers one viewport but NEVER cuts off CTA or copy
         # when its natural content is taller on short/narrow screens.
-        visible_height=height-v["header"]["height"]
+        visible_height=height-v["header"]["bottom"]
+        assert abs(v["section"]["top"]-v["header"]["bottom"])<=2, (
+            f"{label}: preceding beige section visible under menu: {v}")
+        if width>1100:
+            assert abs(v["section"]["bottom"]-height)<=4, (
+                f"{label}: certificate does not reach the bottom of the browser exactly: {v}")
         assert v["section"]["height"] >= 400, (
             f"{label}: gift collapsed and cannot show its complete content: {v}")
         if width>1100:
@@ -215,6 +225,9 @@ with sync_playwright() as pw:
                         full_page=False)
         print(f"PASS GIFT {label}: section={v['section']['height']:.1f}px "
               f"title={v['title']['height']:.1f}px "
+              f"video-top={v['section']['top']:.1f}px "
+              f"video-bottom={v['section']['bottom']:.1f}px "
+              f"menu-bottom={v['header']['bottom']:.1f}px "
               f"button-bottom={v['button']['bottom']:.1f}px "
               f"footer-bottom={v['footer']['bottom']:.1f}px "
               f"inner-gaps={v['innerGaps']} "
