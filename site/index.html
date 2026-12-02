@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261202-december-revision-v14">
+<meta name="etnika-build" content="20261202-december-revision-v15">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15337,7 +15337,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
   var block=document.getElementById('etnika-space-photo');
   if(!block||block.dataset.ready==='true')return;
   block.dataset.ready='true';
-  var img=block.querySelector('.spf-main-img'), frame=block.querySelector('.spf-photo-frame');
+  var img=block.querySelector('.spf-main-img'), frame=block.querySelector('.spf-photo-frame'), view=block.querySelector('.spf-view');
   var title=block.querySelector('.spf-main-title'), sub=block.querySelector('.spf-main-sub');
   var count=block.querySelector('.spf-counter'), prev=block.querySelector('.spf-prev'), next=block.querySelector('.spf-next');
   var tabs=Array.from(block.querySelectorAll('.spf-tab'));
@@ -15472,8 +15472,21 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     prev.disabled=next.disabled=group.photos.length<2;
     tabs.forEach(function(tab,i){tab.classList.toggle('is-active',i===sectionIndex);tab.setAttribute('aria-pressed',String(i===sectionIndex));});
   }
-  function step(delta){var total=sections[sectionIndex].photos.length;photoIndex=(photoIndex+delta+total)%total;render();}
-  tabs.forEach(function(tab){tab.addEventListener('click',function(){sectionIndex=Number(tab.dataset.index);photoIndex=0;render();});});
+  // A focused bottom tab can cause the browser to scroll the page by only part
+  // of the missing row. Keep the whole gallery visible after any interaction.
+  function alignView(){
+    var header=document.getElementById('etnika-site-header');
+    var top=header?Math.max(0,header.getBoundingClientRect().bottom):0;
+    var bounds=view.getBoundingClientRect(), delta=bounds.top-top;
+    if(Math.abs(delta)>1 && (bounds.top<top-1 || bounds.bottom>document.documentElement.clientHeight+1))
+      window.scrollTo({top:Math.max(0,window.scrollY+delta),behavior:'instant'});
+  }
+  function afterInteraction(){
+    alignView();
+    requestAnimationFrame(alignView);
+  }
+  function step(delta){var total=sections[sectionIndex].photos.length;photoIndex=(photoIndex+delta+total)%total;render();afterInteraction();}
+  tabs.forEach(function(tab){tab.addEventListener('click',function(){sectionIndex=Number(tab.dataset.index);photoIndex=0;render();afterInteraction();});});
   prev.addEventListener('click',function(){step(-1);});
   next.addEventListener('click',function(){step(1);});
   block.querySelector('.spf-main').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}});
@@ -17399,9 +17412,9 @@ host.dataset.initialized='true';})();
  color:#ef4855!important;opacity:1!important;font-weight:inherit!important;text-shadow:none!important;
 }
 #etnika-review-flow #etnika-space-photo .spf-view{
- display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;
- flex:none;min-width:0;min-height:0;height:calc(100svh - var(--etnika-nav-height,60px));
- grid-template-rows:minmax(0,1fr) max-content;
+ display:grid;grid-template-rows:minmax(0,1fr) max-content;gap:8px;
+ flex:none;min-width:0;min-height:0;height:calc(100dvh - var(--etnika-nav-height,60px));
+ overflow-anchor:none;
  box-sizing:border-box;
 }
 #etnika-review-flow #etnika-space-photo .spf-gallery{
@@ -17485,6 +17498,7 @@ host.dataset.initialized='true';})();
  font-size:clamp(12px,.8vw,14px)!important;font-weight:100!important;line-height:1.25!important;letter-spacing:.065em!important;
 }
 #etnika-review-flow #etnika-space-photo .spf-nav .spf-tab.is-active{color:#fff!important}
+#etnika-review-flow #etnika-space-photo .spf-nav .spf-tab:focus-visible{outline:1px solid #fff;outline-offset:-2px}
 @container(max-width:620px){
  #etnika-review-flow #etnika-space-photo .spf-meta{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px}
  #etnika-review-flow #etnika-space-photo .spf-toolbar{justify-content:flex-end}
