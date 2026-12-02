@@ -11219,6 +11219,9 @@ section[id]{scroll-margin-top:var(--etnika-nav-height);}
    height:auto!important;min-width:0!important;box-sizing:border-box!important;
    padding:var(--etnika-section-outer,96px) clamp(28px,3vw,58px)!important;
    justify-content:flex-start!important;
+   /* Old grid row-gap also applied to the later flex column, duplicating
+      the margins between every direct child. Keep only the explicit margins. */
+   display:flex!important;flex-direction:column!important;gap:0!important;
  }
  #etnika-review-flow > section#etnika-contacts-source .location-copy h2.etnika-section-heading{
    margin:0 0 16px!important;
