@@ -1,0 +1,26 @@
+name: Verify contacts viewport
+on:
+  push:
+    branches: [main]
+    paths: ['site/index.html', 'scripts/verify_live_contacts.py', '.github/workflows/contacts-viewport.yml']
+  workflow_dispatch:
+concurrency:
+  group: etnika-contacts-viewport
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --disable-pip-version-check playwright==1.56.0
+      - name: Verify contacts geometry with real Chromium
+        run: |
+          python3 -m http.server 8765 > /tmp/etnika-http.log 2>&1 &
+          ETNIKA_TEST_URL=http://127.0.0.1:8765/site/ python3 scripts/verify_live_contacts.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contacts-viewport-screenshots
+          path: reports/etnika-live-contacts-*.png
+          if-no-files-found: ignore
