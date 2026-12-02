@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261202-december-revision-v9">
+<meta name="etnika-build" content="20261202-december-revision-v10">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -17199,35 +17199,46 @@ host.dataset.initialized='true';})();
 #etnika-review-flow #etnika-extra h2.ee-title{font:400 clamp(24px,2.1vw,36px)/1.15 Forum,serif!important;margin:0 0 14px!important;letter-spacing:normal!important;text-transform:none!important}
 #etnika-review-flow #etnika-extra .ee-list{display:block!important;max-width:760px}
 #etnika-review-flow #etnika-extra .ee-item{min-height:0!important;padding:12px 0!important}
-/* December: the text sequence must not inherit the height of the photo rows.
-   Keep the established picture positions and shared outer section guides. */
+/* December 2: preserve the 2x2 feature table, make the introductory
+   prose taller by narrowing its measure, and reserve real editorial air
+   between the text groups and the closest photograph. */
 @media(min-width:1101px){
  #etnika-review-flow > #etnika-block-02-final .etnika-about-left{
-  display:flex!important;flex-direction:column!important;grid-column:1/13!important;grid-row:1/4!important;
+  --about-photo-clearance:clamp(36px,3vw,64px);
+  --about-copy-width:calc(91.666667% - var(--about-photo-clearance));
+  display:flex!important;flex-direction:column!important;
+  grid-column:1/13!important;grid-row:1/4!important;
   align-self:start!important;align-items:flex-start!important;min-width:0!important;
-  gap:clamp(40px,3vw,60px)!important;
+  gap:clamp(88px,5.5vw,132px)!important;
  }
  #etnika-review-flow > #etnika-block-02-final .etnika-about-intro{
   width:100%!important;min-width:0!important;
  }
  #etnika-review-flow > #etnika-block-02-final .etnika-about-intro .etnika-b02__description{
-  width:84%!important;max-width:620px!important;
+  width:var(--about-copy-width)!important;max-width:560px!important;
  }
  #etnika-review-flow > #etnika-block-02-final .etnika-about-intro > .etnika-b02__features{
-  width:84%!important;max-width:620px!important;grid-template-columns:minmax(0,1fr)!important;
+  width:var(--about-copy-width)!important;max-width:none!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  border-top:1px solid rgba(23,21,20,.17)!important;border-left:0!important;
  }
  #etnika-review-flow > #etnika-block-02-final .etnika-about-intro .etnika-b02__feature{
-  min-height:clamp(56px,3.8vw,72px)!important;
-  border-left:0!important;border-right:0!important;
- }
- #etnika-review-flow > #etnika-block-02-final .etnika-about-intro .etnika-b02__feature:nth-child(n){
+  min-width:0!important;min-height:clamp(76px,4.6vw,104px)!important;
   border-top:0!important;border-bottom:1px solid rgba(23,21,20,.17)!important;
  }
- #etnika-review-flow > #etnika-block-02-final .etnika-about-intro .etnika-b02__feature:first-child{
-  border-top:1px solid rgba(23,21,20,.17)!important;
+ #etnika-review-flow > #etnika-block-02-final .etnika-about-intro .etnika-b02__feature:nth-child(odd){
+  border-right:1px solid rgba(23,21,20,.17)!important;padding-left:0!important;
  }
- #etnika-review-flow > #etnika-block-02-final .etnika-about-left > #etnika-studio-features{
-  width:91.6667%!important;max-width:100%!important;align-self:flex-start!important;margin:0!important;
+ #etnika-review-flow > #etnika-block-02-final .etnika-about-intro .etnika-b02__feature:nth-child(even){
+  border-right:0!important;padding-right:0!important;
+ }
+ #etnika-review-flow > #etnika-block-02-final .etnika-about-left > #etnika-studio-features.etnika-editorial-why{
+  width:var(--about-copy-width)!important;max-width:var(--about-copy-width)!important;
+  align-self:flex-start!important;margin:0!important;min-width:0!important;
+ }
+ #etnika-review-flow > #etnika-block-02-final #etnika-studio-features .etnika-editorial-benefits,
+ #etnika-review-flow > #etnika-block-02-final #etnika-studio-features .etnika-editorial-benefits details{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
  }
 }
 @media(max-width:700px){#etnika-review-flow #etnika-space-photo .spf-main{height:clamp(340px,56svh,520px)!important}#etnika-space-photo .spf-inner-nav{right:12px;bottom:12px}}

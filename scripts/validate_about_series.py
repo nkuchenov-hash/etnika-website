@@ -71,13 +71,17 @@ with sync_playwright() as pw:
                     const box=s=>e.querySelector(s).getBoundingClientRect();
                     const intro=box('.etnika-about-intro'), desc=box('.etnika-b02__description'), list=box('.etnika-b02__features'), why=box('#etnika-studio-features'), heading=box('#etnika-why-title');
                     const pictures=[...e.querySelectorAll('.bp-frame img')].map(i=>i.getBoundingClientRect());
-                    return {gap:heading.top-list.bottom,descriptionWidth:desc.width,featuresWidth:list.width,introWidth:intro.width,columns:getComputedStyle(e.querySelector('.etnika-b02__features')).gridTemplateColumns.split(' ').length,clear: pictures.every(p=>p.left>=intro.right-1 || p.right<=intro.left || p.bottom<=intro.top || p.top>=intro.bottom)&&pictures.every(p=>p.left>=why.right-1 || p.right<=why.left || p.bottom<=why.top || p.top>=why.bottom)};
+                    const cells=[...e.querySelectorAll('.etnika-b02__feature')].map(i=>i.getBoundingClientRect());
+                    const rows=[...e.querySelectorAll('.etnika-editorial-benefits summary')].map(i=>i.getBoundingClientRect());
+                    const clearance=Math.min(...pictures.map(p=>p.left-why.right));
+                    return {gap:heading.top-list.bottom,descriptionWidth:desc.width,featuresWidth:list.width,introWidth:intro.width,whyWidth:why.width,clearance,columns:getComputedStyle(e.querySelector('.etnika-b02__features')).gridTemplateColumns.split(' ').length,tableRows:new Set(cells.map(c=>Math.round(c.top))).size,cellsAligned:Math.abs(cells[0].left-cells[2].left)<1&&Math.abs(cells[1].left-cells[3].left)<1,rowsInside:rows.every(r=>r.right<=why.right+1),clear:pictures.every(p=>p.left>=why.right+35)};
                 }""")
                 print("Connected text composition",w,h,composition,flush=True)
-                assert 38<=composition['gap']<=62, composition
-                assert composition['descriptionWidth']<=composition['introWidth']*.85 and composition['descriptionWidth']<=621,composition
-                assert composition['featuresWidth']<=composition['introWidth']*.85 and composition['columns']==1,composition
-                assert composition['clear'],composition
+                assert 86<=composition['gap']<=134,composition
+                assert composition['descriptionWidth']<=561 and composition['descriptionWidth']<=composition['introWidth']*.89,composition
+                assert abs(composition['featuresWidth']-composition['whyWidth'])<=2,composition
+                assert composition['columns']==2 and composition['tableRows']==2 and composition['cellsAligned'],composition
+                assert composition['clearance']>=35 and composition['rowsInside'] and composition['clear'],composition
             rows=about.locator(".etnika-editorial-benefits details")
             # In current Chromium, verify actual intermediate heights in both directions.
             motion=rows.first.evaluate("""async d => {
@@ -98,6 +102,13 @@ with sync_playwright() as pw:
                 rows.nth(i).locator("summary").click()
                 assert rows.nth(i).get_attribute("open") is not None
                 assert about.locator(".etnika-editorial-benefits details[open]").count()==1
+                if w>1100:
+                    expanded=rows.nth(i).evaluate("""d=>{
+                        const r=d.getBoundingClientRect(), p=d.querySelector('p').getBoundingClientRect();
+                        const left=Math.min(...[...document.querySelectorAll('#etnika-block-02-final .bp-frame img')].map(i=>i.getBoundingClientRect().left));
+                        return {rowGap:left-r.right,paragraphGap:left-p.right};
+                    }""")
+                    assert min(expanded.values())>=35, expanded
             rows.nth(5).locator("summary").click()
             assert about.locator(".etnika-editorial-benefits details[open]").count()==0
             assert all(x["size"]==(18 if w>=761 else 16) for x in facts["body"] if x["role"]=="body"), facts["body"]
