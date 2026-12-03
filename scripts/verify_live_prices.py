@@ -68,23 +68,31 @@ with sync_playwright() as pw:
         details=host.locator('#base-panel details')
         assert details.get_attribute('open') is not None, 'Inclusions must be expanded by default'
         assert details.locator('li:visible').count()==13
+        for background, filename in (("Белый","tariff-white-approved.webp"),("Бежевый","tariff-beige-approved.webp")):
+            img=host.locator(f'[data-bg="{background}"] img')
+            assert img.get_attribute("src") == "assets/extra/"+filename
+            assert img.evaluate("e=>e.naturalWidth>=1500 && e.naturalHeight>=2000"), "Approved original must load"
         def verify_photo_alignment():
             geometry = host.evaluate("""e=>{
                 const r=e.shadowRoot, box=s=>r.querySelector(s).getBoundingClientRect();
+                const css=s=>getComputedStyle(r.querySelector(s));
                 const photos=[...r.querySelectorAll('#base-panel .backdrop .image')].map(e=>e.getBoundingClientRect());
-                const last=box('#base-panel .tariff-base-included li:last-child');
-                return {galleryBottom:box('#base-panel .backdrops').bottom,
-                        bookingBottom:box('#base-panel .booking').bottom,
-                        inclusionsBottom:box('#base-panel .tariff-base-included').bottom,
-                        lastItemBottom:last.bottom,
-                        photoBottom:Math.max(...photos.map(p=>p.bottom)),
-                        heights:photos.map(p=>p.height)};
+                const gallery=box('#base-panel .backdrops');
+                return {galleryWidth:gallery.width,galleryHeight:gallery.height,
+                        galleryBottom:gallery.bottom,bookingBottom:box('#base-panel .booking').bottom,
+                        ratios:photos.map(p=>p.height/p.width),heights:photos.map(p=>p.height),
+                        columns:css('#base-panel .tariff-base-included ul').columnCount,
+                        listFont:parseFloat(css('#base-panel .tariff-base-included ul').fontSize),
+                        recommendationPadding:parseFloat(css('#base-panel .tariff-recommendation').paddingTop),
+                        orderPadding:parseFloat(css('#base-panel .booking .order').paddingTop),
+                        headingGap:parseFloat(css('#base-panel .scene h2').marginBottom)};
             }""")
-            assert abs(geometry['photoBottom']-geometry['lastItemBottom'])<=4, geometry
-            assert abs(geometry['photoBottom']-geometry['galleryBottom'])<=2, geometry
-            assert abs(geometry['photoBottom']-geometry['bookingBottom'])<=3, geometry
-            assert min(geometry['heights'])>=145 and max(geometry['heights'])-min(geometry['heights'])<=2, geometry
-            print(f"PHOTO ALIGNMENT {width}x{height}: {geometry}",flush=True)
+            assert .79 <= geometry['galleryHeight']/geometry['galleryWidth'] <= 1.01, geometry
+            assert all(.75<=ratio<=1.05 for ratio in geometry['ratios']), geometry
+            assert max(geometry['heights'])-min(geometry['heights'])<=2, geometry
+            assert geometry['columns']=='2' and geometry['listFont']>=18, geometry
+            assert geometry['recommendationPadding']>=16 and geometry['orderPadding']>=32 and geometry['headingGap']>=38, geometry
+            print(f"PHOTO BALANCE {width}x{height}: {geometry}",flush=True)
         if width>1000:
             verify_photo_alignment()
         for background, days in MATRIX.items():
