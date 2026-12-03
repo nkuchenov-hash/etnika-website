@@ -42,7 +42,7 @@ def get_build(page):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True)
-    for width, height in ((1920,1080),(1366,768),(1200,800),(768,1024),(390,844),(360,800)):
+    for width, height in ((1920,1080),(1581,904),(1366,768),(1200,800),(768,1024),(390,844),(360,800)):
         page = browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -68,16 +68,25 @@ with sync_playwright() as pw:
         details=host.locator('#base-panel details')
         assert details.get_attribute('open') is not None, 'Inclusions must be expanded by default'
         assert details.locator('li:visible').count()==13
+        def verify_photo_alignment():
+            geometry = host.evaluate("""e=>{
+                const r=e.shadowRoot, box=s=>r.querySelector(s).getBoundingClientRect();
+                const photos=[...r.querySelectorAll('#base-panel .backdrop .image')].map(e=>e.getBoundingClientRect());
+                const last=box('#base-panel .tariff-base-included li:last-child');
+                return {galleryBottom:box('#base-panel .backdrops').bottom,
+                        bookingBottom:box('#base-panel .booking').bottom,
+                        inclusionsBottom:box('#base-panel .tariff-base-included').bottom,
+                        lastItemBottom:last.bottom,
+                        photoBottom:Math.max(...photos.map(p=>p.bottom)),
+                        heights:photos.map(p=>p.height)};
+            }""")
+            assert abs(geometry['photoBottom']-geometry['lastItemBottom'])<=4, geometry
+            assert abs(geometry['photoBottom']-geometry['galleryBottom'])<=2, geometry
+            assert abs(geometry['photoBottom']-geometry['bookingBottom'])<=3, geometry
+            assert min(geometry['heights'])>=145 and max(geometry['heights'])-min(geometry['heights'])<=2, geometry
+            print(f"PHOTO ALIGNMENT {width}x{height}: {geometry}",flush=True)
         if width>1000:
-            gallery=host.locator('#base-panel .backdrops').bounding_box()
-            budget=host.evaluate("e=>{const section=e.closest('#etnika-prices-clear');const g=e.shadowRoot.querySelector('.backdrops');const h=document.getElementById('etnika-site-header');return document.documentElement.clientHeight-(h?h.getBoundingClientRect().height:0)-(g.getBoundingClientRect().top-section.getBoundingClientRect().top)-16}")
-            assert gallery['height'] <= max(240,budget)+2, (gallery,budget)
-            before=gallery['height']
-            details.locator('summary').click()
-            assert abs(host.locator('#base-panel .backdrops').bounding_box()['height']-before)<=2
-            details.locator('summary').click()
-            photos=host.locator('#base-panel .backdrop .image').evaluate_all('a=>a.map(e=>e.getBoundingClientRect().height)')
-            assert min(photos)>=105 and max(photos)-min(photos)<=2, photos
+            verify_photo_alignment()
         for background, days in MATRIX.items():
             host.locator(f'[data-bg="{background}"]').click()
             assert host.locator('[data-bg][aria-pressed="true"]').count() == 1
@@ -96,6 +105,8 @@ with sync_playwright() as pw:
                     assert not host.locator('#set-panel').is_visible()
                     assert host.locator('#book').get_attribute('href') == BOOKING
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), "Page overflows viewport"
+        if width>1000:
+            verify_photo_alignment()
         page.screenshot(path=str(OUT/f"etnika-live-prices-{width}x{height}.png"))
         section.screenshot(path=str(OUT/f"etnika-live-prices-section-{width}x{height}.png"))
         assert details.get_attribute("open") is not None, "Changing tariff choices must leave inclusions open"
