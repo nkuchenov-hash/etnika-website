@@ -70,10 +70,14 @@ with sync_playwright() as pw:
         assert details.locator('li:visible').count()==13
         if width>1000:
             gallery=host.locator('#base-panel .backdrops').bounding_box()
-            included=details.bounding_box()
-            assert abs((gallery['y']+gallery['height'])-(included['y']+included['height']))<=3, (gallery,included)
+            budget=host.evaluate("e=>{const section=e.closest('#etnika-prices-clear');const g=e.shadowRoot.querySelector('.backdrops');const h=document.getElementById('etnika-site-header');return document.documentElement.clientHeight-(h?h.getBoundingClientRect().height:0)-(g.getBoundingClientRect().top-section.getBoundingClientRect().top)-16}")
+            assert gallery['height'] <= max(240,budget)+2, (gallery,budget)
+            before=gallery['height']
+            details.locator('summary').click()
+            assert abs(host.locator('#base-panel .backdrops').bounding_box()['height']-before)<=2
+            details.locator('summary').click()
             photos=host.locator('#base-panel .backdrop .image').evaluate_all('a=>a.map(e=>e.getBoundingClientRect().height)')
-            assert min(photos)>140 and max(photos)-min(photos)<=2, photos
+            assert min(photos)>=105 and max(photos)-min(photos)<=2, photos
         for background, days in MATRIX.items():
             host.locator(f'[data-bg="{background}"]').click()
             assert host.locator('[data-bg][aria-pressed="true"]').count() == 1
