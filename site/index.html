@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261202-december-revision-v18">
+<meta name="etnika-build" content="20261203-tariffs-expanded-v19">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -16205,11 +16205,11 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 #base-panel .booking #book{width:100%;margin:0;box-sizing:border-box}
 @media(min-width:1001px){
  #base-panel.unified{align-items:stretch;row-gap:clamp(10px,1.4svh,18px)}
- #base-panel .scene{grid-column:1;grid-row:1;align-self:stretch}
- #base-panel .booking{grid-column:2;grid-row:1;align-self:stretch;height:auto;justify-content:flex-start}
+ #base-panel .scene{grid-column:1;grid-row:1 / 3;align-self:stretch;min-height:0}
+ #base-panel .booking{grid-column:2;grid-row:1;align-self:start;height:auto;justify-content:flex-start}
  #base-panel .booking-before-order{flex:0 0 auto;min-height:0}
- #base-panel .booking .order{margin-top:auto}
- #base-panel .backdrops{flex:1;grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch;align-content:stretch}
+ #base-panel .booking .order{margin-top:0}
+ #base-panel .backdrops{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch;align-content:stretch}
  #base-panel .backdrop{align-self:stretch}
  #base-panel .backdrop .image{width:100%;flex:1;height:auto;min-height:clamp(145px,calc((100svh - 420px)/2),245px);aspect-ratio:auto}
  #base-panel .backdrop .image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -16281,7 +16281,7 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 </div>
 <div class="tariff-recommendation"><span class="tariff-rec-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h5l2.5-4h9L23 10h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z"/><circle cx="16" cy="18" r="6"/><path d="M25 14h1"/></svg></span><div class="tariff-rec-copy"><p class="tariff-rec-title">Подойдёт для</p><p class="tariff-duration-ideas" id="duration-ideas" aria-live="polite">индивидуального портрета, съёмки вдвоём или короткой семейной фотосессии.</p></div></div>
 <p class="note tariff-extra-guest">Дополнительный человек — 1 000 ₽ сверх лимита тарифа.</p>
-</div><div class="order"><div class="order-total" aria-live="polite"><div class="order-price" id="total">5 000 ₽</div><div class="order-summary" id="selection"><span id="selected-bg">Будний день · белый фон</span><span id="selected-bg-meta">45 минут · до 4 человек</span></div></div><a id="book" href="https://n1268189.yclients.com/" target="_blank" rel="noopener">Забронировать <span aria-hidden="true">↗</span></a></div></section><details class="included set-full tariff-base-included"><summary>Что входит в стоимость</summary><ul><li>Безлимитное число кадров</li><li>Цветные или ч/б фото на выбор</li><li>Портретные и в полный рост фото</li><li>Цветокоррекция base</li><li>Cхема света на выбор</li><li>Ретушь семи фотографий ИИ</li><li>Гайд c фотопозированием</li><li>Готовые фото течение 24 часов после съёмки</li><li>Дизайнерские стулья</li><li>Реквизит</li><li>Гримерная зона</li><li>Отпариватель</li><li>Wi-Fi, колонка Алиса с Яндекс Плюсом.</li></ul></details>
+</div><div class="order"><div class="order-total" aria-live="polite"><div class="order-price" id="total">5 000 ₽</div><div class="order-summary" id="selection"><span id="selected-bg">Будний день · белый фон</span><span id="selected-bg-meta">45 минут · до 4 человек</span></div></div><a id="book" href="https://n1268189.yclients.com/" target="_blank" rel="noopener">Забронировать <span aria-hidden="true">↗</span></a></div></section><details class="included set-full tariff-base-included" open><summary>Что входит в стоимость</summary><ul><li>Безлимитное число кадров</li><li>Цветные или ч/б фото на выбор</li><li>Портретные и в полный рост фото</li><li>Цветокоррекция base</li><li>Cхема света на выбор</li><li>Ретушь семи фотографий ИИ</li><li>Гайд c фотопозированием</li><li>Готовые фото течение 24 часов после съёмки</li><li>Дизайнерские стулья</li><li>Реквизит</li><li>Гримерная зона</li><li>Отпариватель</li><li>Wi-Fi, колонка Алиса с Яндекс Плюсом.</li></ul></details>
 
 </div>
 <div class="stage unified" id="set-panel" hidden>
@@ -16352,11 +16352,6 @@ host.dataset.initialized='true';})();
       <h2 class="ee-title">Дополнительные услуги</h2>
 
       <div class="ee-list">
-        <div class="ee-item">
-          <p class="ee-item-title" style="color:#0b0b0b!important;font-weight:400!important;opacity:1!important">Аренда чёрного или красного фона в полный рост</p>
-          <div class="ee-item-price"><span class="ee-price-number">1600 ₽</span></div>
-        </div>
-
         <div class="ee-item">
           <p class="ee-item-title" style="color:#0b0b0b!important;font-weight:400!important;opacity:1!important">Цветные световые схемы</p>
           <div class="ee-item-price"><span class="ee-price-number">1200 ₽</span><small>до двух за сессию</small></div>

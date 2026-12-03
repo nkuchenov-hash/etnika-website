@@ -60,17 +60,25 @@ with sync_playwright() as pw:
             assert len({round(b["y"]) for b in boxes})==1 and all(b["w"]>=65 and b["h"]>=44 for b in boxes),boxes
         assert host.locator("[data-min]:visible").count() == 2
         assert host.locator("[data-day]:visible").count() == 2
-        assert number(host.locator("#total").inner_text()) == 6000, "Default: red, weekday, 45 min"
+        assert number(host.locator("#total").inner_text()) == 5000, "Default: white, weekday, 45 min"
         assert host.locator('#book').get_attribute('href') == BOOKING
         for img in host.locator('#base-panel img').all():
             img.evaluate("async e=>{e.loading='eager';await e.decode()}")
             assert img.evaluate("e=>e.complete && e.naturalWidth>0"), "Unloaded tariff photo"
-        initial = host.locator('#book').bounding_box()
+        details=host.locator('#base-panel details')
+        assert details.get_attribute('open') is not None, 'Inclusions must be expanded by default'
+        assert details.locator('li:visible').count()==13
+        if width>1000:
+            gallery=host.locator('#base-panel .backdrops').bounding_box()
+            included=details.bounding_box()
+            assert abs((gallery['y']+gallery['height'])-(included['y']+included['height']))<=3, (gallery,included)
+            photos=host.locator('#base-panel .backdrop .image').evaluate_all('a=>a.map(e=>e.getBoundingClientRect().height)')
+            assert min(photos)>140 and max(photos)-min(photos)<=2, photos
         for background, days in MATRIX.items():
             host.locator(f'[data-bg="{background}"]').click()
             assert host.locator('[data-bg][aria-pressed="true"]').count() == 1
-            assert host.locator('#selected-bg').inner_text() == background + " фон"
-            assert host.locator('#bg-ideas').inner_text().startswith("Подойдёт для:")
+            assert host.locator('#selected-bg').inner_text().endswith(background.lower() + " фон")
+            assert host.locator('#duration-ideas').inner_text().strip()
             for day, expected in days.items():
                 host.locator(f'[data-day="{day}"]').click()
                 assert host.locator('[data-day][aria-pressed="true"]').count() == 1
@@ -86,12 +94,12 @@ with sync_playwright() as pw:
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), "Page overflows viewport"
         page.screenshot(path=str(OUT/f"etnika-live-prices-{width}x{height}.png"))
         section.screenshot(path=str(OUT/f"etnika-live-prices-section-{width}x{height}.png"))
-        details=host.locator('#base-panel details')
-        details.locator("summary").click()
-        assert details.get_attribute("open") is not None
-        assert details.locator("li").count()==13
+        assert details.get_attribute("open") is not None, "Changing tariff choices must leave inclusions open"
         details.locator("summary").click()
         assert details.get_attribute("open") is None
+        details.locator("summary").click()
+        assert details.get_attribute("open") is not None
+        assert details.locator("li:visible").count()==13
         assert not errors, errors
         print(f"PASS {width}x{height}: 16 price combinations, background photos, booking URL, inclusions, archived sets hidden",flush=True)
         page.close()

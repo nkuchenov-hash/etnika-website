@@ -71,11 +71,11 @@ try:
             values=page.evaluate(JS)
             print(json.dumps({"viewport":f"{width}x{height}",**values},ensure_ascii=False),flush=True)
             prices=values["prices"]
-            assert [x["text"] for x in prices]==["1600 ₽","1200 ₽","600–1000 ₽"]
+            assert [x["text"] for x in prices]==["1200 ₽","600–1000 ₽"]
             assert all(x["fullyInsideContainer"] and x["fullyInsideSection"] for x in prices), "Price box clipped"
             assert all(x["numberBoxHeight"]>x["glyphInkHeight"]+3 for x in prices), "Glyph bounds too tight"
             assert all(x["labelColor"]=="rgb(11, 11, 11)" and float(x["labelWeight"])>=400 for x in prices), "Service names must be solid black and regular weight"
-            assert [x["note"] for x in prices]==[None,"до двух за сессию","за одну вещь"]
+            assert [x["note"] for x in prices]==["до двух за сессию","за одну вещь"]
             assert all(x["noteFontPx"]>=14 and x["noteContrast"]>=6 for x in prices if x["note"]), "Price notes too faint/small"
             assert all(all(v=="visible" for v in x["overflows"]) for x in prices), "A price wrapper clips overflowing glyphs"
             # December decision: extras are a text-only subsection. Check the
@@ -83,7 +83,7 @@ try:
             block=page.locator("#etnika-extra")
             assert not block.locator(".ee-gallery").is_visible()
             assert not block.locator(".ee-background-switch").is_visible()
-            assert block.locator(".ee-item:visible").count()==3
+            assert block.locator(".ee-item:visible").count()==2
             assert block.locator(".ee-title").inner_text().strip()=="Дополнительные услуги"
             page.locator("#etnika-extra").screenshot(path=str(REPORTS/f"extra-details-{width}x{height}.png"),animations="disabled")
             page.close()
