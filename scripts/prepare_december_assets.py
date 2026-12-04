@@ -67,3 +67,44 @@ print('TOTAL', sum(x['original_bytes'] for x in report), '->', sum(x['display_by
 # Recover exact archived studio images into the publication directory.
 from materialize_studio_sources import materialize
 materialize(target)
+
+# Social cover: exact approved red HERO photograph and repository fonts.
+# No generated scene, no change to the original HERO assets.
+from PIL import ImageDraw, ImageFont
+cover = ImageOps.fit(Image.open(source / 'assets/hero-carousel/hero-paper-wide.jpg').convert('RGB'),
+                     (1200, 630), method=Image.Resampling.LANCZOS, centering=(0.5, 1.0))
+draw = ImageDraw.Draw(cover)
+font_dir = source / 'assets/fonts'
+forum = font_dir / 'Forum-Regular.ttf'
+geo = font_dir / 'Geologica-VF.ttf'
+def cover_font(path, size, weight=None):
+    f = ImageFont.truetype(str(path), size)
+    if weight is not None:
+        try: f.set_variation_by_axes([weight])
+        except (OSError, ValueError): pass
+    return f
+def fit_cover_text(text, path, size, limit, weight=None):
+    f = cover_font(path, size, weight)
+    while draw.textlength(text, font=f) > limit:
+        size -= 1
+        f = cover_font(path, size, weight)
+    return f
+white = (255,255,255)
+x = 60
+draw.text((x, 150), 'СТУДИЯ АВТОПОРТРЕТА', font=cover_font(geo, 20, 400), fill=white, anchor='lt')
+brand = fit_cover_text('ЭТНИКА', forum, 110, 365)
+draw.text((x, 190), 'ЭТНИКА', font=brand, fill=white, anchor='lt')
+heart = Image.open(source / 'assets/hero-carousel/love-heart-reference.png').convert('RGBA')
+heart.thumbnail((70, 77), Image.Resampling.LANCZOS)
+white_heart = Image.new('RGBA', heart.size, (255,255,255,0))
+white_heart.putalpha(heart.getchannel('A'))
+cover.paste(white_heart, (int(x+draw.textlength('ЭТНИКА',font=brand)+14),190), white_heart)
+headline = fit_cover_text('Профессиональные снимки', forum, 40, 440)
+draw.text((x, 300), 'Профессиональные снимки', font=headline, fill=white, anchor='lt')
+draw.text((x, 346), 'без фотографа', font=headline, fill=white, anchor='lt')
+draw.text((x, 418), 'Москва · Автозаводская', font=cover_font(geo, 20, 400), fill=white, anchor='lt')
+out = target / 'assets/hero-carousel/etnika-social-cover.jpg'
+cover.save(out, 'JPEG', quality=94, subsampling=0, optimize=True)
+with Image.open(out) as check:
+    assert check.size == (1200,630)
+print('ETNIKA social cover:', out, flush=True)
