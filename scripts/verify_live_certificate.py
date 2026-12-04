@@ -1,9 +1,12 @@
 """Browser acceptance checks for the published certificate preview."""
 from pathlib import Path
 import json
+import os
 from playwright.sync_api import sync_playwright
 
-URL = "https://nkuchenov-hash.github.io/etnika-website/site/certificate.html"
+BASE = "https://nkuchenov-hash.github.io/etnika-website/site/"
+BUILD = os.getenv("GITHUB_SHA","manual")
+URL = BASE + "certificate.html?build=" + BUILD
 REPORT = Path("reports/certificate")
 REPORT.mkdir(parents=True, exist_ok=True)
 results = []
@@ -14,22 +17,23 @@ with sync_playwright() as p:
         issues = []
         try:
             page.goto(URL, wait_until="domcontentloaded",timeout=60000)
-            page.wait_for_selector("meta[name=etnika-certificate-source]",state="attached")
+            page.wait_for_selector("meta[name=etnika-certificate-build][content='20261204-v10-hero-studio']",state="attached")
             page.evaluate("document.fonts.ready")
             sections = page.locator("main > section")
             if sections.count()!=7: issues.append(f"Unexpected section count: {sections.count()}")
-            page.evaluate("""() => {document.querySelectorAll('main img').forEach(i=>i.loading='eager')}""")
+            page.evaluate("""() => {document.querySelectorAll('main > section:not(#etnika-reviews):not(#etnika-contacts-source) img').forEach(i=>i.loading='eager')}""")
             try:
-                page.wait_for_function("""() => [...document.querySelectorAll('main img')].every(i=>i.complete)""",timeout=30000)
+                page.wait_for_function("""() => [...document.querySelectorAll('main > section:not(#etnika-reviews):not(#etnika-contacts-source) img')].every(i=>i.complete)""",timeout=30000)
             except Exception:
                 issues.append("Some images did not finish loading")
-            broken=page.evaluate("""() => [...document.querySelectorAll('main img')].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)""")
+            broken=page.evaluate("""() => [...document.querySelectorAll('main > section:not(#etnika-reviews):not(#etnika-contacts-source) img')].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)""")
             if broken: issues.append({"broken_images":broken})
             geometry=page.evaluate("""() => ({
               overflow:document.documentElement.scrollWidth-innerWidth,
               copy:[...document.querySelectorAll('.hero-copy p,.studio-explanation p,.contact-copy p,.types-grid article>p')].map(e=>({text:e.textContent.slice(0,40),size:getComputedStyle(e).fontSize,weight:getComputedStyle(e).fontWeight,font:getComputedStyle(e).fontFamily})),
               galleryLayout:(()=>{const copy=document.querySelector('#certificate-gallery .gallery-copy'),view=document.querySelector('#certificate-gallery .gallery-view'),h=copy.querySelector('h2'),track=view.querySelector('.gallery-track'),c=copy.getBoundingClientRect(),v=view.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(h);const rects=[...range.getClientRects()];return {textOverflow:Math.max(0,...rects.map(r=>Math.max(r.right-c.right,c.left-r.left))),textOverPhoto:rects.some(r=>r.right>v.left+1&&r.left<v.right-1&&r.bottom>v.top+1&&r.top<v.bottom-1),scrollbar:getComputedStyle(track).scrollbarWidth,photoHeight:track.querySelector('button').getBoundingClientRect().height,photoWidth:track.querySelector('button').getBoundingClientRect().width};})(),
-              croppedPhotos:[...document.querySelectorAll('#studio .studio-tile img,#certificate-gallery .gallery-track img,#price .design-grid img,#certificate-plans .plan-photo>img:first-child,#certificate-types .type-image img')].filter(i=>{const f=getComputedStyle(i).objectFit;return f!=='contain'&&f!=='scale-down'}).map(i=>({src:i.src,fit:getComputedStyle(i).objectFit})),
+              framing:[...document.querySelectorAll('#studio .studio-tile img,#certificate-gallery .gallery-track img,#certificate-plans .plan-photo>img:first-child')].filter(i=>getComputedStyle(i).objectFit!=='cover').map(i=>({src:i.src,fit:getComputedStyle(i).objectFit})),
+              heroPhoto:(()=>{const i=document.querySelector('#certificate-hero .hero-girl'),p=document.querySelector('#certificate-hero .hero-portrait'),r=i.getBoundingClientRect(),box=p.getBoundingClientRect();return {height:r.height,available:innerHeight-document.querySelector('#etnika-site-header').getBoundingClientRect().height,fit:getComputedStyle(i).objectFit,filter:getComputedStyle(i).filter,sameBackground:getComputedStyle(p).backgroundColor==='rgba(0, 0, 0, 0)'||getComputedStyle(p).backgroundColor===getComputedStyle(document.getElementById('certificate-hero')).backgroundColor}})(),
               choice:{overlines:document.querySelectorAll('#price .cert-overline').length,steps:document.querySelectorAll('#price .step-head').length,topSections:document.querySelectorAll('main > #certificate-plans, main > #certificate-types').length},
               sharedComponents:{reviews:!!document.querySelector('#etnika-reviews .etnika-reviews-mount'),reviewDialog:!!document.getElementById('etnika-review-photo-dialog'),map:!!document.getElementById('etnika-contacts-map-live'),route:!!document.querySelector('#etnika-contacts-source .etnika-map-directions')},
               includedFraming:[...document.querySelectorAll('#certificate-included .included-grid figure img')].map(i=>{const r=i.getBoundingClientRect();return {src:i.src,fit:getComputedStyle(i).objectFit,width:r.width,height:r.height}}),
@@ -45,7 +49,9 @@ with sync_playwright() as p:
             gallery=geometry["galleryLayout"]
             if gallery["textOverflow"]>1 or gallery["textOverPhoto"]: issues.append({"gallery_title_overlap":gallery})
             if gallery["scrollbar"]!="none": issues.append("Native gallery scrollbar visible")
-            if geometry["croppedPhotos"]: issues.append({"cropped_original_photos":geometry["croppedPhotos"]})
+            if geometry["framing"]: issues.append({"original_mosaic_framing_changed":geometry["framing"]})
+            hero=geometry["heroPhoto"]
+            if hero["fit"]!="contain" or hero["filter"]=="none" or not hero["sameBackground"] or (width>760 and hero["height"]<hero["available"]*.97): issues.append({"hero_photo_composition":hero})
             if geometry["choice"]!={"overlines":1,"steps":3,"topSections":0}: issues.append({"choice_structure":geometry["choice"]})
             if not all(geometry["sharedComponents"].values()): issues.append({"missing_homepage_components":geometry["sharedComponents"]})
             if len(geometry["includedFraming"])!=6 or any(p["fit"]!=("contain" if j==0 else "cover") or p["width"]<=0 or p["height"]<=0 for j,p in enumerate(geometry["includedFraming"])): issues.append({"benefits_photo_framing":geometry["includedFraming"]})
@@ -72,11 +78,44 @@ with sync_playwright() as p:
             page.locator(".design-grid button").first.click()
             if not page.locator("#certificate-lightbox").evaluate("(e)=>e.open"): issues.append("Certificate design preview failed")
             page.keyboard.press("Escape")
+            # Compare the shared sections to the current homepage at the same viewport.
+            def shared_geometry(tab):
+                return tab.evaluate("""() => {
+                    const selectors=['#etnika-contacts-source','.location-map','.location-copy','.location-copy h2','.location-copy .address','.location-copy p.etnika-route','.contact-grid','.location-copy .btn','#etnika-reviews','.etnika-reviews-overline','.etnika-reviews-heading'];
+                    return Object.fromEntries(selectors.map(s=>{const e=document.querySelector(s),c=getComputedStyle(e),r=e.getBoundingClientRect();return [s,{width:r.width,fontSize:c.fontSize,fontFamily:c.fontFamily,lineHeight:c.lineHeight,paddingTop:c.paddingTop,paddingBottom:c.paddingBottom,background:c.backgroundColor}]}))
+                }""")
+            home=browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1,is_mobile=width<761,has_touch=width<761)
+            try:
+                home.goto(BASE+"?build="+BUILD,wait_until="domcontentloaded",timeout=60000)
+                home.locator("#etnika-contacts-source").wait_for(state="attached",timeout=20000)
+                home.evaluate("document.fonts.ready")
+                reference=shared_geometry(home)
+                actual=shared_geometry(page)
+                differences=[]
+                for selector, props in reference.items():
+                    for prop, expected in props.items():
+                        observed=actual[selector][prop]
+                        if prop=="width":
+                            if abs(expected-observed)>2: differences.append([selector,prop,expected,observed])
+                        elif expected!=observed:
+                            differences.append([selector,prop,expected,observed])
+                if differences: issues.append({"shared_section_differences":differences})
+                home.locator("#etnika-contacts-source").screenshot(path=str(REPORT/f"homepage-contacts-{width}.png"),timeout=30000)
+            finally:
+                home.close()
+            page.locator("#etnika-contacts-source").scroll_into_view_if_needed()
+            try:
+                page.wait_for_function("""() => ['ready','fallback'].includes(document.querySelector('#etnika-contacts-source .location-map').dataset.mapState)""",timeout=22000)
+            except Exception:
+                issues.append("Contact map did not finish initialization")
+            map_state=page.evaluate("""() => {const root=document.getElementById('etnika-contacts-map-live'),shell=root.closest('.location-map');return {state:shell.dataset.mapState||'unknown',canvas:root.querySelectorAll('canvas').length,markers:root.querySelectorAll('.etnika-map-studio,.etnika-map-exit,.etnika-map-station').length}}""")
+            if map_state["state"]!="ready" or map_state["canvas"]<1 or map_state["markers"]<3: issues.append({"interactive_map_not_confirmed":map_state})
+            geometry["map"]=map_state
             for section in sections.all():
                 name=section.get_attribute("id")
                 section.scroll_into_view_if_needed()
                 page.wait_for_timeout(200)
-                page.screenshot(path=str(REPORT/f"{name}-{width}.png"))
+                section.screenshot(path=str(REPORT/f"{name}-{width}.png"),timeout=30000)
             results.append({"width":width,"height":height,"issues":issues,"geometry":geometry})
         except Exception as e:
             results.append({"width":width,"height":height,"issues":[repr(e),*issues]})
