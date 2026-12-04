@@ -1,0 +1,269 @@
+<!-- ETNIKA 04 · Пространство ЭТНИКА · source 26d0d5663340ad495aa8563401e8f44d7a7a9590 -->
+<section id="etnika-space-photo" aria-label="Пространство студии ЭТНИКА">
+  <div class="spf-shell">
+
+    <div class="spf-top etnika-editorial-top">
+      <div>ЭТНИКА</div>
+      <div class="spf-line"></div>
+      <div class="spf-accent">Пространство студии</div>
+      <div class="spf-divider"></div>
+      <div class="spf-context">Всё необходимое уже внутри</div>
+      <div class="spf-line spf-line-extra"></div>
+    </div>
+
+    <div class="spf-head">
+      <h2 class="spf-title etnika-section-heading">Пространство <span class="red">ЭТНИКА</span></h2>
+    </div>
+
+    <div class="spf-view">
+    <div class="spf-gallery">
+      <div class="spf-main" tabindex="0" aria-label="Фотографии пространства студии">
+        <div class="spf-photo-frame">
+          <img class="spf-img spf-main-img" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/december-hall-mirror.jpg" alt="Общий вид обновлённого зала ЭТНИКА" loading="lazy" decoding="async">
+          <div class="spf-counter" aria-live="polite">01 / 02</div>
+          <div class="spf-meta">
+            <div class="spf-label">
+              <h3 class="spf-label-title spf-main-title">Зал 46 м²</h3>
+              <div class="spf-label-sub spf-main-sub">Просторная съёмочная зона с фонами, светом и большим зеркалом.</div>
+            </div>
+            <div class="spf-toolbar"><div class="spf-inner-nav" role="group" aria-label="Фотографии категории"><button type="button" class="spf-prev" aria-label="Предыдущая фотография"><svg viewBox="0 0 28 12" fill="none" aria-hidden="true"><path d="M27 6H2M7 1 2 6l5 5" stroke="currentColor" stroke-width="1"/></svg></button><button type="button" class="spf-next" aria-label="Следующая фотография"><svg viewBox="0 0 28 12" fill="none" aria-hidden="true"><path d="M1 6h25M21 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></button></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spf-nav">
+      <button class="spf-tab is-active" type="button" data-index="0">Зал 46 м²</button>
+      <button class="spf-tab" type="button" data-index="1">Профессиональный свет</button>
+      <button class="spf-tab" type="button" data-index="2">Лаунж-зона</button>
+      <button class="spf-tab" type="button" data-index="3">Реквизит</button>
+      <button class="spf-tab" type="button" data-index="4">Зеркало 2×2 м</button>
+    </div>
+    </div>
+
+  </div>
+</section>
+<script>window.etnikaTildaMount("etnika-space-photo");</script>
+
+
+<script>
+(function(){
+  var block=document.getElementById('etnika-space-photo');
+  if(!block||block.dataset.ready==='true')return;
+  block.dataset.ready='true';
+  var img=block.querySelector('.spf-main-img'), frame=block.querySelector('.spf-photo-frame'), view=block.querySelector('.spf-view');
+  var title=block.querySelector('.spf-main-title'), sub=block.querySelector('.spf-main-sub');
+  var count=block.querySelector('.spf-counter'), prev=block.querySelector('.spf-prev'), next=block.querySelector('.spf-next');
+  var tabs=Array.from(block.querySelectorAll('.spf-tab'));
+  // Two verified new source frames from Anna's December archive.
+  // Detail views are explicitly labelled crops, not new independent photographs.
+  var sections=[
+  {
+    "name": "Зал 46 м²",
+    "photos": [
+      {
+        "title": "Зал 46 м²",
+        "sub": "Съёмочная зона с фонами, светом и большим зеркалом.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/december-hall-mirror.jpg"
+      },
+      {
+        "title": "Съёмочная зона с фонами",
+        "sub": "Белый и цветные фоны для портретов и съёмки в полный рост.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/december-hall-lounge.jpg"
+      },
+      {
+        "title": "Красный фон",
+        "sub": "Цветной фон для выразительных портретов.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/studio-red.webp"
+      },
+      {
+        "title": "Белый фон",
+        "sub": "Нейтральное пространство для съёмки.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/studio-white.webp"
+      },
+      {
+        "title": "Съёмочное пространство",
+        "sub": "Белый фон и предметы для создания образа.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/hall-new.png"
+      }
+    ]
+  },
+  {
+    "name": "Профессиональный свет",
+    "photos": [
+      {
+        "title": "Студийный свет",
+        "sub": "Профессиональные источники света и софтбоксы.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/light-set.webp"
+      },
+      {
+        "title": "Световое оборудование",
+        "sub": "Источники света и насадки.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/light-close.webp"
+      },
+      {
+        "title": "Съёмочная схема",
+        "sub": "Расположение света относительно фона.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/light-wide.webp"
+      }
+    ]
+  },
+  {
+    "name": "Лаунж-зона",
+    "photos": [
+      {
+        "title": "Зона отдыха",
+        "sub": "Место для подготовки к съёмке и отдыха.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/lounge-sofa.webp"
+      },
+      {
+        "title": "Мягкая зона",
+        "sub": "Диван и интерьерные детали для отдыха и подготовки.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/lounge-new.png"
+      },
+      {
+        "title": "Зона отдыха",
+        "sub": "Уютное пространство между съёмками.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/lounge-sofa-light.png"
+      }
+    ]
+  },
+  {
+    "name": "Реквизит",
+    "photos": [
+      {
+        "title": "Мебель для съёмки",
+        "sub": "Кресла, стулья и табуреты для разных образов.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/studio-furniture.webp"
+      },
+      {
+        "title": "Кресла и стулья",
+        "sub": "Разнообразие форм и фактур.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/lounge-chairs.webp"
+      },
+      {
+        "title": "Реквизит на стеллаже",
+        "sub": "Предметы для создания образа.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/props-shelf.webp"
+      },
+      {
+        "title": "Книги и аксессуары",
+        "sub": "Детали для портретной съёмки.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/props-books.webp"
+      },
+      {
+        "title": "Детали",
+        "sub": "Кинохлопушка и журналы.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/props-details.webp"
+      },
+      {
+        "title": "Предметы интерьера",
+        "sub": "Дополнительные детали для композиции кадра.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/props-new.png"
+      }
+    ]
+  },
+  {
+    "name": "Зеркало 2×2 м",
+    "photos": [
+      {
+        "title": "Зеркало и съёмочная зона",
+        "sub": "Большое зеркало для самостоятельной съёмки.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/mirror-studio.webp"
+      },
+      {
+        "title": "Зеркало в зале",
+        "sub": "Зеркало рядом со съёмочным оборудованием.",
+        "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/mirror-light.png"
+      }
+    ]
+  }
+];
+  var sectionIndex=0, photoIndex=0;
+  function fit(){
+    // Preserve each original image's proportions; no artificial detail zoom.
+    img.style.setProperty('--spf-img-w','100%');
+    img.style.setProperty('--spf-img-h','100%');
+    img.style.setProperty('--spf-img-x','0px');
+    img.style.setProperty('--spf-img-y','0px');
+    img.style.setProperty('object-fit','cover','important');
+    img.style.setProperty('object-position','center','important');
+  }
+  function render(){
+    var group=sections[sectionIndex],p=group.photos[photoIndex];
+    fit();
+    if(img.getAttribute('src')!==p.image)img.src=p.image;
+    img.alt=p.title+' — студия ЭТНИКА';
+    title.textContent=p.title;sub.textContent=p.sub;
+    count.textContent=String(photoIndex+1).padStart(2,'0')+' / '+String(group.photos.length).padStart(2,'0');
+    prev.disabled=next.disabled=group.photos.length<2;
+    tabs.forEach(function(tab,i){tab.classList.toggle('is-active',i===sectionIndex);tab.setAttribute('aria-pressed',String(i===sectionIndex));});
+  }
+  // A focused bottom tab can cause the browser to scroll the page by only part
+  // of the missing row. Keep the whole gallery visible after any interaction.
+  function alignView(){
+    var header=document.getElementById('etnika-site-header');
+    var top=header?Math.max(0,header.getBoundingClientRect().bottom):0;
+    var bounds=view.getBoundingClientRect(), delta=bounds.top-top;
+    if(Math.abs(delta)>1 && (bounds.top<top-1 || bounds.bottom>document.documentElement.clientHeight+1))
+      window.scrollTo({top:Math.max(0,window.scrollY+delta),behavior:'instant'});
+  }
+  function afterInteraction(){
+    alignView();
+    requestAnimationFrame(alignView);
+  }
+  function step(delta){var total=sections[sectionIndex].photos.length;photoIndex=(photoIndex+delta+total)%total;render();afterInteraction();}
+  tabs.forEach(function(tab){tab.addEventListener('click',function(){sectionIndex=Number(tab.dataset.index);photoIndex=0;render();afterInteraction();});});
+  prev.addEventListener('click',function(){step(-1);});
+  next.addEventListener('click',function(){step(1);});
+  block.querySelector('.spf-main').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}});
+  var touchX=null,touchY=null;
+  frame.addEventListener('touchstart',function(e){if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;}},{passive:true});
+  frame.addEventListener('touchend',function(e){if(touchX===null||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=touchY=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);},{passive:true});
+  render();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(frame);
+  else window.addEventListener('resize',fit,{passive:true});
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ETNIKA · Block 07 · Prices · Clear interactive premium -->
+
+
+
+
+
+
+
+
+
+
+
+
+

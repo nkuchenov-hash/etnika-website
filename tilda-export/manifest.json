@@ -1,0 +1,278 @@
+{
+  "sourceCommit": "26d0d5663340ad495aa8563401e8f44d7a7a9590",
+  "sourceBlob": "4debc3c0f144bd5bb640d3dc7fe5acb10f912878",
+  "sourceBuild": "20261203-tariffs-balanced-v22",
+  "order": [
+    {
+      "number": "01",
+      "id": "etnika-site-header",
+      "title": "Шапка и навигация",
+      "file": "blocks/01-header.html",
+      "sourceStart": 481242,
+      "sourceEnd": 484296,
+      "sourceChars": 2986,
+      "assets": {
+        "repository": [
+          "assets/icons/telegram.svg",
+          "assets/icons/max.svg"
+        ],
+        "external": []
+      }
+    },
+    {
+      "number": "02",
+      "id": "etnika-hero",
+      "title": "Первый экран",
+      "file": "blocks/02-hero.html",
+      "sourceStart": 484296,
+      "sourceEnd": 487983,
+      "sourceChars": 3680,
+      "assets": {
+        "repository": [
+          "assets/hero-carousel/hero-paper-mobile.jpg",
+          "assets/hero-carousel/hero-paper-wide.jpg",
+          "assets/hero-carousel/love-heart-reference.png"
+        ],
+        "external": []
+      }
+    },
+    {
+      "number": "03",
+      "id": "etnika-block-02-final",
+      "title": "Фотостудия без фотографа + Почему ЭТНИКА",
+      "file": "blocks/03-about-why.html",
+      "sourceStart": 487983,
+      "sourceEnd": 498362,
+      "sourceChars": 10379,
+      "assets": {
+        "repository": [
+          "assets/b02/series/about-181.webp",
+          "assets/b02/series/about-758.webp",
+          "assets/b02/series/about-188.webp",
+          "assets/b02/series/about-549.webp"
+        ],
+        "external": []
+      }
+    },
+    {
+      "number": "04",
+      "id": "etnika-space-photo",
+      "title": "Пространство ЭТНИКА",
+      "file": "blocks/04-space.html",
+      "sourceStart": 527433,
+      "sourceEnd": 536906,
+      "sourceChars": 9473,
+      "assets": {
+        "repository": [
+          "assets/studio/december-hall-mirror.jpg",
+          "assets/studio/december-hall-lounge.jpg",
+          "assets/studio/studio-red.webp",
+          "assets/studio/studio-white.webp",
+          "assets/studio/hall-new.png",
+          "assets/studio/light-set.webp",
+          "assets/studio/light-close.webp",
+          "assets/studio/light-wide.webp",
+          "assets/studio/lounge-sofa.webp",
+          "assets/studio/lounge-new.png",
+          "assets/studio/lounge-sofa-light.png",
+          "assets/studio/studio-furniture.webp",
+          "assets/studio/lounge-chairs.webp",
+          "assets/studio/props-shelf.webp",
+          "assets/studio/props-books.webp",
+          "assets/studio/props-details.webp",
+          "assets/studio/props-new.png",
+          "assets/studio/mirror-studio.webp",
+          "assets/studio/mirror-light.png"
+        ],
+        "external": []
+      }
+    },
+    {
+      "number": "05",
+      "id": "etnika-stories",
+      "title": "Каждая съёмка — своя история",
+      "file": "blocks/05-stories.html",
+      "sourceStart": 516627,
+      "sourceEnd": 527433,
+      "sourceChars": 10806,
+      "assets": {
+        "repository": [
+          "assets/portfolio/goals-20261201/individual.jpg",
+          "assets/portfolio/goals-20261201/date.jpg",
+          "assets/portfolio/goals-20261201/kids.jpg",
+          "assets/portfolio/goals-20261201/pregnancy.jpg",
+          "assets/portfolio/goals-20261201/marketplace.jpg",
+          "assets/portfolio/goals-20261201/blog.jpg",
+          "assets/portfolio/goals-20261201/family.jpg",
+          "assets/portfolio/goals-20261201/business.jpg",
+          "assets/portfolio/goals-20261127/memories.jpg",
+          "assets/portfolio/goals-20261127/art.jpg",
+          "assets/portfolio/goals-20261127/portfolio.jpg",
+          "assets/portfolio/goals-20261127/events.jpg",
+          "assets/portfolio/goals-20261127/friends.jpg",
+          "assets/portfolio/goals-20261127/birthday.jpg"
+        ],
+        "external": []
+      }
+    },
+    {
+      "number": "06",
+      "id": "etnika-process-interactive",
+      "title": "Как проходит весь процесс",
+      "file": "blocks/06-process.html",
+      "sourceStart": 498362,
+      "sourceEnd": 510662,
+      "sourceChars": 12300,
+      "assets": {
+        "repository": [
+          "assets/process-20261127/01-znakomstvo-red.webp",
+          "assets/process-20261127/02-pervyi-kadr-red.webp",
+          "assets/process-20261127/03-vybor-red.webp",
+          "assets/process-20261127/04-semka-red.webp",
+          "assets/process-20261127/05-rezultat-red.webp",
+          "assets/process-20261112/step-03-studio-red-matched.webp"
+        ],
+        "external": [
+          "https://static.tildacdn.com/tild6264-3664-4062-b261-326438376434/fa239ddc-2f27-4d8a-a.png",
+          "https://static.tildacdn.com/tild3864-3765-4565-b063-636338613134/24ef8b6a-1b82-4dde-8.png",
+          "https://static.tildacdn.com/tild3265-3062-4138-b738-316666313932/fb7da258-6f7c-4582-b.png",
+          "https://static.tildacdn.com/tild6262-6239-4231-b361-643136363234/e7aff60e-c85b-4ddb-9.png",
+          "https://static.tildacdn.com/tild3636-3761-4338-a635-323335633566/c85b790c-33af-48a9-9.png"
+        ]
+      }
+    },
+    {
+      "number": "07",
+      "id": "etnika-prices-clear",
+      "title": "Цены и выбор формата",
+      "file": "blocks/07-prices.html",
+      "sourceStart": 536906,
+      "sourceEnd": 603350,
+      "sourceChars": 66444,
+      "assets": {
+        "repository": [
+          "assets/extra/tariff-white-approved.webp",
+          "assets/extra/bg-model-red.webp",
+          "assets/extra/bg-model-black.webp",
+          "assets/extra/tariff-beige-approved.webp"
+        ],
+        "external": []
+      }
+    },
+    {
+      "number": "08",
+      "id": "etnika-extra",
+      "title": "Дополнительные услуги",
+      "file": "blocks/08-extras.html",
+      "sourceStart": 603350,
+      "sourceEnd": 607892,
+      "sourceChars": 4542,
+      "assets": {
+        "repository": [
+          "assets/extra/bg-model-red.webp",
+          "assets/curated/light-editorial.jpg",
+          "assets/curated/look-editorial.jpg",
+          "assets/curated/look-editorial-alt.jpg",
+          "assets/extra/bg-model-black.webp",
+          "assets/extra/bg-model-white.webp"
+        ],
+        "external": []
+      }
+    },
+    {
+      "number": "09",
+      "id": "etnika-faq-tariffs",
+      "title": "О тарифах",
+      "file": "blocks/09-tariff-faq.html",
+      "sourceStart": 607892,
+      "sourceEnd": 612374,
+      "sourceChars": 4482,
+      "assets": {
+        "repository": [],
+        "external": []
+      }
+    },
+    {
+      "number": "10",
+      "id": "etnika-gift",
+      "title": "Подарочные сертификаты",
+      "file": "blocks/10-gift.html",
+      "sourceStart": 612374,
+      "sourceEnd": 614411,
+      "sourceChars": 2037,
+      "assets": {
+        "repository": [],
+        "external": [
+          "https://static.tildacdn.com/vide3731-3561-4633-a639-623130396531/IMG_3004_online-vide.mp4"
+        ]
+      }
+    },
+    {
+      "number": "11",
+      "id": "etnika-faq",
+      "title": "Перед визитом",
+      "file": "blocks/11-visit-faq.html",
+      "sourceStart": 510662,
+      "sourceEnd": 516627,
+      "sourceChars": 5965,
+      "assets": {
+        "repository": [],
+        "external": []
+      }
+    },
+    {
+      "number": "12",
+      "id": "etnika-reviews",
+      "title": "Отзывы клиентов",
+      "file": "blocks/12-reviews.html",
+      "sourceStart": 614411,
+      "sourceEnd": 615336,
+      "sourceChars": 925,
+      "assets": {
+        "repository": [],
+        "external": []
+      }
+    },
+    {
+      "number": "13",
+      "id": "etnika-contacts-source",
+      "title": "Контакты и карта",
+      "file": "blocks/13-contacts.html",
+      "sourceStart": 615336,
+      "sourceEnd": 620292,
+      "sourceChars": 4956,
+      "assets": {
+        "repository": [],
+        "external": []
+      }
+    },
+    {
+      "number": "14",
+      "id": "etnika-site-footer",
+      "title": "Подвал",
+      "file": "blocks/14-footer.html",
+      "sourceStart": 620292,
+      "sourceEnd": 622199,
+      "sourceChars": 1907,
+      "assets": {
+        "repository": [],
+        "external": []
+      }
+    }
+  ],
+  "headTags": 104,
+  "sharedParts": 14,
+  "sourceScriptCount": 25,
+  "sourceStyleCount": 98,
+  "transportChanges": [
+    "absolute source asset URLs",
+    "create shared main and html data-b02-variant=1",
+    "mount sections in Tilda record order before their scripts",
+    "move nested tariff initializer after mounting its section",
+    "remove two obsolete order-fix scripts",
+    "preserve B02 and Why as one connected grid",
+    "remove hard-coded reparenting from preview bootstrap",
+    "do not transfer preview noindex or title"
+  ],
+  "unresolvedLiteralPaths": []
+}

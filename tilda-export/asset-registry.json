@@ -1,0 +1,1107 @@
+{
+  "sourceCommit": "26d0d5663340ad495aa8563401e8f44d7a7a9590",
+  "base": "https://nkuchenov-hash.github.io/etnika-website/site/",
+  "notes": "Direct literal references include historic CSS and dynamic JS. All repository image assets are enumerated separately; not all are active on the current homepage.",
+  "byBlock": [
+    {
+      "number": "01",
+      "id": "etnika-site-header",
+      "repository": [
+        "assets/icons/telegram.svg",
+        "assets/icons/max.svg"
+      ],
+      "external": []
+    },
+    {
+      "number": "02",
+      "id": "etnika-hero",
+      "repository": [
+        "assets/hero-carousel/hero-paper-mobile.jpg",
+        "assets/hero-carousel/hero-paper-wide.jpg",
+        "assets/hero-carousel/love-heart-reference.png"
+      ],
+      "external": []
+    },
+    {
+      "number": "03",
+      "id": "etnika-block-02-final",
+      "repository": [
+        "assets/b02/series/about-181.webp",
+        "assets/b02/series/about-758.webp",
+        "assets/b02/series/about-188.webp",
+        "assets/b02/series/about-549.webp"
+      ],
+      "external": []
+    },
+    {
+      "number": "04",
+      "id": "etnika-space-photo",
+      "repository": [
+        "assets/studio/december-hall-mirror.jpg",
+        "assets/studio/december-hall-lounge.jpg",
+        "assets/studio/studio-red.webp",
+        "assets/studio/studio-white.webp",
+        "assets/studio/hall-new.png",
+        "assets/studio/light-set.webp",
+        "assets/studio/light-close.webp",
+        "assets/studio/light-wide.webp",
+        "assets/studio/lounge-sofa.webp",
+        "assets/studio/lounge-new.png",
+        "assets/studio/lounge-sofa-light.png",
+        "assets/studio/studio-furniture.webp",
+        "assets/studio/lounge-chairs.webp",
+        "assets/studio/props-shelf.webp",
+        "assets/studio/props-books.webp",
+        "assets/studio/props-details.webp",
+        "assets/studio/props-new.png",
+        "assets/studio/mirror-studio.webp",
+        "assets/studio/mirror-light.png"
+      ],
+      "external": []
+    },
+    {
+      "number": "05",
+      "id": "etnika-stories",
+      "repository": [
+        "assets/portfolio/goals-20261201/individual.jpg",
+        "assets/portfolio/goals-20261201/date.jpg",
+        "assets/portfolio/goals-20261201/kids.jpg",
+        "assets/portfolio/goals-20261201/pregnancy.jpg",
+        "assets/portfolio/goals-20261201/marketplace.jpg",
+        "assets/portfolio/goals-20261201/blog.jpg",
+        "assets/portfolio/goals-20261201/family.jpg",
+        "assets/portfolio/goals-20261201/business.jpg",
+        "assets/portfolio/goals-20261127/memories.jpg",
+        "assets/portfolio/goals-20261127/art.jpg",
+        "assets/portfolio/goals-20261127/portfolio.jpg",
+        "assets/portfolio/goals-20261127/events.jpg",
+        "assets/portfolio/goals-20261127/friends.jpg",
+        "assets/portfolio/goals-20261127/birthday.jpg"
+      ],
+      "external": []
+    },
+    {
+      "number": "06",
+      "id": "etnika-process-interactive",
+      "repository": [
+        "assets/process-20261127/01-znakomstvo-red.webp",
+        "assets/process-20261127/02-pervyi-kadr-red.webp",
+        "assets/process-20261127/03-vybor-red.webp",
+        "assets/process-20261127/04-semka-red.webp",
+        "assets/process-20261127/05-rezultat-red.webp",
+        "assets/process-20261112/step-03-studio-red-matched.webp"
+      ],
+      "external": [
+        "https://static.tildacdn.com/tild6264-3664-4062-b261-326438376434/fa239ddc-2f27-4d8a-a.png",
+        "https://static.tildacdn.com/tild3864-3765-4565-b063-636338613134/24ef8b6a-1b82-4dde-8.png",
+        "https://static.tildacdn.com/tild3265-3062-4138-b738-316666313932/fb7da258-6f7c-4582-b.png",
+        "https://static.tildacdn.com/tild6262-6239-4231-b361-643136363234/e7aff60e-c85b-4ddb-9.png",
+        "https://static.tildacdn.com/tild3636-3761-4338-a635-323335633566/c85b790c-33af-48a9-9.png"
+      ]
+    },
+    {
+      "number": "07",
+      "id": "etnika-prices-clear",
+      "repository": [
+        "assets/extra/tariff-white-approved.webp",
+        "assets/extra/bg-model-red.webp",
+        "assets/extra/bg-model-black.webp",
+        "assets/extra/tariff-beige-approved.webp"
+      ],
+      "external": []
+    },
+    {
+      "number": "08",
+      "id": "etnika-extra",
+      "repository": [
+        "assets/extra/bg-model-red.webp",
+        "assets/curated/light-editorial.jpg",
+        "assets/curated/look-editorial.jpg",
+        "assets/curated/look-editorial-alt.jpg",
+        "assets/extra/bg-model-black.webp",
+        "assets/extra/bg-model-white.webp"
+      ],
+      "external": []
+    },
+    {
+      "number": "09",
+      "id": "etnika-faq-tariffs",
+      "repository": [],
+      "external": []
+    },
+    {
+      "number": "10",
+      "id": "etnika-gift",
+      "repository": [],
+      "external": [
+        "https://static.tildacdn.com/vide3731-3561-4633-a639-623130396531/IMG_3004_online-vide.mp4"
+      ]
+    },
+    {
+      "number": "11",
+      "id": "etnika-faq",
+      "repository": [],
+      "external": []
+    },
+    {
+      "number": "12",
+      "id": "etnika-reviews",
+      "repository": [],
+      "external": []
+    },
+    {
+      "number": "13",
+      "id": "etnika-contacts-source",
+      "repository": [],
+      "external": []
+    },
+    {
+      "number": "14",
+      "id": "etnika-site-footer",
+      "repository": [],
+      "external": []
+    }
+  ],
+  "shared": {
+    "repository": [
+      "assets/fonts/Forum-Regular.ttf",
+      "assets/fonts/Geologica-VF.ttf",
+      "assets/fonts/Caveat-VF.ttf",
+      "assets/hero-carousel/hero-paper-wide.jpg",
+      "assets/hero-carousel/hero-paper-mobile.jpg",
+      "assets/etnika-editorial-overline.css",
+      "assets/hero-carousel/scarf-from-approved-reference-20261104.webp",
+      "assets/etnika-hero-red-wide.jpg",
+      "assets/etnika-photo-framing.css",
+      "assets/etnika-body-type.css"
+    ],
+    "external": []
+  },
+  "runtime": {
+    "repository": [],
+    "external": []
+  },
+  "unresolvedLiteralPaths": [],
+  "repositoryImageInventory": [
+    {
+      "path": "site/assets/b02/b02-02-dark.webp",
+      "sourceSha": "587bcd94e458d48f3ce60a1bace15fb4e9b7b8b3",
+      "size": 879746,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/b02-02-dark.webp"
+    },
+    {
+      "path": "site/assets/b02/b02-03-cool.webp",
+      "sourceSha": "7ff06cc247f5ab6f17fec0ff10f5ca029b664219",
+      "size": 1355522,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/b02-03-cool.webp"
+    },
+    {
+      "path": "site/assets/b02/b02-04-purple.webp",
+      "sourceSha": "aa7cb37c252e884862143b6459304ee485d6ba0e",
+      "size": 204110,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/b02-04-purple.webp"
+    },
+    {
+      "path": "site/assets/b02/b02-05-ivory.webp",
+      "sourceSha": "cdbbc7677a5f5f44c1d4bba92cd708a8bc516f9c",
+      "size": 472578,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/b02-05-ivory.webp"
+    },
+    {
+      "path": "site/assets/b02/b02-06-red-blonde.webp",
+      "sourceSha": "dfd83d1066de164086b6aef59bb7b778ec8375cf",
+      "size": 932220,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/b02-06-red-blonde.webp"
+    },
+    {
+      "path": "site/assets/b02/b02-07-bw.webp",
+      "sourceSha": "b2b54b138e650c1ae288e90c0cc51022031c1d0a",
+      "size": 384596,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/b02-07-bw.webp"
+    },
+    {
+      "path": "site/assets/b02/b02-08-taupe.webp",
+      "sourceSha": "1fd97aee3ed97aa6e1c089f9e5e2e511b7507ebf",
+      "size": 503984,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/b02-08-taupe.webp"
+    },
+    {
+      "path": "site/assets/b02/b02-10-red-seated.webp",
+      "sourceSha": "7fc82056f09d5043581d31d1d945f62ae1b463a7",
+      "size": 647546,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/b02-10-red-seated.webp"
+    },
+    {
+      "path": "site/assets/b02/framed/b02-02-dark.webp",
+      "sourceSha": "eeba3ffd71d3a18a5f1c2c20373397035e91431b",
+      "size": 620804,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/framed/b02-02-dark.webp"
+    },
+    {
+      "path": "site/assets/b02/framed/b02-03-cool.webp",
+      "sourceSha": "6cde257df3833b80400f2de99b1f31bc4716f7f9",
+      "size": 1172484,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/framed/b02-03-cool.webp"
+    },
+    {
+      "path": "site/assets/b02/framed/b02-04-purple.webp",
+      "sourceSha": "76b2ca21ebc03fa4e64735e3ada446e71e7b772d",
+      "size": 183390,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/framed/b02-04-purple.webp"
+    },
+    {
+      "path": "site/assets/b02/framed/b02-05-ivory.webp",
+      "sourceSha": "9a2de9d46a0d2689237c1cee797101f200cbb1bc",
+      "size": 399628,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/framed/b02-05-ivory.webp"
+    },
+    {
+      "path": "site/assets/b02/framed/b02-06-red-blonde.webp",
+      "sourceSha": "6ef5f7f50a60b8819ec5f64be8c9311002491d7e",
+      "size": 800784,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/framed/b02-06-red-blonde.webp"
+    },
+    {
+      "path": "site/assets/b02/framed/b02-07-bw.webp",
+      "sourceSha": "214b9579623c407adc1b68daeccdb3660ba113b9",
+      "size": 258482,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/framed/b02-07-bw.webp"
+    },
+    {
+      "path": "site/assets/b02/framed/b02-08-taupe.webp",
+      "sourceSha": "dd1ea6820dd3732d62635ef049b2f0eb51a7aa80",
+      "size": 398884,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/framed/b02-08-taupe.webp"
+    },
+    {
+      "path": "site/assets/b02/framed/b02-10-red-seated.webp",
+      "sourceSha": "31c2ff135e1fe75e3b3af82dea8c4ac0c3e69c63",
+      "size": 487982,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/framed/b02-10-red-seated.webp"
+    },
+    {
+      "path": "site/assets/b02/series/about-181.webp",
+      "sourceSha": "dbec803054df937e2e51cc7ecd71f1d35e99fcb2",
+      "size": 50122,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/series/about-181.webp"
+    },
+    {
+      "path": "site/assets/b02/series/about-188.webp",
+      "sourceSha": "409563cace6bc82621472964515e7daf041fcf0d",
+      "size": 109658,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/series/about-188.webp"
+    },
+    {
+      "path": "site/assets/b02/series/about-199.webp",
+      "sourceSha": "fccd5659368f4db2493f1fe24c17738053edd0b7",
+      "size": 21246,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/series/about-199.webp"
+    },
+    {
+      "path": "site/assets/b02/series/about-373.webp",
+      "sourceSha": "5745ff45cec800edcd2ee8fff236e2db50e844ca",
+      "size": 24902,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/series/about-373.webp"
+    },
+    {
+      "path": "site/assets/b02/series/about-549.webp",
+      "sourceSha": "dbeb9b6a2c0cb3f8e53755b964591774f9a6cdfa",
+      "size": 57298,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/series/about-549.webp"
+    },
+    {
+      "path": "site/assets/b02/series/about-662.webp",
+      "sourceSha": "7fc615a0774c36df01392b7d229c2d7fc3211622",
+      "size": 216708,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/series/about-662.webp"
+    },
+    {
+      "path": "site/assets/b02/series/about-758.webp",
+      "sourceSha": "5e92f1710ba3c8d2758dc0541c8ad0fab40b05cd",
+      "size": 25994,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/series/about-758.webp"
+    },
+    {
+      "path": "site/assets/b02/series/about-805.webp",
+      "sourceSha": "c18633577a5b363124d0f6f07c89004888cd7df1",
+      "size": 32064,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/b02/series/about-805.webp"
+    },
+    {
+      "path": "site/assets/curated/family-group.jpg",
+      "sourceSha": "584bb19fc0595035bfec81dc5a0d74be76221ced",
+      "size": 110045,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/family-group.jpg"
+    },
+    {
+      "path": "site/assets/curated/friends-together.jpg",
+      "sourceSha": "4490d8a77ebe9098a94a39be3b525961473f0d33",
+      "size": 299485,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/friends-together.jpg"
+    },
+    {
+      "path": "site/assets/curated/kids-family.jpg",
+      "sourceSha": "ade022fcf8e67392388d4c6a26f4077b533c154e",
+      "size": 97359,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/kids-family.jpg"
+    },
+    {
+      "path": "site/assets/curated/kids-happy-family.jpg",
+      "sourceSha": "8ef6442b7d58946d9ecba55e912cd8c7cd570b07",
+      "size": 119635,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/kids-happy-family.jpg"
+    },
+    {
+      "path": "site/assets/curated/kids-mom.jpg",
+      "sourceSha": "821b4a41460f83fbf5c00a4cf6e93efe09fd47e5",
+      "size": 55744,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/kids-mom.jpg"
+    },
+    {
+      "path": "site/assets/curated/kids-studio.jpg",
+      "sourceSha": "28a01c8919300636ec7716c8f9d9eddb08b9726a",
+      "size": 33025,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/kids-studio.jpg"
+    },
+    {
+      "path": "site/assets/curated/light-editorial.jpg",
+      "sourceSha": "51db82c7cd03472231b797825d622deb1883ddf4",
+      "size": 202547,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/light-editorial.jpg"
+    },
+    {
+      "path": "site/assets/curated/look-editorial-alt.jpg",
+      "sourceSha": "9f998c43f1b07d5ac14d622f2caf30d779e3cbd9",
+      "size": 393709,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/look-editorial-alt.jpg"
+    },
+    {
+      "path": "site/assets/curated/look-editorial.jpg",
+      "sourceSha": "639a00eeeac26f6ff6a421928a5a5cf140922564",
+      "size": 377272,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/look-editorial.jpg"
+    },
+    {
+      "path": "site/assets/curated/why-kids.jpg",
+      "sourceSha": "9d4ab2d5ff054de2f58f5b7a2a2300c0e182a923",
+      "size": 79529,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/why-kids.jpg"
+    },
+    {
+      "path": "site/assets/etnika-bw-guest.jpg",
+      "sourceSha": "4ed5baf2453ed91caefd2559884f68498ef53136",
+      "size": 260818,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/etnika-bw-guest.jpg"
+    },
+    {
+      "path": "site/assets/etnika-bw-portrait.jpg",
+      "sourceSha": "88fe81a8d52497ef802322686928502049af84d0",
+      "size": 359430,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/etnika-bw-portrait.jpg"
+    },
+    {
+      "path": "site/assets/etnika-hero-red-mobile.jpg",
+      "sourceSha": "e10c74617e1d02e9dd3c5f2874424497b4d6c1a8",
+      "size": 59181,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/etnika-hero-red-mobile.jpg"
+    },
+    {
+      "path": "site/assets/etnika-hero-red-wide.jpg",
+      "sourceSha": "500fea37befc155ece33776af694793d79e6b906",
+      "size": 188456,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/etnika-hero-red-wide.jpg"
+    },
+    {
+      "path": "site/assets/etnika-portrait-beige.jpg",
+      "sourceSha": "eb45dec73b10d03fca21d7742f5575ff62d1236b",
+      "size": 327350,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/etnika-portrait-beige.jpg"
+    },
+    {
+      "path": "site/assets/etnika-portrait-dark.jpg",
+      "sourceSha": "2ec33607fc8b0fbb6ca80902b08f46e758147946",
+      "size": 314246,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/etnika-portrait-dark.jpg"
+    },
+    {
+      "path": "site/assets/etnika-portrait-etnika.jpg",
+      "sourceSha": "639a00eeeac26f6ff6a421928a5a5cf140922564",
+      "size": 377272,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/etnika-portrait-etnika.jpg"
+    },
+    {
+      "path": "site/assets/etnika-studio.jpg",
+      "sourceSha": "ddc69e78df02aed5974f1da4f7a358f20529602c",
+      "size": 640420,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/etnika-studio.jpg"
+    },
+    {
+      "path": "site/assets/extra/bg-model-beige.webp",
+      "sourceSha": "02ba76dd7b52c8266af4f98f3506b99a76349c22",
+      "size": 350374,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/bg-model-beige.webp"
+    },
+    {
+      "path": "site/assets/extra/bg-model-black.webp",
+      "sourceSha": "5c930e08acf7ec429261dc9e7853a85c95928b86",
+      "size": 613042,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/bg-model-black.webp"
+    },
+    {
+      "path": "site/assets/extra/bg-model-red.webp",
+      "sourceSha": "6ff52da8c9a35d34f043bde0cba1a4a423216ce4",
+      "size": 650720,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/bg-model-red.webp"
+    },
+    {
+      "path": "site/assets/extra/bg-model-white.webp",
+      "sourceSha": "d83f8cfc39210ab8a7c80b1067dde5e6949a38a7",
+      "size": 280248,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/bg-model-white.webp"
+    },
+    {
+      "path": "site/assets/extra/tariff-beige-approved.webp",
+      "sourceSha": "e1bb058605f411dd4926705a684f36227a3b477a",
+      "size": 47082,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/tariff-beige-approved.webp"
+    },
+    {
+      "path": "site/assets/extra/tariff-white-approved.webp",
+      "sourceSha": "3dc857fab1a7e62d818c557535ff0b0a8ea7d617",
+      "size": 42788,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/tariff-white-approved.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/bw-desktop-v2.webp",
+      "sourceSha": "403ad61e39197968beaf41a5ea1dbe5cd5152299",
+      "size": 258126,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/bw-desktop-v2.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/bw-desktop.webp",
+      "sourceSha": "403ad61e39197968beaf41a5ea1dbe5cd5152299",
+      "size": 258126,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/bw-desktop.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/bw-mobile-v2.webp",
+      "sourceSha": "8ea3be96f08003eaf2a66091f353f3c840d42f7c",
+      "size": 92302,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/bw-mobile-v2.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/bw-mobile.webp",
+      "sourceSha": "8ea3be96f08003eaf2a66091f353f3c840d42f7c",
+      "size": 92302,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/bw-mobile.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/etnika-ai-bw-hero.png",
+      "sourceSha": "086eb83c74cad5ec99485cd65333a9c5dc1d8287",
+      "size": 1980534,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/etnika-ai-bw-hero.png"
+    },
+    {
+      "path": "site/assets/hero-carousel/etnika-ai-scarf-hero.png",
+      "sourceSha": "4bd0105db70e41918fe1ec07bee3cfc6b0e1ef38",
+      "size": 1690297,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/etnika-ai-scarf-hero.png"
+    },
+    {
+      "path": "site/assets/hero-carousel/hero-paper-mobile.jpg",
+      "sourceSha": "e93287d4a595faaddbd05fd2af9e2f7e1bccfb70",
+      "size": 2230419,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/hero-paper-mobile.jpg"
+    },
+    {
+      "path": "site/assets/hero-carousel/hero-paper-wide.jpg",
+      "sourceSha": "5293374560aa7fcd81cd8c9f7d436938dcc30cec",
+      "size": 2475405,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/hero-paper-wide.jpg"
+    },
+    {
+      "path": "site/assets/hero-carousel/light-desktop-v2.webp",
+      "sourceSha": "87d241a895f9fef6ffc846de8d1cc88a56668351",
+      "size": 86190,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/light-desktop-v2.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/light-desktop.webp",
+      "sourceSha": "87d241a895f9fef6ffc846de8d1cc88a56668351",
+      "size": 86190,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/light-desktop.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/light-drive-9953.jpg",
+      "sourceSha": "615935afb4dbb5898ae08226f53d3373609c3d00",
+      "size": 338035,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/light-drive-9953.jpg"
+    },
+    {
+      "path": "site/assets/hero-carousel/light-mobile-v2.webp",
+      "sourceSha": "5c8f74bc2dcd679c82d7c44b75ddc5b64daa9490",
+      "size": 69606,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/light-mobile-v2.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/light-mobile.webp",
+      "sourceSha": "5c8f74bc2dcd679c82d7c44b75ddc5b64daa9490",
+      "size": 69606,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/light-mobile.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/love-heart-reference.png",
+      "sourceSha": "b2e9789369ba1746b80f874262fa63031998ceaa",
+      "size": 3860,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/love-heart-reference.png"
+    },
+    {
+      "path": "site/assets/hero-carousel/love-heart.svg",
+      "sourceSha": "0880d416e018c2aa3ade9aa22c6ad2abbe7a5bfc",
+      "size": 591,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/love-heart.svg"
+    },
+    {
+      "path": "site/assets/hero-carousel/scarf-desktop-v2.webp",
+      "sourceSha": "7a54e2b5ec0cab8a61f9d249e44b5e9981e824a3",
+      "size": 120670,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/scarf-desktop-v2.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/scarf-desktop.webp",
+      "sourceSha": "7a54e2b5ec0cab8a61f9d249e44b5e9981e824a3",
+      "size": 120670,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/scarf-desktop.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/scarf-from-approved-reference-20261104.webp",
+      "sourceSha": "a7331af41cadcf872ba2cdbfcd8ad1fe8346c682",
+      "size": 111916,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/scarf-from-approved-reference-20261104.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/scarf-mobile-v2.webp",
+      "sourceSha": "544ddd412f344f951f91f9992e59487735fe2702",
+      "size": 83868,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/scarf-mobile-v2.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/scarf-mobile.webp",
+      "sourceSha": "544ddd412f344f951f91f9992e59487735fe2702",
+      "size": 83868,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/scarf-mobile.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/scarf-photo-clean-20261104.webp",
+      "sourceSha": "5382f76d00ab43ce87c18cd4916a1aaaf6c537db",
+      "size": 120588,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/scarf-photo-clean-20261104.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/scarf-photo-clean-v2-20261104.webp",
+      "sourceSha": "6d41f5e194f4d7f9310b1a5ae78e1268bfc9c0e7",
+      "size": 116502,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/scarf-photo-clean-v2-20261104.webp"
+    },
+    {
+      "path": "site/assets/hero-carousel/scarf-photographic-20261104.jpg",
+      "sourceSha": "e7a6ee2b9f2aa73e39be04cc3b6141dd86c8f3e6",
+      "size": 100106,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/scarf-photographic-20261104.jpg"
+    },
+    {
+      "path": "site/assets/icons/max.svg",
+      "sourceSha": "3285a303fe7d94a3b01f092c501486d1cacf13cc",
+      "size": 424,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/icons/max.svg"
+    },
+    {
+      "path": "site/assets/icons/telegram.svg",
+      "sourceSha": "7ae07726fd2d0992b99d26fee60af9eb545d8e43",
+      "size": 659,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/icons/telegram.svg"
+    },
+    {
+      "path": "site/assets/moscow-metro-mark.svg",
+      "sourceSha": "4931cb459f887ad7ebaca0a6d31dbefa89c763ed",
+      "size": 516,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/moscow-metro-mark.svg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/art.jpg",
+      "sourceSha": "d413ea833a8fe153996b972f8bcd0af76600cab7",
+      "size": 55289,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/art.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/birthday.jpg",
+      "sourceSha": "cfb2a4b097a82381245143744430ed2f52d6e991",
+      "size": 26775,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/birthday.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/blog.jpg",
+      "sourceSha": "0e82688abbb781538afe6339cc62f52d6180cfa9",
+      "size": 262235,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/blog.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/business.jpg",
+      "sourceSha": "830affcc1723e63cc08e326537afd5d837feae19",
+      "size": 81691,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/business.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/date.jpg",
+      "sourceSha": "eb3a936502db053e5144117fea8f67a3ea514a24",
+      "size": 93490,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/date.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/events.jpg",
+      "sourceSha": "b363e4431317b5ba51e4d1cddb86e90d09f05559",
+      "size": 59222,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/events.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/family.jpg",
+      "sourceSha": "91b31517124a4d29903b573218c4dd9a8887e453",
+      "size": 139677,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/family.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/friends.jpg",
+      "sourceSha": "f5996a8865a74829b119363c15ee683e2eb5a856",
+      "size": 113982,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/friends.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/individual.jpg",
+      "sourceSha": "307464f8703323daac64d09635400a8c1863e384",
+      "size": 30768,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/individual.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/kids.jpg",
+      "sourceSha": "e927276f95fa688f2b45867b1c99fe7a1d565fb9",
+      "size": 98515,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/kids.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/marketplace.jpg",
+      "sourceSha": "79decc5fc0a6070b5b782264f70089f38b09b092",
+      "size": 110532,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/marketplace.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/memories.jpg",
+      "sourceSha": "09215700d612f567d0c9ac7acc6502ead295aa73",
+      "size": 21241,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/memories.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/portfolio.jpg",
+      "sourceSha": "98d69e0e772eda60c740608a57c0b975e2082d0a",
+      "size": 36410,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/portfolio.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261127/pregnancy.jpg",
+      "sourceSha": "ee9dbae79897aa309b0c2d1491756436a3a301dc",
+      "size": 87779,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/pregnancy.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261201/blog.jpg",
+      "sourceSha": "d1e7f32be97447ed9d37b5550daf6406f7e094e7",
+      "size": 1936350,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/blog.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261201/business.jpg",
+      "sourceSha": "ef16b0d00438897d9328e853375a5bae3652134d",
+      "size": 63854,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/business.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261201/date.jpg",
+      "sourceSha": "20f379a591fc65fab1eb9e9e2ca258b740636f44",
+      "size": 76950,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/date.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261201/family.jpg",
+      "sourceSha": "a155d0a0c5566ca2f01457db407a5321a809eba6",
+      "size": 115552,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/family.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261201/individual.jpg",
+      "sourceSha": "0bf06aaa0cdaaf5fe592bde25ce765e50673f0fa",
+      "size": 27638,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/individual.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261201/kids.jpg",
+      "sourceSha": "6a6a0fcc370ca739e295165c46bbf5215cd2da19",
+      "size": 81478,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/kids.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261201/marketplace.jpg",
+      "sourceSha": "38ba495e9e43ca33b077b51edecf4d2cebe1f45a",
+      "size": 29774,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/marketplace.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/goals-20261201/pregnancy.jpg",
+      "sourceSha": "78cc82b026e1a1f8c00bdc50d9de61517d591cca",
+      "size": 59508,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/pregnancy.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/guests-business.jpg",
+      "sourceSha": "8da2a6148206c14fa2c8ad82acec7f47a31ea75d",
+      "size": 387455,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-business.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/guests-child.jpg",
+      "sourceSha": "683b2f21760d140023b4d739f46ae684e9ef915e",
+      "size": 47129,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-child.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/guests-date.jpg",
+      "sourceSha": "3a36f1da61e0657a059ba709d55c9ff79cbc4477",
+      "size": 77876,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-date.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/guests-fashion-blue.jpg",
+      "sourceSha": "16a41d591fbffbbdcf5b7c2712841e9d8c605417",
+      "size": 261189,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-fashion-blue.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/guests-fashion.jpg",
+      "sourceSha": "977b0e1785aa335e7c73b848808ca3ed41ef32bf",
+      "size": 268227,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-fashion.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/guests-friends-two.jpg",
+      "sourceSha": "4a6bace6eb8fb4274fdd67e2e1cb1b638510eb73",
+      "size": 78464,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-friends-two.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/guests-friends.jpg",
+      "sourceSha": "2e1a7437f2dba5c843a085c0bd820df168d20e32",
+      "size": 122000,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-friends.jpg"
+    },
+    {
+      "path": "site/assets/portfolio/guests-pregnancy-candidate.jpg",
+      "sourceSha": "6a5d81e886c9a59fe4776a78b8b3d0205403a327",
+      "size": 115108,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-pregnancy-candidate.jpg"
+    },
+    {
+      "path": "site/assets/process-20261106/step-1-red-large.webp",
+      "sourceSha": "7593cad91448360dcec389dfa15718b4fda57ac4",
+      "size": 55782,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261106/step-1-red-large.webp"
+    },
+    {
+      "path": "site/assets/process-20261106/step-1.webp",
+      "sourceSha": "aa0a0554c99a09a4160393dc22068a71f5512904",
+      "size": 7428,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261106/step-1.webp"
+    },
+    {
+      "path": "site/assets/process-20261106/step-2-red-large.webp",
+      "sourceSha": "5930e296265d4511d1a861543741de263f5dfcf1",
+      "size": 67006,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261106/step-2-red-large.webp"
+    },
+    {
+      "path": "site/assets/process-20261106/step-2.webp",
+      "sourceSha": "0f16eef28661003552a8ea848e44e8a65b24dec1",
+      "size": 9092,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261106/step-2.webp"
+    },
+    {
+      "path": "site/assets/process-20261106/step-3-red-large.webp",
+      "sourceSha": "d5d745b776784bbe758337217f274d1127fb4506",
+      "size": 44444,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261106/step-3-red-large.webp"
+    },
+    {
+      "path": "site/assets/process-20261106/step-3.webp",
+      "sourceSha": "4e18c6b022d3369c898fed81cdb5f11fab890e9d",
+      "size": 5022,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261106/step-3.webp"
+    },
+    {
+      "path": "site/assets/process-20261106/step-4-red-large.webp",
+      "sourceSha": "94cd7257cea2562317474cc9c88b1fb25057caf0",
+      "size": 62028,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261106/step-4-red-large.webp"
+    },
+    {
+      "path": "site/assets/process-20261106/step-4.webp",
+      "sourceSha": "01fe8c4ee212d91ed96befec47305e954e4b3a61",
+      "size": 11490,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261106/step-4.webp"
+    },
+    {
+      "path": "site/assets/process-20261106/step-5-red-large.webp",
+      "sourceSha": "a33f2df3d1cf394d4b1536a07c3386f51ca66ef8",
+      "size": 69122,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261106/step-5-red-large.webp"
+    },
+    {
+      "path": "site/assets/process-20261106/step-5.webp",
+      "sourceSha": "1aa9a589dd0457b755b37e1d25fdec5b82c88995",
+      "size": 12366,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261106/step-5.webp"
+    },
+    {
+      "path": "site/assets/process-20261111/step-03-remote.webp",
+      "sourceSha": "31cd6760373cffa0687e76ba81373e864996330d",
+      "size": 76880,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261111/step-03-remote.webp"
+    },
+    {
+      "path": "site/assets/process-20261111/step-05-laptop.webp",
+      "sourceSha": "e1577028b53c783d6af7fa5879923f1aac434786",
+      "size": 122408,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261111/step-05-laptop.webp"
+    },
+    {
+      "path": "site/assets/process-20261112/step-03-red-balanced.webp",
+      "sourceSha": "2bf5a37ee41a0616ac5f0949486696ab97770230",
+      "size": 58506,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261112/step-03-red-balanced.webp"
+    },
+    {
+      "path": "site/assets/process-20261112/step-03-studio-red-matched.webp",
+      "sourceSha": "d6235b0a1685aa25fdaaef32ff493aa521efd006",
+      "size": 166378,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261112/step-03-studio-red-matched.webp"
+    },
+    {
+      "path": "site/assets/process-20261112/step-05-laptop-red-matched.webp",
+      "sourceSha": "d90f66c105f8812391907ce99aca1bed91ce05a4",
+      "size": 126140,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261112/step-05-laptop-red-matched.webp"
+    },
+    {
+      "path": "site/assets/process-20261112/step-05-red-balanced.webp",
+      "sourceSha": "e8cfb7a09ec2d0d95609a2745d652b756b57d1ef",
+      "size": 52526,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261112/step-05-red-balanced.webp"
+    },
+    {
+      "path": "site/assets/process-20261127/01-znakomstvo-mono.webp",
+      "sourceSha": "bc62dbdb850a7e1ab0006b754b860784b2eba7ae",
+      "size": 15860,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/01-znakomstvo-mono.webp"
+    },
+    {
+      "path": "site/assets/process-20261127/01-znakomstvo-red.webp",
+      "sourceSha": "ca3842ecf0a4f808b8006689199ef20320d605f1",
+      "size": 20132,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/01-znakomstvo-red.webp"
+    },
+    {
+      "path": "site/assets/process-20261127/02-pervyi-kadr-mono.webp",
+      "sourceSha": "676b39416ec839e37825b4d47299139df9386ed4",
+      "size": 15444,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/02-pervyi-kadr-mono.webp"
+    },
+    {
+      "path": "site/assets/process-20261127/02-pervyi-kadr-red.webp",
+      "sourceSha": "411f9d6e2456f009828a63022e092c4b667f0bb3",
+      "size": 19734,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/02-pervyi-kadr-red.webp"
+    },
+    {
+      "path": "site/assets/process-20261127/03-vybor-mono.webp",
+      "sourceSha": "7bb4fe654026240b09948fb9e1efd921a12e121e",
+      "size": 30308,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/03-vybor-mono.webp"
+    },
+    {
+      "path": "site/assets/process-20261127/03-vybor-red.webp",
+      "sourceSha": "b0874dbfd9fbb78785496718c86ed5577920955d",
+      "size": 37256,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/03-vybor-red.webp"
+    },
+    {
+      "path": "site/assets/process-20261127/04-semka-mono.webp",
+      "sourceSha": "6e787c2590ea492cb89954603ee379132e90130e",
+      "size": 19148,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/04-semka-mono.webp"
+    },
+    {
+      "path": "site/assets/process-20261127/04-semka-red.webp",
+      "sourceSha": "b9dfda6128ab05710043628599253b2d5b82b97d",
+      "size": 22580,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/04-semka-red.webp"
+    },
+    {
+      "path": "site/assets/process-20261127/05-rezultat-mono.webp",
+      "sourceSha": "5a2f257b80556f80261ed58b1f4e343be5dcc1ed",
+      "size": 14994,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/05-rezultat-mono.webp"
+    },
+    {
+      "path": "site/assets/process-20261127/05-rezultat-red.webp",
+      "sourceSha": "f818df373f4c0fd9d2c2465d3ac31129eba31f7b",
+      "size": 17608,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/05-rezultat-red.webp"
+    },
+    {
+      "path": "site/assets/studio/camera-remote.webp",
+      "sourceSha": "56acfd0600a12b8eff403797c2edc71bb2c34703",
+      "size": 778420,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/camera-remote.webp"
+    },
+    {
+      "path": "site/assets/studio/december-beige-visualization.jpg",
+      "sourceSha": "7971d484f6d11ccf4eb0ec07930825f5b28fc17b",
+      "size": 2386644,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/december-beige-visualization.jpg"
+    },
+    {
+      "path": "site/assets/studio/december-hall-lounge.jpg",
+      "sourceSha": "52d86cd2e1ad89d69238ec46f8e92d011b6605a9",
+      "size": 1462079,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/december-hall-lounge.jpg"
+    },
+    {
+      "path": "site/assets/studio/december-hall-mirror.jpg",
+      "sourceSha": "fbd5384bf45dc06aa6f3dce00f974bb3f57f33ef",
+      "size": 1357911,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/december-hall-mirror.jpg"
+    },
+    {
+      "path": "site/assets/studio/hall-new.png",
+      "sourceSha": "9539b55e645de42b6087b1e1630fd04281051de6",
+      "size": 318572,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/hall-new.png"
+    },
+    {
+      "path": "site/assets/studio/light-close.webp",
+      "sourceSha": "40e8e96d3f879e692c40a7e421d13e621e353505",
+      "size": 138682,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/light-close.webp"
+    },
+    {
+      "path": "site/assets/studio/light-set.webp",
+      "sourceSha": "c7221fc8f0ee029686b6b96a797f078c14b84c1f",
+      "size": 159014,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/light-set.webp"
+    },
+    {
+      "path": "site/assets/studio/light-wide.webp",
+      "sourceSha": "f5604a83704b415aecda8d60b5ac3561d9a1fa32",
+      "size": 177318,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/light-wide.webp"
+    },
+    {
+      "path": "site/assets/studio/lounge-chairs.webp",
+      "sourceSha": "01050eecd163a71d657c154d8c1e3c06e1151e8c",
+      "size": 79182,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/lounge-chairs.webp"
+    },
+    {
+      "path": "site/assets/studio/lounge-new.png",
+      "sourceSha": "5d497b8c673d22f1daf4a059eed840c2e80801db",
+      "size": 733528,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/lounge-new.png"
+    },
+    {
+      "path": "site/assets/studio/lounge-seats.webp",
+      "sourceSha": "df7e36666e323e5cc1eadec206bb36f614e384a8",
+      "size": 79180,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/lounge-seats.webp"
+    },
+    {
+      "path": "site/assets/studio/lounge-sofa-light.png",
+      "sourceSha": "2f14938c746316e73f57f65fcf7ecb26ad594a47",
+      "size": 767767,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/lounge-sofa-light.png"
+    },
+    {
+      "path": "site/assets/studio/lounge-sofa.webp",
+      "sourceSha": "cb6f1a59890200ea4272fe6dbe134a4f9a491a14",
+      "size": 243860,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/lounge-sofa.webp"
+    },
+    {
+      "path": "site/assets/studio/mirror-light.png",
+      "sourceSha": "c4459532f7891f282c3f1df748e082db561d28cd",
+      "size": 905215,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/mirror-light.png"
+    },
+    {
+      "path": "site/assets/studio/mirror-studio.webp",
+      "sourceSha": "061159cf1ac01e2be91ffec951ecd09f70910d21",
+      "size": 232894,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/mirror-studio.webp"
+    },
+    {
+      "path": "site/assets/studio/props-books.webp",
+      "sourceSha": "0ee139c8a30e348fce93bd1f108534c065f76450",
+      "size": 508472,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/props-books.webp"
+    },
+    {
+      "path": "site/assets/studio/props-details.webp",
+      "sourceSha": "195f2fab3fe1482ffa30a67fafdeee5b10ee0f8b",
+      "size": 318526,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/props-details.webp"
+    },
+    {
+      "path": "site/assets/studio/props-new.png",
+      "sourceSha": "63b8837b700f4cda616df337aab0a9731f8f5780",
+      "size": 350316,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/props-new.png"
+    },
+    {
+      "path": "site/assets/studio/props-shelf.webp",
+      "sourceSha": "9657e401da843fa0e7133b1ec59acc7fea8f63c3",
+      "size": 72264,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/props-shelf.webp"
+    },
+    {
+      "path": "site/assets/studio/studio-furniture.webp",
+      "sourceSha": "3dc8b2de32267e3c179ad361cc013bb2b4aad3b7",
+      "size": 35794,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/studio-furniture.webp"
+    },
+    {
+      "path": "site/assets/studio/studio-red.webp",
+      "sourceSha": "de6cfe937fd4a3dc2f14cb4a7f02b24fe6b9e588",
+      "size": 64300,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/studio-red.webp"
+    },
+    {
+      "path": "site/assets/studio/studio-white.webp",
+      "sourceSha": "0a712d8caacb735be0acb814be333af5e6236269",
+      "size": 63742,
+      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/studio-white.webp"
+    }
+  ],
+  "externalImageAndVideo": [
+    "https://static.tildacdn.com/tild6264-3664-4062-b261-326438376434/fa239ddc-2f27-4d8a-a.png",
+    "https://static.tildacdn.com/tild3864-3765-4565-b063-636338613134/24ef8b6a-1b82-4dde-8.png",
+    "https://static.tildacdn.com/tild3265-3062-4138-b738-316666313932/fb7da258-6f7c-4582-b.png",
+    "https://static.tildacdn.com/tild6262-6239-4231-b361-643136363234/e7aff60e-c85b-4ddb-9.png",
+    "https://static.tildacdn.com/tild3636-3761-4338-a635-323335633566/c85b790c-33af-48a9-9.png",
+    "https://static.tildacdn.com/vide3731-3561-4633-a639-623130396531/IMG_3004_online-vide.mp4"
+  ]
+}

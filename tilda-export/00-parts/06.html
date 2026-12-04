@@ -1,0 +1,1462 @@
+<style id="etnika-v15-final-layout-fixes">
+:root{
+  --etnika-frame-pad:72px;
+}
+
+/* =========================================================
+   SPACING MODEL
+   Major visual blocks keep a FULL VIEWPORT of content.
+   Extra air is added INSIDE the same background around that
+   viewport-sized content frame. No fake margins between blocks.
+   ========================================================= */
+
+#etnika-process-interactive,
+#etnika-stories,
+#etnika-space-photo,
+#etnika-studio-features,
+#etnika-prices-clear,
+#etnika-gift{
+  box-sizing:border-box !important;
+  height:calc(100svh + var(--etnika-frame-pad) + var(--etnika-frame-pad)) !important;
+  min-height:calc(640px + var(--etnika-frame-pad) + var(--etnika-frame-pad)) !important;
+  max-height:none !important;
+  padding-top:var(--etnika-frame-pad) !important;
+  padding-bottom:var(--etnika-frame-pad) !important;
+  margin:0 !important;
+  overflow:hidden !important;
+}
+
+/* Their actual content frame remains exactly one screen high. */
+#etnika-stories .stories-shell,
+#etnika-space-photo .spf-shell,
+#etnika-studio-features .b05-shell,
+#etnika-prices-clear .pc-shell,
+#etnika-gift .eg-shell{
+  height:100% !important;
+  min-height:0 !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+}
+
+/* Block 02 follows HERO directly — no extra separator space. */
+#etnika-block-02-final{
+  margin:0 !important;
+}
+
+/* =========================================================
+   BLOCK 02
+   ========================================================= */
+#etnika-block-02-final .etnika-b02__title{
+  font-size:clamp(62px,6.1vw,112px) !important;
+  line-height:.80 !important;
+  letter-spacing:-.04em !important;
+}
+
+/* =========================================================
+   PROCESS — black field with real generous air above/below,
+   while heading + cards themselves still fit one viewport.
+   ========================================================= */
+#etnika-process-interactive{
+  display:grid !important;
+  grid-template-rows:auto minmax(0,1fr) !important;
+  background:#090909 !important;
+}
+
+#etnika-process-interactive .epi-head{
+  padding:0 var(--edge) 44px !important;
+  align-self:start;
+}
+
+#etnika-process-interactive .epi-sub{
+  margin-top:28px !important;
+}
+
+#etnika-process-interactive .epi-grid{
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 var(--edge) !important;
+  grid-template-rows:1fr 1fr !important;
+}
+
+#etnika-process-interactive .epi-card{
+  min-height:0 !important;
+}
+
+/* =========================================================
+   STORIES — same air as every other large block.
+   Photos are NOT compressed: shell itself is a full viewport.
+   ========================================================= */
+#etnika-stories .stories-shell{
+  display:flex !important;
+}
+
+/* =========================================================
+   SPACE — full-height content frame, no squashing.
+   ========================================================= */
+#etnika-space-photo .spf-shell{
+  grid-template-rows:auto auto minmax(0,1fr) auto !important;
+}
+
+/* =========================================================
+   PRICES — WHITE.
+   Stable vertical structure for all three tariffs.
+   Price + CTA always sit at the same bottom line.
+   ========================================================= */
+#etnika-prices-clear{
+  --paper:#ffffff !important;
+  background:#ffffff !important;
+}
+
+#etnika-prices-clear .pc-tab,
+#etnika-prices-clear .pc-copy{
+  background:#ffffff;
+}
+
+#etnika-prices-clear .pc-detail{
+  height:100% !important;
+  min-height:0 !important;
+}
+
+#etnika-prices-clear .pc-copy{
+  height:100% !important;
+  min-height:0 !important;
+  padding:clamp(32px,2.7vw,46px) !important;
+  display:grid !important;
+  grid-template-rows:auto auto auto minmax(0,1fr) auto !important;
+  gap:0 !important;
+}
+
+#etnika-prices-clear .pc-kicker{
+  margin:0 0 18px !important;
+}
+
+#etnika-prices-clear .pc-name{
+  margin:0 0 14px !important;
+}
+
+#etnika-prices-clear .pc-people{
+  margin:0 0 clamp(28px,3.8vh,40px) !important;
+  font-size:16px !important;
+  line-height:1.45 !important;
+}
+
+#etnika-prices-clear .pc-features{
+  min-height:0 !important;
+  align-content:start !important;
+  gap:13px 32px !important;
+}
+
+#etnika-prices-clear .pc-features li{
+  font-size:clamp(16px,.98vw,18px) !important;
+  line-height:1.45 !important;
+}
+
+#etnika-prices-clear .pc-buy{
+  align-self:end !important;
+  min-height:116px !important;
+  padding-top:24px !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto !important;
+  align-items:center !important;
+  gap:32px !important;
+  border-top:1px solid var(--line) !important;
+}
+
+#etnika-prices-clear .pc-price{
+  align-self:center !important;
+}
+
+#etnika-prices-clear .pc-book{
+  align-self:center !important;
+}
+
+/* Tabs never reflow when selection changes. */
+#etnika-prices-clear .pc-tab{
+  grid-template-columns:minmax(0,1fr) 46px !important;
+}
+#etnika-prices-clear .pc-tab-action{
+  width:46px !important;
+  height:46px !important;
+  min-width:46px !important;
+}
+#etnika-prices-clear .pc-tab-left{
+  min-width:0 !important;
+}
+
+/* =========================================================
+   EXTRA DETAILS — WHITE, content-height.
+   Photos left / text right. Both columns end on same baseline.
+   ========================================================= */
+#etnika-extra{
+  --paper:#ffffff !important;
+  background:#ffffff !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:0 !important;
+  overflow:hidden !important;
+}
+
+#etnika-extra .ee-shell{
+  margin:0 var(--edge) !important;
+  padding:64px 0 !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1.18fr) minmax(380px,.82fr) !important;
+  gap:clamp(46px,5vw,86px) !important;
+  align-items:stretch !important;
+}
+
+#etnika-extra .ee-gallery{
+  height:100% !important;
+  min-height:460px !important;
+  align-self:stretch !important;
+}
+
+#etnika-extra .ee-copy{
+  height:100% !important;
+  min-height:460px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:flex-start !important;
+}
+
+#etnika-extra .ee-title{
+  margin:0 0 34px !important;
+}
+
+#etnika-extra .ee-list{
+  width:100% !important;
+  margin-top:auto !important;
+}
+
+/* =========================================================
+   FAQ COLORS
+   Both FAQ sections use the same warm paper background.
+   ========================================================= */
+#etnika-faq{
+  --paper:#f3f0eb !important;
+  background:#f3f0eb !important;
+}
+
+#etnika-faq-tariffs{
+  --paper:#f3f0eb !important;
+  background:#f3f0eb !important;
+}
+
+/* =========================================================
+   GIFT — content frame remains a full viewport, but section
+   has additional video air above and below it.
+   ========================================================= */
+#etnika-gift .eg-shell{
+  padding-left:clamp(24px,4.2vw,80px) !important;
+  padding-right:clamp(24px,4.2vw,80px) !important;
+  grid-template-rows:auto minmax(0,1fr) auto !important;
+}
+
+#etnika-gift .eg-main{
+  width:min(760px,58vw) !important;
+}
+
+#etnika-gift .eg-title{
+  margin-bottom:24px !important;
+}
+
+#etnika-gift .eg-facts{
+  max-width:560px !important;
+}
+
+/* =========================================================
+   CONTACTS
+   Use the available viewport vertically instead of bunching
+   everything at the top. The map extends BEHIND the ad-cover,
+   so hiding Yandex chrome no longer cuts useful map area.
+   ========================================================= */
+#etnika-contacts-source{
+  --contact-cover:78px;
+  position:relative !important;
+  box-sizing:border-box !important;
+  height:calc(100svh + var(--contact-cover)) !important;
+  min-height:calc(700px + var(--contact-cover)) !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden !important;
+  background:#090909 !important;
+}
+
+#etnika-contacts-source .location{
+  height:100svh !important;
+  min-height:700px !important;
+  grid-template-columns:1fr 1fr !important;
+}
+
+#etnika-contacts-source .location-map{
+  height:calc(100% + var(--contact-cover)) !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+
+#etnika-contacts-source .location-map iframe{
+  width:100% !important;
+  height:100% !important;
+}
+
+#etnika-contacts-source::after{
+  display:block !important;
+  content:"" !important;
+  position:absolute !important;
+  left:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  height:var(--contact-cover) !important;
+  background:#090909 !important;
+  z-index:50 !important;
+  pointer-events:none !important;
+}
+
+#etnika-contacts-source .location-copy{
+  height:100% !important;
+  min-height:0 !important;
+  padding:64px clamp(42px,3.4vw,66px) !important;
+  display:grid !important;
+  grid-template-rows:auto auto auto auto auto auto auto !important;
+  align-content:center !important;
+  row-gap:clamp(12px,1.65vh,20px) !important;
+  position:relative !important;
+  z-index:2 !important;
+}
+
+#etnika-contacts-source .location-copy h2{
+  margin:0 !important;
+}
+
+#etnika-contacts-source .location-copy .address{
+  margin:0 !important;
+  font-size:clamp(28px,2vw,36px) !important;
+  line-height:1.08 !important;
+}
+
+#etnika-contacts-source .location-copy p{
+  margin:0 !important;
+  max-width:680px !important;
+  font-size:clamp(16px,.95vw,18px) !important;
+  line-height:1.5 !important;
+  font-weight:100 !important;
+}
+
+#etnika-contacts-source .contact-grid{
+  margin-top:4px !important;
+}
+
+#etnika-contacts-source .contact-grid div{
+  padding:13px 0 !important;
+}
+
+#etnika-contacts-source .contact-grid a,
+#etnika-contacts-source .contact-grid span{
+  font-size:clamp(16px,1vw,18px) !important;
+  font-weight:100 !important;
+}
+
+#etnika-contacts-source .location-copy > div:last-child{
+  margin-top:4px !important;
+}
+
+#etnika-contacts-source .btn{
+  min-width:300px !important;
+  min-height:60px !important;
+  padding:0 24px !important;
+  font-size:13px !important;
+}
+
+/* =========================================================
+   TABLET / MOBILE — natural height. No forced viewport frame.
+   ========================================================= */
+@media (max-width:1100px){
+  :root{
+    --etnika-frame-pad:60px;
+  }
+
+  #etnika-process-interactive,
+  #etnika-stories,
+  #etnika-space-photo,
+  #etnika-studio-features,
+  #etnika-prices-clear,
+  #etnika-gift{
+    height:auto !important;
+    min-height:0 !important;
+    padding-top:var(--etnika-frame-pad) !important;
+    padding-bottom:var(--etnika-frame-pad) !important;
+    overflow:visible !important;
+  }
+
+  #etnika-stories .stories-shell,
+  #etnika-space-photo .spf-shell,
+  #etnika-studio-features .b05-shell,
+  #etnika-prices-clear .pc-shell,
+  #etnika-gift .eg-shell{
+    height:auto !important;
+    min-height:0 !important;
+  }
+
+  #etnika-process-interactive{
+    display:block !important;
+  }
+
+  #etnika-process-interactive .epi-head{
+    padding:0 var(--edge) 42px !important;
+  }
+
+  #etnika-process-interactive .epi-grid{
+    height:auto !important;
+  }
+
+  #etnika-extra .ee-shell{
+    grid-template-columns:1fr !important;
+    padding:60px 0 !important;
+  }
+
+  #etnika-extra .ee-gallery,
+  #etnika-extra .ee-copy{
+    min-height:0 !important;
+    height:auto !important;
+  }
+
+  #etnika-extra .ee-gallery{
+    height:520px !important;
+  }
+
+  #etnika-contacts-source{
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible !important;
+  }
+
+  #etnika-contacts-source::after{
+    display:none !important;
+  }
+
+  #etnika-contacts-source .location{
+    height:auto !important;
+    min-height:0 !important;
+    grid-template-columns:1fr !important;
+  }
+
+  #etnika-contacts-source .location-map{
+    height:500px !important;
+  }
+
+  #etnika-contacts-source .location-copy{
+    height:auto !important;
+    padding:60px var(--side) !important;
+    display:block !important;
+  }
+
+  #etnika-contacts-source .location-copy h2{
+    margin-bottom:28px !important;
+  }
+
+  #etnika-contacts-source .location-copy .address{
+    margin-bottom:26px !important;
+  }
+
+  #etnika-contacts-source .location-copy p{
+    margin-bottom:14px !important;
+  }
+
+  #etnika-contacts-source .contact-grid{
+    margin-top:28px !important;
+  }
+
+  #etnika-contacts-source .location-copy > div:last-child{
+    margin-top:28px !important;
+  }
+}
+
+@media (max-width:700px){
+  :root{
+    --etnika-frame-pad:46px;
+  }
+
+  #etnika-extra .ee-shell{
+    padding:46px 0 !important;
+  }
+
+  #etnika-extra .ee-gallery{
+    height:390px !important;
+  }
+
+  #etnika-prices-clear .pc-copy{
+    padding:28px 20px !important;
+  }
+
+  #etnika-prices-clear .pc-people{
+    margin-bottom:26px !important;
+  }
+
+  #etnika-prices-clear .pc-buy{
+    min-height:0 !important;
+    grid-template-columns:1fr !important;
+    gap:18px !important;
+    align-items:start !important;
+  }
+  #etnika-contacts-source .location-map{
+    height:430px !important;
+  }
+
+  #etnika-contacts-source .location-copy{
+    padding:46px 20px 52px !important;
+  }
+}
+</style>
+
+<style id="etnika-v16-process-and-why">
+/* =========================================================
+   PROCESS
+   Heading is its own black intro.
+   The PHOTO GRID itself is a full screen: 100vw × 100svh.
+   ========================================================= */
+@media (min-width:1101px){
+  #etnika-process-interactive{
+    display:block !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    padding:0 !important;
+    margin:0 !important;
+    overflow:visible !important;
+    background:#090909 !important;
+  }
+
+  #etnika-process-interactive .epi-head{
+    padding:
+      clamp(88px,9vh,118px)
+      var(--edge)
+      clamp(68px,7.5vh,94px) !important;
+    text-align:center !important;
+    background:#090909 !important;
+  }
+
+  #etnika-process-interactive .epi-sub{
+    margin-top:28px !important;
+  }
+
+  #etnika-process-interactive .epi-grid{
+    width:100% !important;
+    height:100svh !important;
+    min-height:640px !important;
+    margin:0 !important;
+    padding:0 !important;
+    display:grid !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    grid-template-rows:1fr 1fr !important;
+    gap:1px !important;
+    background:rgba(255,255,255,.12) !important;
+  }
+
+  #etnika-process-interactive .epi-card{
+    min-width:0 !important;
+    min-height:0 !important;
+    height:auto !important;
+  }
+
+  #etnika-process-interactive .epi-card:nth-child(-n+3){
+    grid-column:span 2 !important;
+  }
+
+  #etnika-process-interactive .epi-card:nth-child(n+4){
+    grid-column:span 3 !important;
+  }
+}
+
+/* =========================================================
+   WHY ETNIKA
+   This one should fit inside ONE viewport, not exceed it.
+   ========================================================= */
+@media (min-width:1101px){
+  #etnika-studio-features{
+    height:100svh !important;
+    min-height:680px !important;
+    max-height:100svh !important;
+    padding:0 !important;
+    margin:0 !important;
+    overflow:hidden !important;
+  }
+
+  #etnika-studio-features .b05-shell{
+    height:100% !important;
+    min-height:0 !important;
+    padding:clamp(34px,4.4vh,52px) 0 clamp(30px,4vh,46px) !important;
+    gap:clamp(20px,2.6vh,30px) !important;
+  }
+
+  #etnika-studio-features .b05-main{
+    min-height:0 !important;
+  }
+
+  #etnika-studio-features .b05-copy{
+    min-height:0 !important;
+    gap:clamp(14px,2vh,22px) !important;
+  }
+
+  #etnika-studio-features .b05-title{
+    margin:0 !important;
+  }
+
+  #etnika-studio-features .b05-intro{
+    margin:0 !important;
+  }
+
+  #etnika-studio-features .b05-meta-item{
+    min-height:72px !important;
+    padding:12px 13px 11px !important;
+  }
+
+  #etnika-studio-features .b05-item{
+    min-height:58px !important;
+    padding:9px 13px !important;
+  }
+
+  #etnika-studio-features .b05-list{
+    min-height:0 !important;
+  }
+}
+
+@media (max-height:820px) and (min-width:1101px){
+  #etnika-studio-features .b05-shell{
+    padding-top:26px !important;
+    padding-bottom:24px !important;
+    gap:16px !important;
+  }
+
+  #etnika-studio-features .b05-copy{
+    gap:11px !important;
+  }
+
+  #etnika-studio-features .b05-meta-item{
+    min-height:64px !important;
+    padding:10px 12px 9px !important;
+  }
+
+  #etnika-studio-features .b05-item{
+    min-height:52px !important;
+    padding:8px 12px !important;
+  }
+}
+
+/* Mobile/tablet keep their natural-flow layouts. */
+@media (max-width:1100px){
+  #etnika-process-interactive,
+  #etnika-studio-features{
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+}
+</style>
+
+<style id="etnika-v17-price-vertical-structure">
+/* =========================================================
+   PRICES — fixed vertical composition for ALL tariffs
+
+   1. Name / duration / people stay at the top.
+   2. There is ALWAYS a real empty gap after the people line.
+   3. Included features sit lower, aligned to the bottom area.
+   4. Price + CTA are pinned to the very bottom, directly above
+      the lower rule, identically for Express / Standard / Premium.
+   ========================================================= */
+@media (min-width:1101px){
+  #etnika-prices-clear .pc-detail,
+  #etnika-prices-clear .pc-copy{
+    height:100% !important;
+    min-height:0 !important;
+  }
+
+  #etnika-prices-clear .pc-copy{
+    display:grid !important;
+    grid-template-rows:
+      auto
+      auto
+      auto
+      minmax(clamp(44px,6vh,76px),1fr)
+      auto
+      auto !important;
+    align-content:stretch !important;
+    gap:0 !important;
+    padding:clamp(30px,2.5vw,44px) clamp(30px,2.5vw,44px) 0 !important;
+  }
+
+  #etnika-prices-clear .pc-kicker{
+    grid-row:1 !important;
+    margin:0 0 18px !important;
+  }
+
+  #etnika-prices-clear .pc-name{
+    grid-row:2 !important;
+    margin:0 0 14px !important;
+  }
+
+  #etnika-prices-clear .pc-people{
+    grid-row:3 !important;
+    margin:0 !important;
+    padding:0 !important;
+    font-size:16px !important;
+    line-height:1.45 !important;
+  }
+
+  /* row 4 is intentionally EMPTY — this is the permanent visual pause */
+  #etnika-prices-clear .pc-features{
+    grid-row:5 !important;
+    align-self:end !important;
+    margin:0 !important;
+    padding:0 0 clamp(22px,2.8vh,32px) !important;
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    align-content:end !important;
+    gap:12px 30px !important;
+  }
+
+  #etnika-prices-clear .pc-features li{
+    margin:0 !important;
+    font-size:clamp(16px,.98vw,18px) !important;
+    line-height:1.42 !important;
+  }
+
+  #etnika-prices-clear .pc-buy{
+    grid-row:6 !important;
+    align-self:end !important;
+    width:100% !important;
+    min-height:122px !important;
+    margin:0 !important;
+    padding:22px 0 20px !important;
+    border-top:1px solid var(--line) !important;
+
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto !important;
+    align-items:center !important;
+    gap:32px !important;
+  }
+
+  #etnika-prices-clear .pc-price,
+  #etnika-prices-clear .pc-book{
+    align-self:center !important;
+    margin:0 !important;
+  }
+
+  #etnika-prices-clear .pc-book{
+    min-width:230px !important;
+  }
+}
+
+/* Short laptop: preserve the same structure, only tighten dimensions,
+   never remove the gap between people and included features. */
+@media (max-height:850px) and (min-width:1101px){
+  #etnika-prices-clear .pc-copy{
+    grid-template-rows:
+      auto
+      auto
+      auto
+      minmax(32px,1fr)
+      auto
+      auto !important;
+    padding:24px 28px 0 !important;
+  }
+
+  #etnika-prices-clear .pc-kicker{
+    margin-bottom:12px !important;
+  }
+
+  #etnika-prices-clear .pc-name{
+    margin-bottom:10px !important;
+  }
+
+  #etnika-prices-clear .pc-features{
+    padding-bottom:18px !important;
+    gap:9px 24px !important;
+  }
+
+  #etnika-prices-clear .pc-features li{
+    font-size:15.5px !important;
+    line-height:1.36 !important;
+  }
+
+  #etnika-prices-clear .pc-buy{
+    min-height:104px !important;
+    padding:16px 0 16px !important;
+  }
+}
+</style>
+
+<style id="etnika-v18-gift-contacts">
+/* =========================================================
+   GIFT CERTIFICATE
+   The VIDEO itself is exactly one viewport high.
+   Content is compact inside it with the same internal page inset.
+   ========================================================= */
+#etnika-gift{
+  --edge:max(80px,calc((100vw - 1760px)/2));
+  width:100% !important;
+  height:100svh !important;
+  min-height:680px !important;
+  max-height:100svh !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden !important;
+}
+
+#etnika-gift .eg-video,
+#etnika-gift .eg-video video,
+#etnika-gift .eg-shade{
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+}
+
+#etnika-gift .eg-shell{
+  width:auto !important;
+  height:100% !important;
+  min-height:0 !important;
+  margin:0 var(--edge) !important;
+  padding:clamp(48px,6vh,68px) 0 clamp(44px,5.5vh,62px) !important;
+  display:grid !important;
+  grid-template-rows:auto minmax(0,1fr) auto !important;
+}
+
+#etnika-gift .eg-main{
+  align-self:center !important;
+  width:min(650px,48vw) !important;
+  padding:0 !important;
+}
+
+#etnika-gift .eg-title{
+  margin:0 0 20px !important;
+  font-size:clamp(60px,5.3vw,92px) !important;
+  line-height:.84 !important;
+}
+
+#etnika-gift .eg-title-line{
+  display:block !important;
+  white-space:nowrap !important;
+}
+
+#etnika-gift .eg-sub{
+  max-width:500px !important;
+  margin:0 0 20px !important;
+  font-size:16px !important;
+  line-height:1.5 !important;
+  font-weight:100 !important;
+}
+
+#etnika-gift .eg-facts{
+  max-width:500px !important;
+}
+
+#etnika-gift .eg-fact{
+  min-height:54px !important;
+  grid-template-columns:145px 1fr !important;
+}
+
+#etnika-gift .eg-fact strong{
+  font-size:34px !important;
+}
+
+#etnika-gift .eg-fact span{
+  font-size:11px !important;
+  font-weight:200 !important;
+}
+
+#etnika-gift .eg-footer{
+  grid-template-columns:minmax(420px,500px) 1fr !important;
+  gap:48px !important;
+  align-items:end !important;
+}
+
+#etnika-gift .eg-note{
+  margin-bottom:11px !important;
+  font-size:12px !important;
+  line-height:1.45 !important;
+  font-weight:100 !important;
+}
+
+#etnika-gift .eg-cta{
+  min-height:56px !important;
+  font-weight:200 !important;
+}
+
+#etnika-gift .eg-signoff{
+  font-weight:200 !important;
+}
+
+@media (min-width:1920px){
+  #etnika-gift{
+    --edge:max(180px,calc((100vw - 2600px)/2));
+  }
+}
+
+@media (max-width:1440px){
+  #etnika-gift{
+    --edge:max(40px,calc((100vw - 1320px)/2));
+  }
+}
+
+@media (max-height:820px) and (min-width:1101px){
+  #etnika-gift .eg-shell{
+    padding-top:38px !important;
+    padding-bottom:34px !important;
+  }
+
+  #etnika-gift .eg-title{
+    margin-bottom:14px !important;
+    font-size:clamp(54px,4.8vw,74px) !important;
+  }
+
+  #etnika-gift .eg-sub{
+    margin-bottom:14px !important;
+    font-size:15.5px !important;
+  }
+
+  #etnika-gift .eg-fact{
+    min-height:48px !important;
+  }
+
+  #etnika-gift .eg-fact strong{
+    font-size:30px !important;
+  }
+
+  #etnika-gift .eg-note{
+    margin-bottom:8px !important;
+  }
+
+  #etnika-gift .eg-cta{
+    min-height:52px !important;
+  }
+}
+
+/* =========================================================
+   CONTACTS
+   Clear vertical hierarchy:
+   TITLE
+   gap
+   ADDRESS
+   gap
+   DIRECTIONS TEXT GROUP
+   gap
+   CONTACT TABLE
+   gap
+   BUTTON
+
+   Yandex iframe is deliberately taller than its visible window,
+   so its bottom ad UI sits below the clipped map area.
+   The final black strip is raised enough to hide anything left.
+   ========================================================= */
+#etnika-contacts-source{
+  --contact-cover:118px;
+  width:100% !important;
+  height:100svh !important;
+  min-height:700px !important;
+  max-height:100svh !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden !important;
+  background:#090909 !important;
+  position:relative !important;
+}
+
+#etnika-contacts-source .location{
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  grid-template-columns:1fr 1fr !important;
+}
+
+#etnika-contacts-source .location-map{
+  height:100% !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+  position:relative !important;
+  z-index:1 !important;
+}
+
+#etnika-contacts-source .location-map iframe{
+  position:absolute !important;
+  top:-42px !important;
+  left:0 !important;
+  width:100% !important;
+  height:calc(100% + 230px) !important;
+  border:0 !important;
+}
+
+#etnika-contacts-source::after{
+  display:block !important;
+  content:"" !important;
+  position:absolute !important;
+  left:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  height:var(--contact-cover) !important;
+  background:#090909 !important;
+  z-index:50 !important;
+  pointer-events:none !important;
+}
+
+#etnika-contacts-source .eyebrow{
+  display:none !important;
+}
+
+#etnika-contacts-source .location-copy{
+  height:calc(100% - var(--contact-cover)) !important;
+  min-height:0 !important;
+  padding:clamp(42px,5vh,58px) clamp(44px,3.6vw,70px) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  position:relative !important;
+  z-index:2 !important;
+}
+
+#etnika-contacts-source .location-copy h2{
+  margin:0 0 clamp(24px,3vh,32px) !important;
+  font-size:clamp(52px,4.7vw,76px) !important;
+  line-height:.86 !important;
+}
+
+#etnika-contacts-source .location-copy .address{
+  margin:0 0 clamp(24px,3vh,32px) !important;
+  font-size:clamp(28px,2vw,34px) !important;
+  line-height:1.08 !important;
+}
+
+#etnika-contacts-source .location-copy p{
+  max-width:690px !important;
+  margin:0 0 10px !important;
+  font-size:clamp(16px,.95vw,18px) !important;
+  line-height:1.46 !important;
+  font-weight:100 !important;
+  color:#d3cec8 !important;
+}
+
+#etnika-contacts-source .location-copy p:last-of-type{
+  margin-bottom:clamp(24px,3vh,32px) !important;
+}
+
+#etnika-contacts-source .contact-grid{
+  margin:0 0 clamp(24px,3vh,32px) !important;
+}
+
+#etnika-contacts-source .contact-grid div{
+  padding:12px 0 !important;
+}
+
+#etnika-contacts-source .contact-grid small{
+  margin-bottom:5px !important;
+  font-size:10px !important;
+  font-weight:200 !important;
+}
+
+#etnika-contacts-source .contact-grid a,
+#etnika-contacts-source .contact-grid span{
+  font-size:clamp(16px,1vw,18px) !important;
+  font-weight:100 !important;
+}
+
+#etnika-contacts-source .location-copy > div:last-child{
+  margin:0 !important;
+}
+
+#etnika-contacts-source .btn{
+  min-width:300px !important;
+  min-height:58px !important;
+  padding:0 24px !important;
+  font-size:13px !important;
+  font-weight:200 !important;
+}
+
+@media (max-height:820px) and (min-width:1101px){
+  #etnika-contacts-source{
+    --contact-cover:112px;
+  }
+
+  #etnika-contacts-source .location-copy{
+    padding-top:28px !important;
+    padding-bottom:28px !important;
+  }
+
+  #etnika-contacts-source .location-copy h2{
+    margin-bottom:18px !important;
+    font-size:clamp(46px,4vw,60px) !important;
+  }
+
+  #etnika-contacts-source .location-copy .address{
+    margin-bottom:18px !important;
+    font-size:25px !important;
+  }
+
+  #etnika-contacts-source .location-copy p{
+    margin-bottom:7px !important;
+    font-size:15.5px !important;
+    line-height:1.38 !important;
+  }
+
+  #etnika-contacts-source .location-copy p:last-of-type{
+    margin-bottom:18px !important;
+  }
+
+  #etnika-contacts-source .contact-grid{
+    margin-bottom:18px !important;
+  }
+
+  #etnika-contacts-source .contact-grid div{
+    padding:8px 0 !important;
+  }
+
+  #etnika-contacts-source .btn{
+    min-height:52px !important;
+  }
+}
+
+/* Tablet/mobile: no Yandex masking trick; natural stacked content. */
+@media (max-width:1100px){
+  #etnika-gift{
+    height:100svh !important;
+    min-height:760px !important;
+    max-height:none !important;
+  }
+
+  #etnika-gift .eg-shell{
+    margin:0 30px !important;
+    padding:48px 0 !important;
+  }
+
+  #etnika-contacts-source{
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+
+  #etnika-contacts-source::after{
+    display:none !important;
+  }
+
+  #etnika-contacts-source .location{
+    height:auto !important;
+    grid-template-columns:1fr !important;
+  }
+
+  #etnika-contacts-source .location-map{
+    height:500px !important;
+  }
+
+  #etnika-contacts-source .location-map iframe{
+    top:0 !important;
+    height:calc(100% + 180px) !important;
+  }
+
+  #etnika-contacts-source .location-copy{
+    height:auto !important;
+    padding:60px 30px !important;
+    justify-content:flex-start !important;
+  }
+}
+
+@media (max-width:700px){
+  #etnika-gift .eg-shell{
+    margin:0 20px !important;
+    padding:40px 0 36px !important;
+  }
+
+  #etnika-gift .eg-main{
+    width:100% !important;
+  }
+
+  #etnika-gift .eg-title-line{
+    white-space:normal !important;
+  }
+
+  #etnika-gift .eg-footer{
+    grid-template-columns:1fr !important;
+    gap:12px !important;
+  }
+
+  #etnika-contacts-source .location-map{
+    height:430px !important;
+  }
+
+  #etnika-contacts-source .location-copy{
+    padding:48px 20px 54px !important;
+  }
+
+  #etnika-contacts-source .location-copy h2{
+    margin-bottom:26px !important;
+  }
+
+  #etnika-contacts-source .location-copy .address{
+    margin-bottom:24px !important;
+  }
+
+  #etnika-contacts-source .location-copy p:last-of-type{
+    margin-bottom:26px !important;
+  }
+
+  #etnika-contacts-source .contact-grid{
+    margin-bottom:26px !important;
+  }
+}
+</style>
+
+<style id="etnika-v19-spacing-and-type-lock">
+:root{
+  --etnika-section-y:64px;
+  --etnika-section-title:clamp(62px,6.25vw,118px);
+  --etnika-font-display:'Forum',Georgia,serif;
+  --etnika-font-ui:'Geologica',Arial,sans-serif;
+  --etnika-text-size:16px;
+}
+
+/* =========================================================
+   ONE EXACT HEADING SCALE.
+   "Подчеркните образ деталями" stays intentionally smaller.
+   ========================================================= */
+#etnika-block-02-final .etnika-b02__title,
+#etnika-process-interactive .epi-head h2,
+#etnika-stories .stories-title,
+#etnika-faq .faq-title,
+#etnika-space-photo .spf-title,
+#etnika-studio-features .b05-title,
+#etnika-prices-clear .pc-title,
+#etnika-gift .eg-title,
+#etnika-faq-tariffs .faq-title,
+#etnika-contacts-source .location-copy h2{
+  font-family:'Forum',Georgia,serif !important;
+  font-size:var(--etnika-section-title) !important;
+  font-weight:400 !important;
+  line-height:.80 !important;
+  letter-spacing:-.04em !important;
+}
+
+/* =========================================================
+   SAME TOP/BOTTOM INTERNAL PADDING THROUGHOUT.
+   No outside fake gaps.
+   ========================================================= */
+#etnika-block-02-final .etnika-b02__copy{
+  /* Match the photo counter baseline across the split layout. */
+  padding-top:var(--section-top) !important;
+  padding-bottom:var(--pad) !important;
+}
+
+#etnika-stories .stories-shell,
+#etnika-faq .faq-shell,
+#etnika-space-photo .spf-shell,
+#etnika-studio-features .b05-shell,
+#etnika-prices-clear .pc-shell,
+#etnika-extra .ee-shell,
+#etnika-faq-tariffs .faq-shell,
+#etnika-gift .eg-shell{
+  padding-top:var(--etnika-section-y) !important;
+  padding-bottom:var(--etnika-section-y) !important;
+}
+
+/* Process heading has the same internal air.
+   Its photo grid remains a separate full-screen 100svh field. */
+#etnika-process-interactive .epi-head{
+  padding-top:var(--etnika-section-y) !important;
+  padding-bottom:var(--etnika-section-y) !important;
+}
+
+/* =========================================================
+   WHY ETNIKA
+   Same 64px top/bottom as every other block, but keep the
+   whole section inside one viewport by compacting only the
+   internal controls/cards — not the outer spacing.
+   ========================================================= */
+#etnika-studio-features{
+  height:100svh !important;
+  min-height:680px !important;
+  max-height:100svh !important;
+  padding:0 !important;
+  overflow:hidden !important;
+}
+
+#etnika-studio-features .b05-shell{
+  height:100% !important;
+  min-height:0 !important;
+  padding-top:var(--etnika-section-y) !important;
+  padding-bottom:var(--etnika-section-y) !important;
+  gap:22px !important;
+}
+
+#etnika-studio-features .b05-main{
+  min-height:0 !important;
+}
+
+#etnika-studio-features .b05-copy{
+  min-height:0 !important;
+  gap:14px !important;
+}
+
+#etnika-studio-features .b05-meta-item{
+  min-height:62px !important;
+  padding:10px 12px !important;
+}
+
+#etnika-studio-features .b05-item{
+  min-height:50px !important;
+  padding:8px 12px !important;
+}
+
+#etnika-studio-features .b05-item-title{
+  line-height:.96 !important;
+}
+
+/* =========================================================
+   CONTACTS — viewport floor accounts for fixed navigation.
+   The section grows rather than clipping its booking CTA.
+   Owner feedback: 06.11.2026 (clipped button / header height).
+   ========================================================= */
+#etnika-contacts-source{
+  --contact-cover:0px !important;
+  --bottom-cover:0px !important;
+  height:auto !important;
+  min-height:calc(100svh - var(--etnika-nav-height,60px)) !important;
+  max-height:none !important;
+  overflow:visible !important;
+  padding:0 !important;
+}
+#etnika-contacts-source::after{
+  display:none !important;
+  content:none !important;
+}
+#etnika-contacts-source .location{
+  height:auto !important;
+  min-height:calc(100svh - var(--etnika-nav-height,60px)) !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  align-items:stretch !important;
+}
+#etnika-contacts-source .location-map{
+  height:auto !important;
+  min-height:0 !important;
+  align-self:stretch !important;
+  overflow:hidden !important;
+}
+/* The Yandex iframe is taller than its map viewport; its
+   bottom UI is clipped by the map, never by the text column. */
+#etnika-contacts-source .location-map iframe{
+  top:-42px !important;
+  height:calc(100% + 230px) !important;
+}
+#etnika-contacts-source .location-copy{
+  height:auto !important;
+  min-height:0 !important;
+  align-self:stretch !important;
+  padding:clamp(28px,4svh,48px) clamp(44px,3.6vw,70px) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+}
+#etnika-contacts-source .location-copy h2{
+  margin:0 0 clamp(16px,2.2svh,24px) !important;
+  padding:0 !important;
+}
+#etnika-contacts-source .location-copy .address{
+  margin:0 0 clamp(16px,2.2svh,24px) !important;
+  padding:0 !important;
+}
+#etnika-contacts-source .location-copy p{
+  margin:0 !important;
+  padding:0 !important;
+  max-width:690px !important;
+  font-size:var(--etnika-text-size,16px) !important;
+  line-height:1.45 !important;
+}
+#etnika-contacts-source .location-copy p b{
+  color:#fff !important;
+  font-weight:500 !important;
+}
+#etnika-contacts-source .location-copy p + p{
+  margin-top:clamp(7px,1svh,10px) !important;
+}
+#etnika-contacts-source .location-copy p:last-of-type{
+  margin-bottom:clamp(16px,2.2svh,24px) !important;
+}
+#etnika-contacts-source .contact-grid{
+  margin:0 0 clamp(16px,2.2svh,24px) !important;
+}
+#etnika-contacts-source .contact-grid div{
+  padding:clamp(12px,1.6svh,18px) clamp(18px,1.5vw,24px) !important;
+}
+#etnika-contacts-source .contact-grid div:nth-child(odd){
+  padding-left:0 !important;
+}
+#etnika-contacts-source .contact-grid div:nth-child(even){
+  padding-left:clamp(20px,1.65vw,28px) !important;
+  padding-right:0 !important;
+}
+#etnika-contacts-source .location-copy > div:last-child{
+  margin:0 !important;
+  flex-shrink:0 !important;
+}
+#etnika-contacts-source .btn{
+  min-height:56px !important;
+  font-size:var(--etnika-text-size,16px) !important;
+}
+
+/* =========================================================
+   RESPONSIVE: same rule, just smaller shared spacing.
+   ========================================================= */
+@media (max-width:1100px){
+  :root{
+    --etnika-section-y:56px;
+  }
+
+  #etnika-studio-features{
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+
+  #etnika-contacts-source{
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  #etnika-contacts-source .location{
+    height:auto !important;
+    min-height:0 !important;
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  #etnika-contacts-source .location-map{
+    height:500px !important;
+  }
+  #etnika-contacts-source .location-map iframe{
+    top:0 !important;
+    height:calc(100% + 180px) !important;
+  }
+  #etnika-contacts-source .location-copy{
+    height:auto !important;
+    padding:56px 30px !important;
+  }
+  #etnika-contacts-source .contact-grid div:nth-child(even){
+    padding-left:0 !important;
+    padding-right:0 !important;
+  }
+}
+
+@media (max-width:700px){
+  :root{
+    --etnika-section-y:44px;
+    --etnika-section-title:clamp(48px,14vw,72px);
+  }
+
+  #etnika-contacts-source .location-map{
+    height:430px !important;
+  }
+  #etnika-contacts-source .location-copy{
+    padding:44px 20px !important;
+  }
+}
+</style>
+

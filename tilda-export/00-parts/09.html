@@ -1,0 +1,984 @@
+<style id="etnika-section-system-20261111">
+/* ETNIKA screen composition. Content has a FULL screen of height.
+   The additional background breathing fields do NOT subtract from it. */
+:root{
+  --etnika-section-outer:clamp(72px,9svh,112px);
+  --etnika-content-screen:100svh;
+  --etnika-overline-content-gap:clamp(34px,4svh,52px);
+  --etnika-content-grid-gap:clamp(10px,1.4svh,16px);
+}
+/* Titles: ONE shared design-system declaration; no local scaling. */
+#etnika-review-flow > section[id] h2.etnika-section-heading{
+  font-family:var(--etnika-font-display,'Forum',Georgia,serif)!important;
+  font-size:var(--etnika-section-title,clamp(62px,6.25vw,118px))!important;
+  font-style:normal!important;font-weight:400!important;
+  line-height:.84!important;letter-spacing:-.04em!important;
+  text-transform:uppercase!important;white-space:normal!important;
+  text-wrap:balance!important;transform:none!important;
+}
+/* Shared horizontal grid. Process content and all editorial text
+   must start at exactly the same x-coordinate. */
+#etnika-review-flow :is(#etnika-block-02-final,#etnika-process-interactive,
+  #etnika-stories,#etnika-space-photo,#etnika-studio-features,
+  #etnika-faq,#etnika-faq-tariffs){--edge:var(--et-u-edge)!important;}
+#etnika-review-flow :is(#etnika-stories .stories-shell,
+  #etnika-space-photo .spf-shell,#etnika-studio-features .b05-shell,
+  #etnika-faq .faq-shell,#etnika-faq-tariffs .faq-shell){
+  margin-left:var(--et-u-edge)!important;
+  margin-right:var(--et-u-edge)!important;
+}
+/* Kicker/line must have clearly separated hierarchy from the H2/content. */
+#etnika-review-flow :is(
+  #etnika-block-02-final .etnika-b02__top,
+  #etnika-stories .stories-top,#etnika-space-photo .spf-top,
+  #etnika-studio-features .b05-top,#etnika-faq .faq-top,
+  #etnika-faq-tariffs .faq-top,#etnika-reviews .etnika-editorial-top,
+  #etnika-prices-clear .ev3-overline){
+  margin-bottom:var(--etnika-overline-content-gap)!important;
+}
+#etnika-review-flow #etnika-process-interactive .epi-head{text-align:left!important;}
+#etnika-review-flow #etnika-process-interactive .epi-grid{
+  box-sizing:border-box!important;
+  width:calc(100% - 2 * var(--et-u-edge))!important;
+  margin-left:var(--et-u-edge)!important;
+  margin-right:var(--et-u-edge)!important;
+}
+
+@media(min-width:1101px){
+ /* A section is 100svh of CONTENT + its own additional outer fields.
+    Neither the fixed navigation height nor the outer fields are deducted
+    from the content frame. */
+ #etnika-review-flow > section:is(
+   #etnika-block-02-final,#etnika-space-photo,#etnika-stories,
+   #etnika-process-interactive,#etnika-studio-features,#etnika-faq,
+   #etnika-prices-clear,#etnika-extra,#etnika-faq-tariffs,
+   #etnika-gift,#etnika-reviews,#etnika-contacts-source
+ ){
+   box-sizing:border-box!important;height:auto!important;
+   min-height:calc(var(--etnika-content-screen) + 2 * var(--etnika-section-outer))!important;
+   max-height:none!important;
+   padding-top:var(--etnika-section-outer)!important;
+   padding-bottom:var(--etnika-section-outer)!important;
+   margin:0!important;overflow:visible!important;
+ }
+ /* BLOCK 02: the photograph extends ALL THE WAY from the section's
+    actual top to its actual bottom, INCLUDING the outer fields. The
+    written copy stays inset by those fields within its left column. */
+ #etnika-review-flow > section#etnika-block-02-final{
+   /* Fill exactly the usable viewport BELOW the fixed navigation.
+      Extra block height caused an internal scroll and visually unbalanced copy. */
+   height:calc(100svh - var(--etnika-nav-height,60px))!important;
+   min-height:0!important;max-height:none!important;
+   padding:0!important;margin:0!important;overflow:hidden!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__grid{
+   height:100%!important;min-height:0!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__media{
+   align-self:stretch!important;height:100%!important;
+   min-height:0!important;max-height:none!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__copy{
+   height:100%!important;min-height:0!important;
+   padding-top:calc(var(--etnika-section-outer) + clamp(16px,2svh,26px))!important;
+   padding-bottom:calc(var(--etnika-section-outer) + clamp(16px,2svh,26px))!important;
+ }
+ /* Every other section has one full-height INNER frame — not a
+    reduced viewport-minus-header-and-paddings box. */
+ #etnika-review-flow :is(
+   #etnika-stories .stories-shell,
+   #etnika-gift .eg-shell,
+   #etnika-prices-clear.ev3 .ev3-shell
+ ){
+   box-sizing:border-box!important;height:var(--etnika-content-screen)!important;
+   min-height:0!important;max-height:none!important;
+   padding-top:0!important;padding-bottom:0!important;
+ }
+ #etnika-review-flow #etnika-space-photo .spf-shell{
+   display:grid!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;
+   gap:var(--etnika-content-grid-gap)!important;
+ }
+ #etnika-review-flow #etnika-space-photo .spf-gallery{
+   height:100%!important;min-height:0!important;max-height:none!important;
+ }
+ #etnika-review-flow #etnika-stories .stories-shell{
+   display:flex!important;flex-direction:column!important;
+ }
+ #etnika-review-flow #etnika-stories .stories-title{
+   margin-top:0!important;margin-bottom:clamp(12px,2svh,22px)!important;
+ }
+ #etnika-review-flow #etnika-stories .stories-grid{
+   flex:1 1 0!important;height:0!important;min-height:0!important;
+   max-height:none!important;overflow:hidden!important;
+ }
+ #etnika-review-flow #etnika-studio-features .b05-shell{
+   display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;
+   gap:var(--etnika-content-grid-gap)!important;
+ }
+ #etnika-review-flow #etnika-studio-features .b05-main{
+   min-height:0!important;height:100%!important;
+ }
+ #etnika-review-flow #etnika-process-interactive{
+   height:calc(var(--etnika-content-screen) + 2 * var(--etnika-section-outer))!important;
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:auto minmax(0,1fr)!important;
+   --edge:var(--et-u-edge)!important;overflow:hidden!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-head{
+   padding:0 var(--et-u-edge) clamp(20px,2.8svh,34px)!important;
+   align-self:start!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-grid{
+   height:100%!important;min-height:0!important;max-height:none!important;
+   display:grid!important;
+   grid-template-rows:repeat(2,minmax(0,1fr))!important;
+ }
+ /* FAQ bodies must grow naturally if a visitor opens several answers,
+    but a default collapsed FAQ always uses a full screen. */
+ #etnika-review-flow :is(#etnika-faq .faq-shell,#etnika-faq-tariffs .faq-shell){
+   box-sizing:border-box!important;
+   height:auto!important;min-height:var(--etnika-content-screen)!important;
+   padding:0!important;
+   display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;
+   gap:var(--etnika-content-grid-gap)!important;
+ }
+ #etnika-review-flow #etnika-prices-clear.ev3{
+   padding-top:var(--etnika-section-outer)!important;
+   padding-bottom:var(--etnika-section-outer)!important;
+ }
+ #etnika-review-flow #etnika-prices-clear.ev3 .ev3-shell{
+   display:grid!important;grid-template-rows:auto auto minmax(0,1fr)!important;
+   gap:clamp(24px,2.6svh,34px)!important;
+ }
+ #etnika-review-flow #etnika-prices-clear.ev3 .ev3-stage{
+   height:100%!important;min-height:0!important;
+ }
+ #etnika-review-flow #etnika-extra .ee-shell{
+   box-sizing:border-box!important;height:var(--etnika-content-screen)!important;
+   min-height:0!important;padding:0!important;
+   align-items:stretch!important;
+ }
+ #etnika-review-flow #etnika-extra .ee-gallery{
+   height:100%!important;min-height:0!important;max-height:none!important;
+ }
+ #etnika-review-flow #etnika-extra .ee-copy{
+   min-height:0!important;height:100%!important;
+ }
+ #etnika-review-flow #etnika-gift .eg-shell{
+   display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;
+ }
+ #etnika-review-flow #etnika-reviews{
+   padding-left:var(--et-u-edge)!important;padding-right:var(--et-u-edge)!important;
+ }
+ #etnika-review-flow #etnika-reviews .etnika-reviews-inner{
+   height:var(--etnika-content-screen)!important;min-height:0!important;
+   display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ }
+ #etnika-review-flow #etnika-reviews .etnika-reviews-mount{
+   flex:1 1 auto!important;min-height:0!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location{
+   height:var(--etnika-content-screen)!important;
+   min-height:0!important;max-height:none!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-map{
+   height:100%!important;min-height:0!important;
+ }
+ /* Do not compress the text or shrink its images just to add whitespace. */
+}
+
+/* Mobile: preserve complete original content and photographs. The content
+   area is at LEAST a full screen, expanding where five cards or long FAQ
+   entries cannot physically fit a phone screen without hiding text. */
+@media(max-width:1100px){
+ :root{
+   --etnika-section-outer:clamp(36px,6svh,60px);
+   --etnika-overline-content-gap:clamp(26px,4svh,38px);
+ }
+ #etnika-review-flow > section:is(
+   #etnika-block-02-final,#etnika-space-photo,#etnika-stories,
+   #etnika-process-interactive,#etnika-studio-features,#etnika-faq,
+   #etnika-prices-clear,#etnika-extra,#etnika-faq-tariffs,
+   #etnika-gift,#etnika-reviews,#etnika-contacts-source
+ ){
+   box-sizing:border-box!important;height:auto!important;
+   min-height:calc(var(--etnika-content-screen) + 2 * var(--etnika-section-outer))!important;
+   max-height:none!important;
+   padding-top:var(--etnika-section-outer)!important;
+   padding-bottom:var(--etnika-section-outer)!important;
+   margin:0!important;overflow:visible!important;
+ }
+ /* SPACE has its own natural-height shell with a full-height gallery below. */
+ #etnika-review-flow #etnika-space-photo .spf-gallery{min-height:0!important;}
+ #etnika-review-flow #etnika-prices-clear.ev3{
+   padding-top:var(--etnika-section-outer)!important;
+   padding-bottom:var(--etnika-section-outer)!important;
+ }
+ #etnika-review-flow #etnika-stories .stories-shell{
+   height:auto!important;min-height:var(--etnika-content-screen)!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__grid{
+   height:auto!important;min-height:var(--etnika-content-screen)!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-head{
+   padding-left:var(--et-u-edge)!important;
+   padding-right:var(--et-u-edge)!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-grid{
+   width:calc(100% - 2 * var(--et-u-edge))!important;
+   margin-left:var(--et-u-edge)!important;
+   margin-right:var(--et-u-edge)!important;
+ }
+}
+
+/* STORIES · 2026-11-11 · owner-specific spacing and no hover stripe */
+/* The approved photographs must not lose height when the editorial heading gap grows. */
+#etnika-review-flow #etnika-stories .story-card::before{
+  content:none!important;
+  display:none!important;
+}
+#etnika-review-flow #etnika-stories .stories-top{
+  margin-bottom:calc(var(--etnika-overline-content-gap) + clamp(26px,3.3svh,40px))!important;
+}
+@media(min-width:1101px){
+  #etnika-review-flow > section#etnika-stories{
+    --etnika-stories-bottom-gap:clamp(80px,10svh,120px);
+    --etnika-stories-photo-extra:clamp(40px,6svh,70px);
+    /* The section follows its content; the extra 40–70px belongs to the photos, not empty space. */
+    height:auto!important;
+    min-height:0!important;
+    /* The blank region ends here; no 72–112px global section padding on top of it. */
+    padding-bottom:var(--etnika-stories-bottom-gap)!important;
+  }
+  #etnika-review-flow #etnika-stories .stories-shell{
+    height:auto!important;
+    min-height:0!important;
+  }
+  #etnika-review-flow #etnika-stories .stories-grid{
+    /* Explicit photo mosaic height. Override the legacy flex:1 / height:0 rules. */
+    flex:0 0 auto!important;
+    height:calc(clamp(640px,75svh,960px) + var(--etnika-stories-photo-extra))!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+}
+@media(max-width:1100px){
+  #etnika-review-flow > section#etnika-stories{
+    padding-bottom:clamp(32px,4.5svh,48px)!important;
+  }
+}
+</style>
+
+<style id="etnika-owner-corrections-20261111-1227">
+/* Deliberate per-section exceptions: do not reapply global 100svh caps. */
+/* 01 · HOW IT WORKS: centered separate introduction; five photographic cards
+   in a true full-window grid, no horizontal gutters on ordinary desktops. */
+@media(min-width:1101px){
+ #etnika-review-flow > section#etnika-process-interactive{
+   height:auto!important;min-height:0!important;max-height:none!important;
+   padding:0 0 var(--etnika-section-outer)!important;
+   display:block!important;overflow:visible!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-head{
+   width:100%!important;padding:clamp(80px,10svh,120px) var(--et-u-edge) clamp(48px,7svh,88px)!important;
+   background:#090909!important;text-align:center!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-head h2{
+   text-align:center!important;margin-left:auto!important;margin-right:auto!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-sub{
+   margin:clamp(22px,3svh,36px) auto 0!important;max-width:850px!important;text-align:center!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-grid{
+   /* Owner: only the five photo cards run edge-to-edge; the heading stays in the text grid. */
+   width:100%!important;max-width:none!important;height:100svh!important;
+   min-height:0!important;max-height:none!important;
+   margin:0!important;padding:0!important;
+   display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+   grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:0!important;
+ }
+ /* Photo backgrounds bleed to the viewport. Overlay copy aligns to the same
+    horizontal content guide as the other ETNIKA sections. */
+ #etnika-review-flow #etnika-process-interactive .epi-grid .epi-card{
+   border:0!important;box-shadow:none!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-grid
+   .epi-card:is(:nth-child(1),:nth-child(4)) :is(.epi-base,.epi-reveal){
+   padding-left:var(--et-u-edge)!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-grid
+   .epi-card:is(:nth-child(3),:nth-child(5)) :is(.epi-base,.epi-reveal){
+   padding-right:var(--et-u-edge)!important;
+ }
+}
+@media(max-width:1100px){
+ #etnika-review-flow #etnika-process-interactive .epi-grid{
+   width:100%!important;margin:0!important;padding:0!important;gap:0!important;
+ }
+ #etnika-review-flow #etnika-process-interactive .epi-grid :is(.epi-base,.epi-reveal){
+   padding-left:var(--et-u-edge)!important;
+   padding-right:var(--et-u-edge)!important;
+ }
+}
+/* Avoid orphaned Russian short prepositions and broken card titles. */
+#etnika-process-interactive .epi-title{
+ text-wrap:balance!important;hyphens:none!important;
+ word-break:normal!important;overflow-wrap:normal!important;
+}
+/* Desktop cards keep the pre-regression hover interaction. */
+@media(hover:hover) and (pointer:fine){
+ #etnika-process-interactive .epi-reveal,
+ #etnika-process-interactive .epi-card .epi-reveal{
+   opacity:0!important;visibility:hidden!important;
+   transform:translateY(16px)!important;
+   pointer-events:none!important;
+   transition:opacity .26s ease, transform .26s ease,visibility .26s!important;
+ }
+ #etnika-process-interactive .epi-card:hover .epi-reveal,
+ #etnika-process-interactive .epi-card:focus-within .epi-reveal{
+   opacity:1!important;visibility:visible!important;transform:none!important;
+   pointer-events:auto!important;
+ }
+ #etnika-process-interactive .epi-desc{
+   opacity:1!important;
+ }
+}
+@media(hover:none),(pointer:coarse){
+ #etnika-process-interactive .epi-card .epi-reveal{
+   opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important;
+ }
+}
+/* Buttons remain opaque, with legible foreground when revealed. */
+#etnika-process-interactive .epi-more,
+#etnika-process-interactive .epi-card:hover .epi-more,
+#etnika-process-interactive .epi-card:focus-within .epi-more{
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ background:transparent!important;border:1px solid rgba(255,255,255,.85)!important;color:#fff!important;
+ text-shadow:none!important;pointer-events:auto!important;
+}
+#etnika-process-interactive .epi-more:hover,
+#etnika-process-interactive .epi-more:focus-visible{
+ background:transparent!important;border-color:#fff!important;color:#fff!important;
+}
+#etnika-process-interactive :is(.epi-back,.epi-arrow){
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.85)!important;
+}
+#etnika-process-interactive .epi-cta a{
+ opacity:1!important;background:#a9151d!important;color:#fff!important;
+}
+#etnika-process-interactive .epi-cta a:hover{background:#781016!important;}
+
+/* 02 · WHY ETNIKA: WHITE, naturally-sized content; no squeezed cards/stage. */
+#etnika-review-flow > section#etnika-studio-features{
+ --paper:#fff!important;background:#fff!important;
+ height:auto!important;max-height:none!important;min-height:0!important;
+ padding-top:var(--etnika-section-outer)!important;
+ padding-bottom:var(--etnika-section-outer)!important;
+ overflow:visible!important;
+}
+#etnika-review-flow #etnika-studio-features .b05-shell{
+ height:auto!important;max-height:none!important;
+ min-height:100svh!important;padding:0!important;
+ display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;
+ gap:clamp(30px,4svh,54px)!important;
+}
+#etnika-review-flow #etnika-studio-features .b05-main{
+ height:auto!important;min-height:0!important;
+ align-items:stretch!important;
+}
+#etnika-review-flow #etnika-studio-features .b05-copy{
+ height:auto!important;min-height:0!important;gap:clamp(12px,1.7svh,22px)!important;
+}
+#etnika-review-flow #etnika-studio-features .b05-item{
+ min-height:clamp(58px,6.5svh,80px)!important;
+}
+#etnika-review-flow #etnika-studio-features .b05-stage{
+ min-height:clamp(560px,70svh,850px)!important;height:100%!important;
+ background:#111!important;
+}
+
+/* 03 · EXTRA DETAILS: restore the original content-driven section height.
+   The general 100svh inner-frame rule made the photos and the empty gap
+   between the heading and service list unnaturally tall. */
+#etnika-review-flow > section#etnika-extra{
+ position:relative!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ /* Only one bottom field, equal to beige FAQ top-to-kicker-rule spacing. */
+ padding:0!important;overflow:hidden!important;
+}
+#etnika-review-flow > section#etnika-extra::before{
+ content:"";position:absolute;z-index:1;top:0;
+ left:var(--et-u-edge,max(80px,calc((100vw - 1760px)/2)));
+ right:var(--et-u-edge,max(80px,calc((100vw - 1760px)/2)));
+ height:1px;background:rgba(11,11,11,.16);pointer-events:none;
+}
+#etnika-review-flow #etnika-extra .ee-shell{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ padding:64px 0 calc(var(--etnika-section-outer,clamp(72px,9svh,112px)) + 14px)!important;
+ align-items:stretch!important;
+}
+#etnika-review-flow #etnika-extra .ee-gallery{
+ height:100%!important;min-height:460px!important;max-height:none!important;
+}
+#etnika-review-flow #etnika-extra .ee-copy{
+ height:100%!important;min-height:460px!important;
+}
+@media(max-width:1100px){
+ #etnika-review-flow #etnika-extra .ee-shell{
+   height:auto!important;min-height:0!important;
+   padding:60px 0 calc(var(--etnika-section-outer,clamp(36px,6svh,60px)) + 7px)!important;
+   grid-template-columns:1fr!important;
+ }
+ #etnika-review-flow #etnika-extra .ee-gallery{
+   height:520px!important;min-height:0!important;
+ }
+ #etnika-review-flow #etnika-extra .ee-copy{
+   height:auto!important;min-height:0!important;
+ }
+}
+@media(max-width:700px){
+ #etnika-review-flow #etnika-extra .ee-shell{
+ padding:46px 0 calc(var(--etnika-section-outer,clamp(36px,6svh,60px)) + 7px)!important;
+}
+ #etnika-review-flow #etnika-extra .ee-gallery{height:390px!important;}
+}
+/* 03 · "Highlight the look" is a SMALL SUBSECTION heading, not global H2. */
+#etnika-review-flow #etnika-extra h2.ee-title{
+ font-family:var(--etnika-font-display,'Forum',Georgia,serif)!important;
+ font-size:clamp(44px,4.1vw,74px)!important;
+ line-height:.9!important;letter-spacing:-.04em!important;font-weight:400!important;
+ text-transform:uppercase!important;
+}
+
+/* 04 · Tariff FAQ and reviews should size to real content, not two tall fields. */
+#etnika-review-flow > section#etnika-faq-tariffs{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ padding:clamp(30px,4svh,52px) 0!important;
+}
+#etnika-review-flow #etnika-faq-tariffs .faq-shell{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ padding:0!important;gap:clamp(18px,2.5svh,30px)!important;
+}
+#etnika-review-flow #etnika-faq-tariffs .faq-top{margin-bottom:0!important;}
+#etnika-review-flow > section#etnika-reviews{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ padding:var(--etnika-section-outer) var(--et-u-edge)!important;
+}
+#etnika-review-flow #etnika-reviews .etnika-reviews-inner{
+ height:auto!important;min-height:0!important;justify-content:flex-start!important;
+}
+#etnika-review-flow #etnika-reviews .etnika-editorial-top{
+ margin-bottom:var(--etnika-overline-content-gap)!important;
+}
+#etnika-review-flow #etnika-reviews .etnika-reviews-heading{
+ margin-bottom:clamp(20px,2.5svh,30px)!important;
+}
+
+/* 05 · Contacts: complete desktop composition below the fixed header.
+   Keep the shared outer fields, use the available width for readable directions,
+   and let content grow rather than clipping on exceptionally short windows. */
+@media(min-width:1101px){
+ #etnika-review-flow > section#etnika-contacts-source{
+   height:auto!important;min-height:0!important;max-height:none!important;
+   padding:0!important;overflow:visible!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location{
+   display:grid!important;grid-template-columns:minmax(0, .84fr) minmax(0, 1.16fr)!important;
+   height:auto!important;min-height:0!important;max-height:none!important;align-items:stretch!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-map{
+   align-self:stretch!important;height:auto!important;min-width:0!important;min-height:0!important;
+   padding:0!important;margin:0!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-copy{
+   height:auto!important;min-width:0!important;box-sizing:border-box!important;
+   padding:var(--etnika-section-outer,96px) clamp(28px,3vw,58px)!important;
+   justify-content:flex-start!important;
+   /* Old grid row-gap also applied to the later flex column, duplicating
+      the margins between every direct child. Keep only the explicit margins. */
+   display:flex!important;flex-direction:column!important;gap:0!important;
+ }
+ #etnika-review-flow > section#etnika-contacts-source .location-copy h2.etnika-section-heading{
+   margin:0 0 16px!important;
+   font-size:min(var(--etnika-section-title),clamp(54px,7.8svh,98px))!important;
+   line-height:.86!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-copy .address{
+   margin:0 0 16px!important;font-size:clamp(25px,1.9vw,34px)!important;line-height:1.12!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-copy p.etnika-route{
+   margin:0!important;line-height:1.38!important;max-width:none!important;
+   grid-template-columns:24px minmax(0,1fr)!important;gap:12px!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-copy p.etnika-route+p.etnika-route{
+   margin-top:12px!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .contact-grid{
+   margin:18px 0 18px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .contact-grid div{
+   padding-top:9px!important;padding-bottom:9px!important;min-width:0!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .contact-grid div :is(a,span){
+   overflow-wrap:anywhere!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-copy > div:last-child{
+   margin:0!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .btn{min-height:50px!important;max-width:100%!important}
+}
+@media(min-width:1101px) and (max-height:820px){
+ #etnika-review-flow #etnika-contacts-source .location{
+   grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-copy{
+   padding-inline:clamp(24px,2.6vw,48px)!important;
+ }
+ #etnika-review-flow > section#etnika-contacts-source .location-copy h2.etnika-section-heading{
+   font-size:min(var(--etnika-section-title),clamp(46px,7svh,64px))!important;margin-bottom:12px!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-copy .address{font-size:26px!important;margin-bottom:12px!important}
+ #etnika-review-flow #etnika-contacts-source .location-copy p.etnika-route{line-height:1.32!important}
+ #etnika-review-flow #etnika-contacts-source .location-copy p.etnika-route+p.etnika-route{margin-top:8px!important}
+ #etnika-review-flow #etnika-contacts-source .contact-grid{margin:12px 0!important}
+ #etnika-review-flow #etnika-contacts-source .contact-grid div{padding-top:7px!important;padding-bottom:7px!important}
+ #etnika-review-flow #etnika-contacts-source .btn{min-height:48px!important}
+}
+/* Smaller viewports: preserve all content, without forcing a full-height
+   section underneath a separately sized map. Tablet=56px, phone=44px. */
+@media(max-width:1100px){
+ #etnika-review-flow > section#etnika-contacts-source{
+   height:auto!important;min-height:0!important;max-height:none!important;
+   padding:0!important;overflow:visible!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location{
+   height:auto!important;min-height:0!important;max-height:none!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-copy{
+   height:auto!important;
+   padding-top:var(--etnika-section-outer,56px)!important;
+   padding-bottom:var(--etnika-section-outer,56px)!important;
+ }
+}
+/* The historical map-ad strip must not mask the contact information
+   once the section is content-sized; keep it restricted to the map column.
+   Route and external-map controls remain usable above the strip. */
+#etnika-review-flow > section#etnika-contacts-source::after{
+ display:none!important;
+}
+#etnika-review-flow #etnika-contacts-source .location-map::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;
+ height:var(--bottom-cover,92px);background:#090909;z-index:3;
+ pointer-events:none;
+}
+#etnika-review-flow #etnika-contacts-source .etnika-map-directions{
+ bottom:calc(var(--bottom-cover,92px) + 18px)!important;
+}
+#etnika-review-flow #etnika-contacts-source .location-map .map-fallback{
+ inset:auto 22px calc(var(--bottom-cover,92px) + 18px) 22px!important;
+}
+@media(max-width:1100px){
+ #etnika-review-flow #etnika-contacts-source .location-map::after{display:none!important;}
+ #etnika-review-flow #etnika-contacts-source .etnika-map-directions{
+   bottom:14px!important;
+ }
+ #etnika-review-flow #etnika-contacts-source .location-map .map-fallback{
+   inset:auto 14px 14px 14px!important;
+ }
+}
+#etnika-contacts-source .location-copy p.etnika-route{
+ display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;
+ gap:16px!important;align-items:start!important;
+ max-width:100%!important;
+}
+#etnika-contacts-source .etnika-route-icon{
+ display:block;width:28px;height:28px;flex:none;margin-top:1px;
+ fill:none;stroke:#f04456;stroke-width:2.2;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+#etnika-contacts-source .location-map .map-fallback{
+ font-family:var(--etnika-font-ui,'Geologica',Arial,sans-serif)!important;
+ font-size:clamp(20px,2vw,32px)!important;
+ display:flex;flex-direction:column;gap:16px;
+ color:#eee!important;background:#151515;
+ padding:28px;text-align:center;
+}
+#etnika-contacts-source .location-map .map-fallback a{
+ pointer-events:auto;color:#fff;font:400 16px/1.4 'Geologica',Arial,sans-serif;
+ text-decoration:underline;text-underline-offset:5px;
+}
+#etnika-contacts-source .location-map[data-map-state="ready"] .map-fallback{
+ visibility:hidden!important;
+}
+@media(max-width:1100px){
+ #etnika-review-flow #etnika-studio-features .b05-shell{height:auto!important;min-height:0!important;}
+ #etnika-review-flow #etnika-studio-features .b05-main{height:auto!important;}
+ #etnika-review-flow #etnika-studio-features .b05-stage{height:clamp(420px,65svh,740px)!important;}
+ #etnika-review-flow > section#etnika-faq-tariffs{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  padding-top:clamp(28px,4svh,44px)!important;
+  padding-bottom:clamp(28px,4svh,44px)!important;
+ }
+ #etnika-review-flow #etnika-faq-tariffs .faq-shell,
+ #etnika-review-flow #etnika-reviews .etnika-reviews-inner{
+  min-height:0!important;height:auto!important;
+ }
+}
+</style>
+
+<style id="etnika-b02-space-alignment-20261111">
+/* Explicit owner correction: the two consecutive blocks share one horizontal
+   editorial guide. No flex/grid auto-stretch between ETNIKA and the accent. */
+:root{--etnika-overline-guide:clamp(58px,6vw,135px);}
+@media(min-width:1101px){
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__top,
+ #etnika-review-flow #etnika-space-photo .spf-top{
+   font-family:var(--etnika-font-ui,'Geologica',Arial,sans-serif)!important;
+   font-size:var(--etnika-overline-size,11px)!important;
+   font-weight:var(--etnika-overline-weight,200)!important;
+   letter-spacing:var(--etnika-overline-letter-spacing,.13em)!important;
+   gap:var(--etnika-overline-gap,12px)!important;
+   transform:none!important;
+   align-items:center!important;
+   text-align:left!important;
+   justify-items:start!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__top{
+   grid-template-columns:auto var(--etnika-overline-guide) auto 1px minmax(0,1fr)!important;
+ }
+ #etnika-review-flow #etnika-space-photo .spf-top{
+   grid-template-columns:auto var(--etnika-overline-guide) auto 1px auto minmax(0,1fr)!important;
+   width:100%!important;max-width:none!important;overflow:visible!important;
+   /* Keep the approved vertical gap between overline and heading. */
+   margin:0 0 var(--etnika-overline-content-gap)!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__top-line,
+ #etnika-review-flow #etnika-space-photo .spf-line:first-of-type{
+   width:100%!important;max-width:none!important;
+ }
+ #etnika-review-flow #etnika-space-photo .spf-line-extra{
+   justify-self:stretch!important;width:100%!important;
+ }
+ /* B02 PHOTO still covers full block. Its textual payload, including the
+    complete lower features grid, must end ABOVE the screen fold on desktop.
+    The extra lower visual background remains outside the content viewport. */
+ #etnika-review-flow > section#etnika-block-02-final .etnika-b02__copy{
+   /* The editorial kicker stays near the top, independently from the text.
+      The MAIN TEXT + FOUR BENEFITS are one vertically centered composition,
+      balanced by equal flexible free space above and below. The photograph
+      continues full bleed beyond this visible content viewport. */
+   box-sizing:border-box!important;
+   position:relative!important;
+   display:grid!important;
+   grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr)!important;
+   height:calc(100svh + 2 * var(--etnika-section-outer))!important;
+   min-height:0!important;max-height:none!important;
+   align-self:start!important;
+   padding-top:clamp(28px,3.5svh,44px)!important;
+   padding-bottom:clamp(28px,3.5svh,44px)!important;
+   row-gap:clamp(18px,2.4svh,30px)!important;
+   overflow:visible!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__top{
+   position:absolute!important;
+   top:clamp(28px,3.8svh,52px)!important;
+   left:var(--edge)!important;
+   right:var(--pad)!important;
+   width:auto!important;
+   margin:0!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__main{
+   grid-row:2!important;
+   min-height:0!important;
+   align-self:start!important;
+   padding-bottom:0!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__features{
+   grid-row:3!important;
+   align-self:start!important;
+   min-height:0!important;
+   margin:0!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__feature{
+   min-height:clamp(48px,5.7svh,66px)!important;
+ }
+}
+@media(min-width:1101px) and (max-height:800px){
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__copy{
+   padding-top:clamp(22px,3svh,35px)!important;
+   padding-bottom:clamp(22px,3svh,35px)!important;
+   row-gap:clamp(13px,2svh,20px)!important;
+ }
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__description{margin-top:clamp(12px,2svh,19px)!important;}
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__description p+p{margin-top:12px!important;}
+ #etnika-review-flow #etnika-block-02-final .etnika-b02__feature{min-height:45px!important;padding-top:6px!important;padding-bottom:6px!important;}
+}
+</style>
+
+<style id="etnika-space-photo-caption-and-rule-20261111">
+/* The shared overline line token is dark on this black block.
+   Provide a pair of visible light rules plus the matching divider. */
+#etnika-review-flow #etnika-space-photo .spf-top > .spf-line,
+#etnika-review-flow #etnika-space-photo .spf-top > .spf-line-extra{
+  display:block!important;
+  background:rgba(255,255,255,.30)!important;
+  height:1px!important;min-height:1px!important;min-width:0!important;
+  width:100%!important;align-self:center!important;
+  opacity:1!important;visibility:visible!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-top > .spf-divider{
+  display:block!important;
+  background:rgba(255,255,255,.30)!important;
+  width:1px!important;height:28px!important;
+  opacity:1!important;visibility:visible!important;
+}
+/* Main photo and both side photos always show the concise base title. */
+#etnika-review-flow #etnika-space-photo .spf-label{
+  opacity:1!important;visibility:visible!important;
+  transform:none!important;transition:none!important;
+  pointer-events:none!important;
+}
+/* The caption area has its own bottom-only vignette. The photograph
+   remains clear above it; hover/focus strengthens the backdrop specifically
+   where the title and expanded description are shown. */
+#etnika-review-flow #etnika-space-photo :is(.spf-main,.spf-small)::after{
+  inset:auto 0 0!important;
+  height:min(76%,380px)!important;
+  opacity:.56!important;
+  background:linear-gradient(180deg,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,.20) 30%,
+    rgba(0,0,0,.60) 68%,
+    rgba(0,0,0,.90) 100%)!important;
+  pointer-events:none!important;
+  transition:opacity .28s ease!important;
+}
+#etnika-review-flow #etnika-space-photo :is(.spf-main,.spf-small):is(:hover,:focus-visible,:focus-within)::after{
+  opacity:1!important;
+}
+@media(hover:none),(pointer:coarse){
+  /* Touch users see the details without hover, so keep them readable. */
+  #etnika-review-flow #etnika-space-photo :is(.spf-main,.spf-small)::after{
+    opacity:1!important;
+  }
+}
+/* Captions are display headings: Forum 400, as in the approved type system. */
+#etnika-review-flow #etnika-space-photo .spf-label-title,
+#etnika-review-flow #etnika-space-photo .spf-main .spf-label-title{
+  font-family:var(--etnika-font-display,'Forum',Georgia,serif)!important;
+  font-weight:400!important;
+  font-size:clamp(25px,1.7vw,34px)!important;
+  line-height:1.06!important;
+  letter-spacing:-.015em!important;
+  text-transform:uppercase!important;
+  color:#fff!important;
+  text-shadow:none!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-main .spf-label-title{
+  font-size:clamp(30px,2.1vw,42px)!important;
+}
+/* Detailed description is hidden on desktop until hover/keyboard focus.
+   The base title remains visible. */
+@media(hover:hover) and (pointer:fine){
+ #etnika-review-flow #etnika-space-photo .spf-label-sub{
+  visibility:hidden!important;opacity:0!important;
+  max-height:0!important;overflow:hidden!important;
+  margin-top:0!important;
+  transform:translateY(7px)!important;
+  transition:max-height .28s ease,opacity .22s ease,transform .28s ease,margin-top .28s ease!important;
+ }
+ #etnika-review-flow #etnika-space-photo :is(.spf-main,.spf-small):is(:hover,:focus-visible,:focus-within) .spf-label-sub{
+  visibility:visible!important;opacity:1!important;
+  max-height:155px!important;margin-top:12px!important;
+  transform:none!important;
+ }
+}
+#etnika-review-flow #etnika-space-photo .spf-label-sub{
+  font-family:var(--etnika-font-ui,'Geologica',Arial,sans-serif)!important;
+  font-weight:200!important;
+  font-size:var(--etnika-text-size,16px)!important;
+  line-height:1.43!important;
+  letter-spacing:0!important;
+  color:#fff!important;
+  text-shadow:none!important;
+}
+@media(hover:none),(pointer:coarse){
+ #etnika-review-flow #etnika-space-photo .spf-label-sub{
+  visibility:visible!important;opacity:1!important;
+  max-height:none!important;margin-top:8px!important;
+  transform:none!important;
+ }
+}
+/* The thumbnail just clicked now contains different content.
+   Suppress stale :hover and click focus until pointerleave. The base Forum
+   title stays visible; only the expanded description is collapsed. */
+#etnika-review-flow #etnika-space-photo .spf-small.spf-caption-dismissed .spf-label-sub{
+  visibility:hidden!important;
+  opacity:0!important;
+  max-height:0!important;
+  overflow:hidden!important;
+  margin-top:0!important;
+  transform:translateY(7px)!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-small.spf-caption-dismissed::after{
+  opacity:.56!important;
+}
+/* Captions, photo counter, overline and tabs have NO text shadows.
+   Increase contrast only via the localized bottom image gradient above. */
+#etnika-review-flow #etnika-space-photo :is(
+  .spf-top,.spf-top *,.spf-title,.spf-label,.spf-label *,
+  .spf-counter,.spf-nav .spf-tab
+){
+  text-shadow:none!important;
+}
+/* EXACT HERO address typography, including thin Geologica 100
+   and its 0.065em tracking; the active-state color stays distinct. */
+#etnika-review-flow #etnika-space-photo .spf-nav .spf-tab{
+  font-family:'Geologica',Arial,sans-serif!important;
+  font-size:var(--etnika-text-size,16px)!important;
+  font-weight:100!important;
+  line-height:1.48!important;
+  letter-spacing:.065em!important;
+  text-shadow:none!important;
+}
+</style>
+
+<style id="etnika-b02-overlay-screen-fit-20261111">
+/* Photo caption frame is centered within the taller photo. The upper
+   annotations and lower caption/arrows have exactly the SAME outside inset.
+   Keeps the photo oversized without drifting typography to its upper half. */
+@media(min-width:1101px){
+  #etnika-review-flow #etnika-block-02-final .etnika-b02__media-top{
+    top:var(--b02-overlay-inset)!important;
+    left:var(--et-u-edge)!important;
+    right:var(--et-u-edge)!important;
+    align-items:flex-start!important;
+  }
+  #etnika-review-flow #etnika-block-02-final .etnika-b02__stamp{
+    /* Owner's red arrow: move Moscow/stamp higher, keep counter unchanged. */
+    transform:translateY(calc(-1 * clamp(22px,3.4svh,36px)))!important;
+  }
+  #etnika-review-flow #etnika-block-02-final .etnika-b02__media-bottom{
+    bottom:var(--b02-overlay-inset)!important;
+    left:var(--et-u-edge)!important;
+    right:var(--et-u-edge)!important;
+    width:auto!important;
+    align-items:flex-end!important;
+  }
+  #etnika-review-flow #etnika-block-02-final .etnika-b02__caption,
+  #etnika-review-flow #etnika-block-02-final .etnika-b02__counter,
+  #etnika-review-flow #etnika-block-02-final .etnika-b02__stamp{
+    visibility:visible!important;opacity:1!important;
+    text-shadow:none!important;
+  }
+  #etnika-review-flow #etnika-block-02-final .etnika-b02__stamp-title,
+  #etnika-review-flow #etnika-block-02-final .etnika-b02__stamp-sub{
+    text-shadow:none!important;
+  }
+  #etnika-review-flow #etnika-block-02-final .etnika-b02__controls{
+    visibility:visible!important;opacity:1!important;
+    flex:0 0 148px!important;
+  }
+  #etnika-review-flow #etnika-block-02-final .etnika-b02__arrow{
+    visibility:visible!important;opacity:1!important;
+    filter:none!important;
+  }
+  /* The existing ::after provides a mild top/bottom photo-only gradient.
+     Do not cover the text UI or alter the source photograph pixels. */
+}
+</style>
+
+<style id="etnika-hero-footer-type-20261111">
+/* Owner's 11 Nov 2026 HERO feedback, second refinement: extra-light nav and footer,
+   larger FORUM studio descriptor; preserve exact photos, copy and CTA layout. */
+
+/* Header: elegant studio identity (Forum), not bold interface uppercase. */
+#etnika-site-header .esh__descriptor{
+  font-family:'Forum',Georgia,serif!important;
+  font-size:clamp(26px,1.9vw,34px)!important;
+  font-weight:400!important;
+  line-height:1.05!important;
+  letter-spacing:-.015em!important;
+}
+@media(min-width:1341px){
+  #etnika-site-header .esh__identity{min-width:0;}
+}
+/* Keep Geologica Thin and the approved text color, but restore the
+   navigation to its original letter spacing. */
+#etnika-site-header .esh__nav a,
+#etnika-site-header .esh__phone,
+#etnika-site-header .esh__mobile a{
+  font-family:'Geologica',Arial,sans-serif!important;
+  font-weight:100!important;
+  letter-spacing:normal!important;
+  color:rgba(255,255,255,.70);
+}
+#etnika-site-header .esh__booking,
+#etnika-site-header .esh__mobile a.esh__mobile-book{
+  font-family:'Geologica',Arial,sans-serif!important;
+  font-weight:100!important;
+  letter-spacing:normal!important;
+}
+#etnika-hero.etnika-carousel .ec-actions .ec-book{
+  font-weight:300!important;
+}
+
+/* Deliberately loosen ONLY the Forum display wordmark, not interface text. */
+#etnika-hero.etnika-carousel .ec-brand{
+  letter-spacing:-.02em!important;
+}
+@media(max-width:760px){
+  #etnika-hero.etnika-carousel .ec-brand{
+    letter-spacing:-.035em!important;
+  }
+}
+
+/* HERO bottom bar: the slim light lettering requested for the address/hours. */
+#etnika-hero.etnika-carousel .ec-bottom{
+  font-family:'Geologica',Arial,sans-serif!important;
+  font-weight:100!important;
+  letter-spacing:.065em!important;
+}
+#etnika-hero.etnika-carousel .ec-bottom > div:first-child,
+#etnika-hero.etnika-carousel .ec-bottom > div:last-child{
+  font-family:'Geologica',Arial,sans-serif!important;
+  font-weight:100!important;
+  letter-spacing:.065em!important;
+  color:rgba(255,255,255,.70)!important;
+}
+#etnika-hero.etnika-carousel.is-light .ec-bottom > div:first-child,
+#etnika-hero.etnika-carousel.is-light .ec-bottom > div:last-child{
+  color:rgba(15,12,12,.70)!important;
+}
+#etnika-hero.etnika-carousel .ec-award{
+  font-weight:200!important;
+}
+
+/* The approved scarf photo is 1672x941. object-fit:contain leaves a
+   few unpainted horizontal pixels on slightly narrower viewport ratios.
+   Backfill with the SAME photo beneath it; never crop the foreground image. */
+#etnika-hero.etnika-carousel .ec-slide--scarf{
+  background-image:url('https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/scarf-from-approved-reference-20261104.webp')!important;
+  background-size:cover!important;
+  background-position:right center!important;
+  background-repeat:no-repeat!important;
+}
+
+/* Keep header links clear of the larger studio descriptor at narrow desktop widths. */
+@media (min-width:1161px) and (max-width:1340px){
+  #etnika-site-header .esh__descriptor{font-size:25px!important;}
+  #etnika-site-header .esh__identity{min-width:0!important;}
+  #etnika-site-header .esh__nav{gap:clamp(12px,1.1vw,18px);}
+  #etnika-site-header .esh__nav a{font-size:16px!important;}
+}
+@media(max-width:1160px){
+  #etnika-site-header .esh__identity{min-width:0!important;}
+  #etnika-site-header .esh__descriptor{font-size:clamp(22px,3.5vw,28px)!important;}
+}
+@media(max-width:365px){
+  #etnika-site-header .esh__descriptor{font-size:20px!important;}
+}
+</style>
+

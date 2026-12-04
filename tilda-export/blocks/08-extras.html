@@ -1,0 +1,108 @@
+<!-- ETNIKA 08 · Дополнительные услуги · source 26d0d5663340ad495aa8563401e8f44d7a7a9590 -->
+<section id="etnika-extra" aria-label="Дополнительные детали для съёмки">
+  <div class="ee-shell">
+
+    <div class="ee-gallery" aria-label="Дополнительные возможности">
+      <div class="ee-photo is-active" role="group" tabindex="0" aria-label="Варианты фотофона: красный, чёрный, белый" data-images="https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/bg-model-red.webp" data-background="red">
+        <img src="https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/bg-model-red.webp" alt="Фотосессия одной модели на красном фоне в студии ЭТНИКА" loading="lazy">
+        <button class="ee-background-switch" type="button" aria-label="Сменить фон. Сейчас красный" title="Сменить фон">
+          <span>СМЕНИТЬ<br>ФОН</span>
+          <span class="ee-background-color" aria-live="polite">КРАСНЫЙ</span>
+        </button>
+        <span class="ee-photo-caption">
+          <span class="ee-photo-num">01</span>
+          <span class="ee-photo-name">Фон</span>
+        </span>
+      </div>
+
+      <button class="ee-photo" type="button" aria-label="Цветные световые схемы" data-images="https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/light-editorial.jpg">
+        <img src="https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/light-editorial.jpg" alt="Световая схема в студии ЭТНИКА">
+        <span class="ee-photo-caption">
+          <span class="ee-photo-num">02</span>
+          <span class="ee-photo-name">Свет</span>
+        </span>
+      </button>
+
+      <button class="ee-photo" type="button" aria-label="Гардероб для съёмки" data-images="https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/look-editorial.jpg|https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/look-editorial-alt.jpg">
+        <img src="https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/look-editorial.jpg" alt="Образ для фотосессии в ЭТНИКА">
+        <span class="ee-photo-caption">
+          <span class="ee-photo-num">03</span>
+          <span class="ee-photo-name">Образ</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="ee-copy">
+      <h2 class="ee-title">Дополнительные услуги</h2>
+
+      <div class="ee-list">
+        <div class="ee-item">
+          <p class="ee-item-title" style="color:#0b0b0b!important;font-weight:400!important;opacity:1!important">Цветные световые схемы</p>
+          <div class="ee-item-price"><span class="ee-price-number">1200 ₽</span><small>до двух за сессию</small></div>
+        </div>
+
+        <div class="ee-item">
+          <p class="ee-item-title" style="color:#0b0b0b!important;font-weight:400!important;opacity:1!important">Аренда гардероба</p>
+          <div class="ee-item-price"><span class="ee-price-number">600–1000 ₽</span><small>за одну вещь</small></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<script>window.etnikaTildaMount("etnika-extra");</script>
+
+
+<script>
+(function(){
+  var block=document.getElementById('etnika-extra');
+  if(!block || block.dataset.galleryReady==='true') return;
+  block.dataset.galleryReady='true';
+
+  var photos=[].slice.call(block.querySelectorAll('.ee-photo'));
+  photos.forEach(function(photo){
+    photo.addEventListener('click',function(){
+      photos.forEach(function(x){x.classList.remove('is-active')});
+      photo.classList.add('is-active');
+    });
+    if(photo.tagName !== 'BUTTON'){
+      photo.addEventListener('keydown',function(e){
+        if(e.target===photo && (e.key==='Enter'||e.key===' ')){
+          e.preventDefault();photo.click();
+        }
+      });
+    }
+  });
+
+  // Real studio/portrait photos: change the IMAGE in the "Фон" card,
+  // not the colour of the whole website section.
+  var photo=block.querySelector('.ee-photo[data-background]');
+  var control=photo&&photo.querySelector('.ee-background-switch');
+  if(!photo||!control) return;
+  var picture=photo.querySelector('img');
+  var text=control.querySelector('.ee-background-color');
+  var variants=[
+    // Authentic photographs from the same ETNIKA studio shoot.
+    {name:'КРАСНЫЙ',key:'red',src:'https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/bg-model-red.webp'},
+    {name:'ЧЁРНЫЙ',key:'black',src:'https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/bg-model-black.webp'},
+    {name:'БЕЛЫЙ',key:'white',src:'https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/bg-model-white.webp'}
+  ];
+  var index=0; // The first visible image is already red; next click goes to black.
+  control.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();
+    index=(index+1)%variants.length;
+    var variant=variants[index];
+    picture.src=variant.src;
+    picture.alt=variant.name.charAt(0)+variant.name.slice(1).toLowerCase()+' фон в студии ЭТНИКА';
+    photo.dataset.background=variant.key;
+    photo.dataset.images=variant.src;
+    text.textContent=variant.name;
+    control.setAttribute('aria-label','Сменить фон. Сейчас '+variant.name.toLowerCase());
+    photos.forEach(function(x){x.classList.remove('is-active')});
+    photo.classList.add('is-active');
+  });
+})();
+</script>
+
+
+

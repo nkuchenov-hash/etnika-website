@@ -1,0 +1,76 @@
+<script id="etnika-section-order-fix">
+(function(){
+  function move(){
+    var process=document.getElementById('etnika-process-interactive');
+    var visit=document.getElementById('etnika-faq');
+    var stories=document.getElementById('etnika-stories');
+    var prices=document.getElementById('etnika-prices-clear');
+    var tariffs=document.getElementById('etnika-faq-tariffs');
+    var extra=document.getElementById('etnika-extra');
+
+    var gift=document.getElementById('etnika-gift');
+    var contacts=document.getElementById('etnika-contacts-source');
+
+    /* Published-site logic: process → before-visit FAQ; prices → tariff FAQ → extras → gift. */
+    if(process && stories) process.after(stories);
+    if(gift && visit) gift.after(visit);
+    if(prices && tariffs) prices.after(tariffs);
+    if(tariffs && extra) tariffs.after(extra);
+
+    if(extra && gift) extra.after(gift);
+    if(gift && visit) gift.after(visit);
+    if(visit && contacts) visit.after(contacts);
+  }
+  move();
+})();
+</script>
+
+<script id="etnika-section-order-fix-v11">
+(function(){
+  var process=document.getElementById('etnika-process-interactive');
+  var visit=document.getElementById('etnika-faq');
+  var stories=document.getElementById('etnika-stories');
+  var space=document.getElementById('etnika-space-photo');
+
+  var prices=document.getElementById('etnika-prices-clear');
+  var extra=document.getElementById('etnika-extra');
+  var tariffs=document.getElementById('etnika-faq-tariffs');
+  var gift=document.getElementById('etnika-gift');
+  var contacts=document.getElementById('etnika-contacts-source');
+
+  if(process && stories) process.after(stories);
+  if(gift && visit) gift.after(visit);
+  if(stories && space) stories.after(space);
+
+  if(space && prices) space.after(prices);
+  /* User-requested order: PRICES -> DETAILS -> TARIFF FAQ */
+  if(prices && extra) prices.after(extra);
+  if(extra && tariffs) extra.after(tariffs);
+  if(tariffs && gift) tariffs.after(gift);
+  if(gift && visit) gift.after(visit);
+    if(visit && contacts) visit.after(contacts);
+})();
+</script>
+
+<script id="etnika-preview-bootstrap">
+(function(){
+ function init(){
+ // HERO is managed by the slideshow component; retain remaining full-site initialization.
+ // B02 images are defined by their exclusive <img> src in the block markup.
+ // Do not override them with the old five portfolio images at runtime.
+ document.querySelectorAll('#etnika-block-02-final .etnika-b02__slide').forEach(img=>{
+   img.loading='eager';img.decoding='async';img.style.objectPosition='center 38%';
+ });
+ const ids=['etnika-hero','etnika-block-02-final','etnika-space-photo','etnika-stories','etnika-process-interactive','etnika-prices-clear','etnika-extra','etnika-faq-tariffs','etnika-gift','etnika-faq','etnika-reviews','etnika-contacts-source'];
+ const flow=document.getElementById('etnika-review-flow');
+ for(const id of ids){const item=document.getElementById(id);if(item)flow.appendChild(item);}
+ // Keep the site-wide footer outside <main>, after the last content block.
+ const footer=document.getElementById('etnika-site-footer');
+ if(footer&&flow)flow.after(footer);
+ // Re-evaluate the fixed header only after all sections are in their final order.
+ requestAnimationFrame(()=>window.dispatchEvent(new Event('scroll')));
+ const links=document.querySelectorAll('#etnika-hero a[href="#etnika-process-interactive"]');links.forEach(x=>x.href='#etnika-process-interactive');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>

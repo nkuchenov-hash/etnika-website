@@ -1,0 +1,24 @@
+<!-- ETNIKA Tilda transport: install once, before all blocks. -->
+<div id="etnika-tilda-mount"><main id="etnika-review-flow" aria-label="Главная страница ЭТНИКА"></main></div>
+<style id="etnika-tilda-transport">
+/* Only records used by this export are modified. Original section CSS stays intact. */
+.etnika-tilda-record-empty{display:none!important}
+#etnika-tilda-mount{width:100%;max-width:none;margin:0;padding:0}
+.etnika-tilda-mount-record,.etnika-tilda-mount-record .t123,.etnika-tilda-mount-record .t-container,.etnika-tilda-mount-record .t-col,.etnika-tilda-mount-record .t-width,.etnika-tilda-mount-record .t123__centeredsection,.etnika-tilda-mount-record .t123__centeredsectioncontent{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;float:none!important}
+</style>
+<script>
+(function(){
+ document.documentElement.setAttribute('data-b02-variant','1');
+ var mount=document.getElementById('etnika-tilda-mount'),flow=document.getElementById('etnika-review-flow');
+ var record=mount.closest('.t-rec');if(record)record.classList.add('etnika-tilda-mount-record');
+ window.etnikaTildaMount=function(id){
+   var node=document.getElementById(id);if(!node)throw Error('ETNIKA: missing '+id);
+   if(!mount||!flow)throw Error('ETNIKA: install 00 first');
+   var rec=node.closest('.t-rec');
+   if(id==='etnika-site-header')mount.insertBefore(node,flow);
+   else if(id==='etnika-site-footer')mount.appendChild(node);
+   else flow.appendChild(node);
+   if(rec&&rec!==record)rec.classList.add('etnika-tilda-record-empty');
+ };
+})();
+</script>

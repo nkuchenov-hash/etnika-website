@@ -1,0 +1,1695 @@
+<style>
+#etnika-space-photo{
+  --paper:#080809;
+  --ink:#ffffff;
+  --red:#f2b8c6;
+  --line:rgba(255,255,255,.18);
+  --edge:max(80px,calc((100vw - 1760px)/2));
+
+  width:100%;
+  height:100svh;
+  min-height:700px;
+  max-height:100svh;
+  overflow:hidden;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Geologica',Arial,sans-serif;
+}
+
+#etnika-space-photo,
+#etnika-space-photo *{box-sizing:border-box}
+
+#etnika-space-photo button{font:inherit}
+
+#etnika-space-photo .spf-shell{
+  height:100%;
+  margin:0 var(--edge);
+  padding:clamp(38px,4.8vh,68px) 0 clamp(24px,3.4vh,46px);
+  display:grid;
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+  gap:clamp(18px,2.5vh,30px);
+}
+
+/* same page system */
+#etnika-space-photo .spf-top{
+  display:grid;
+  grid-template-columns:auto minmax(80px,1fr) auto 1px auto 1fr auto;
+  align-items:center;
+  gap:clamp(12px,1vw,20px);
+  font-size:var(--etnika-overline-size);
+  font-weight:200;
+  line-height:1.2;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+#etnika-space-photo .spf-line{height:1px;background:var(--line)}
+#etnika-space-photo .spf-divider{width:1px;height:28px;background:var(--line)}
+#etnika-space-photo .spf-accent{color:var(--red)}
+#etnika-space-photo .spf-count{justify-self:end}
+
+/* restrained heading */
+#etnika-space-photo .spf-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(300px,430px);
+  gap:clamp(36px,4.5vw,74px);
+  align-items:end;
+}
+
+#etnika-space-photo .spf-title{
+  margin:0;
+  font-family:'Forum',Georgia,serif;
+  font-size:clamp(52px,4.6vw,82px);
+  font-weight:400;
+  line-height:.86;
+  letter-spacing:-.04em;
+  text-transform:uppercase;
+}
+
+#etnika-space-photo .spf-title .red{color:var(--red)}
+
+#etnika-space-photo .spf-intro{
+  margin:0;
+  font-size:clamp(15px,.9vw,17px);
+  font-weight:100;
+  line-height:1.55;
+  color:rgba(255,255,255,.72);
+  text-wrap:pretty;
+}
+
+/* three-photo composition */
+#etnika-space-photo .spf-gallery{
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(0,1.48fr) minmax(300px,.52fr);
+  gap:12px;
+}
+
+#etnika-space-photo .spf-main,
+#etnika-space-photo .spf-small{
+  position:relative;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  background:#181818;
+}
+
+#etnika-space-photo .spf-small{
+  cursor:pointer;
+}
+
+#etnika-space-photo .spf-small::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  border:1px solid rgba(255,255,255,0);
+  pointer-events:none;
+  transition:border-color .25s ease;
+}
+
+#etnika-space-photo .spf-small:hover::before{
+  border-color:rgba(242,184,198,.78);
+}
+
+#etnika-space-photo .spf-side{
+  min-height:0;
+  display:grid;
+  grid-template-rows:1fr 1fr;
+  gap:12px;
+}
+
+#etnika-space-photo .spf-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transform:scale(1.002);
+  transition:transform .75s cubic-bezier(.2,.7,.2,1);
+}
+
+#etnika-space-photo .spf-main:hover .spf-img,
+#etnika-space-photo .spf-small:hover .spf-img{
+  transform:scale(1.025);
+}
+
+#etnika-space-photo .spf-main::after,
+#etnika-space-photo .spf-small::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(0,0,0,.46) 100%),
+    linear-gradient(90deg,rgba(242,184,198,.04) 0%,rgba(242,184,198,0) 100%);
+  pointer-events:none;
+}
+
+#etnika-space-photo .spf-label{
+  position:absolute;
+  z-index:2;
+  left:18px;
+  bottom:16px;
+  color:#fff;
+}
+
+#etnika-space-photo .spf-label-title{
+  margin:0;
+  font-family:'Forum',Georgia,serif;
+  font-size:clamp(24px,1.65vw,32px);
+  font-weight:400;
+  line-height:.95;
+}
+
+#etnika-space-photo .spf-label-sub{
+  margin-top:8px;
+  max-width:620px;
+  font-size:clamp(14px,.9vw,17px);
+  font-weight:100;
+  line-height:1.42;
+  letter-spacing:0;
+  text-transform:none;
+  color:rgba(255,255,255,.86);
+  text-wrap:pretty;
+}
+
+#etnika-space-photo .spf-main .spf-label-title{
+  font-size:clamp(32px,2.2vw,44px);
+}
+
+#etnika-space-photo .spf-small .spf-label-sub{
+  max-width:92%;
+  margin-top:7px;
+  font-size:clamp(13px,.76vw,15px);
+  line-height:1.38;
+}
+
+/* almost invisible selector, not a block */
+#etnika-space-photo .spf-nav{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  border-top:1px solid var(--line);
+}
+
+#etnika-space-photo .spf-tab{
+  min-width:0;
+  min-height:48px;
+  padding:12px 12px 10px 0;
+  border:0;
+  border-right:1px solid var(--line);
+  background:transparent;
+  color:rgba(255,255,255,.56);
+  cursor:pointer;
+  text-align:left;
+  font-size:10px;
+  font-weight:200;
+  line-height:1.3;
+  letter-spacing:.10em;
+  text-transform:uppercase;
+  position:relative;
+}
+
+#etnika-space-photo .spf-tab + .spf-tab{
+  padding-left:12px;
+}
+
+#etnika-space-photo .spf-tab:last-child{
+  border-right:0;
+}
+
+#etnika-space-photo .spf-tab::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:100%;
+  top:-1px;
+  height:2px;
+  background:var(--red);
+  transition:right .28s ease;
+}
+
+#etnika-space-photo .spf-tab.is-active{
+  color:#fff;
+}
+
+#etnika-space-photo .spf-tab.is-active::before{
+  right:0;
+}
+
+/* small photo counter only */
+#etnika-space-photo .spf-counter{
+  position:absolute;
+  z-index:3;
+  top:16px;
+  left:18px;
+  color:#fff;
+  font-size:9px;
+  font-weight:200;
+  letter-spacing:.14em;
+}
+
+@media (min-width:1920px){
+  #etnika-space-photo{--edge:max(180px,calc((100vw - 2600px)/2))}
+  #etnika-space-photo .spf-head{
+    grid-template-columns:minmax(0,1fr) minmax(400px,520px);
+  }
+  #etnika-space-photo .spf-intro{font-size:19px}
+  #etnika-space-photo .spf-title{font-size:clamp(72px,3.9vw,100px)}
+}
+
+@media (max-width:1440px){
+  #etnika-space-photo{--edge:max(40px,calc((100vw - 1320px)/2))}
+  #etnika-space-photo .spf-title{font-size:clamp(48px,4.4vw,68px)}
+  #etnika-space-photo .spf-head{
+    grid-template-columns:minmax(0,1fr) minmax(270px,360px);
+    gap:30px;
+  }
+  #etnika-space-photo .spf-intro{font-size:15px}
+  #etnika-space-photo .spf-gallery{
+    grid-template-columns:minmax(0,1.42fr) minmax(270px,.58fr);
+  }
+}
+
+@media (max-height:820px) and (min-width:1101px){
+  #etnika-space-photo .spf-shell{
+    padding-top:24px;
+    padding-bottom:22px;
+    gap:15px;
+  }
+  #etnika-space-photo .spf-title{font-size:clamp(44px,4vw,60px)}
+  #etnika-space-photo .spf-intro{font-size:14px;line-height:1.45}
+  #etnika-space-photo .spf-nav .spf-tab{min-height:42px;padding-top:9px;padding-bottom:8px}
+}
+
+@media (max-width:1100px){  #etnika-space-photo{
+    --edge:30px;
+    height:auto;
+    min-height:100svh;
+    max-height:none;
+    overflow:visible;
+  }
+
+  #etnika-space-photo .spf-shell{
+    height:auto;
+    min-height:100svh;
+    padding-top:48px;
+    padding-bottom:60px;
+    display:block;
+  }
+
+  #etnika-space-photo .spf-top{
+    grid-template-columns:auto 1fr auto;
+    margin-bottom:34px;
+  }
+
+  #etnika-space-photo .spf-top .spf-divider,
+  #etnika-space-photo .spf-top .spf-context,
+  #etnika-space-photo .spf-top .spf-line-extra{
+    display:none;
+  }
+
+  #etnika-space-photo .spf-head{
+    grid-template-columns:1fr;
+    gap:16px;
+    margin-bottom:26px;
+  }
+
+  #etnika-space-photo .spf-title{
+    font-size:clamp(54px,9vw,82px);
+  }
+
+  #etnika-space-photo .spf-intro{
+    max-width:650px;
+  }
+
+  #etnika-space-photo .spf-gallery{
+    min-height:720px;
+  }
+
+  #etnika-space-photo .spf-nav{
+    margin-top:14px;
+    grid-template-columns:1fr 1fr;
+  }
+
+  #etnika-space-photo .spf-tab:nth-child(2n){
+    border-right:0;
+  }
+
+  #etnika-space-photo .spf-tab:last-child{
+    grid-column:1 / -1;
+  }
+}
+
+@media (max-width:700px){
+  #etnika-space-photo{--edge:20px}
+
+  #etnika-space-photo .spf-shell{
+    padding-top:34px;
+    padding-bottom:42px;
+  }
+
+  #etnika-space-photo .spf-top{
+    margin-bottom:28px;
+    gap:10px;
+    font-size:8px;
+  }
+
+  #etnika-space-photo .spf-title{
+    font-size:clamp(44px,13vw,62px);
+  }
+
+  #etnika-space-photo .spf-intro{
+    font-size:15px;
+  }
+
+  #etnika-space-photo .spf-gallery{
+    min-height:0;
+    grid-template-columns:1fr;
+  }
+
+  #etnika-space-photo .spf-main{
+    min-height:72vw;
+  }
+
+  #etnika-space-photo .spf-side{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:none;
+    gap:10px;
+    margin-top:10px;
+  }
+
+  #etnika-space-photo .spf-small{
+    min-height:48vw;
+  }
+
+  #etnika-space-photo .spf-label{
+    left:12px;
+    bottom:11px;
+  }
+
+  #etnika-space-photo .spf-main .spf-label-title{
+    font-size:28px;
+  }
+
+  #etnika-space-photo .spf-label-title{
+    font-size:20px;
+  }
+
+  #etnika-space-photo .spf-label-sub{
+    font-size:13px;
+    line-height:1.38;
+  }
+
+  #etnika-space-photo .spf-counter{
+    top:12px;
+    left:12px;
+  }
+
+  #etnika-space-photo .spf-nav{
+    margin-top:12px;
+  }
+
+  #etnika-space-photo .spf-tab{
+    font-size:9px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  #etnika-space-photo .spf-img,
+  #etnika-space-photo .spf-tab::before{
+    transition:none;
+  }
+}
+</style>
+
+<style>
+#etnika-studio-features{
+  --paper:#f3f0eb;
+  --ink:#0b0b0b;
+  --red:#A9151D;
+  --line:rgba(11,11,11,.16);
+  --muted:rgba(11,11,11,.64);
+  --edge:max(80px,calc((100vw - 1760px)/2));
+
+  width:100%;
+  height:100svh;
+  min-height:680px;
+  max-height:100svh;
+  overflow:hidden;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Geologica',Arial,sans-serif;
+}
+
+#etnika-studio-features,
+#etnika-studio-features *{
+  box-sizing:border-box;
+}
+
+#etnika-studio-features button{
+  font:inherit;
+}
+
+#etnika-studio-features .b05-shell{
+  width:auto;
+  height:100%;
+  margin:0 var(--edge);
+  padding:clamp(38px,4.8vh,68px) 0 clamp(28px,3.8vh,52px);
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  gap:clamp(28px,4vh,50px);
+}
+
+#etnika-studio-features .b05-top{
+  display:grid;
+  grid-template-columns:auto minmax(80px,1fr) auto 1px auto 1fr auto;
+  align-items:center;
+  gap:clamp(12px,1vw,20px);
+  font-size:var(--etnika-overline-size);
+  font-weight:200;
+  line-height:1.2;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+#etnika-studio-features .b05-topline{
+  height:1px;
+  background:var(--line);
+}
+
+#etnika-studio-features .b05-divider{
+  width:1px;
+  height:28px;
+  background:var(--line);
+}
+
+#etnika-studio-features .b05-accent{
+  color:var(--red);
+}
+
+#etnika-studio-features .b05-count{
+  justify-self:end;
+}
+
+#etnika-studio-features .b05-main{
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(380px,.78fr) minmax(640px,1.22fr);
+  gap:clamp(34px,3.8vw,76px);
+  align-items:stretch;
+}
+
+#etnika-studio-features .b05-copy{
+  min-width:0;
+  display:grid;
+  grid-template-rows:auto auto minmax(0,1fr);
+  gap:clamp(22px,3vh,34px);
+}
+
+#etnika-studio-features .b05-title{
+  margin:0;
+  font-family:'Forum',Georgia,serif;
+  font-size:clamp(68px,5.8vw,108px);
+  font-weight:400;
+  line-height:.84;
+  letter-spacing:-.045em;
+  text-transform:uppercase;
+}
+
+#etnika-studio-features .b05-title .red{
+  color:var(--red);
+}
+
+#etnika-studio-features .b05-intro{
+  max-width:560px;
+  font-size:clamp(16px,1vw,18px);
+  font-weight:200;
+  line-height:1.55;
+  letter-spacing:-.004em;
+  color:rgba(11,11,11,.78);
+  text-wrap:pretty;
+}
+
+#etnika-studio-features .b05-meta{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;
+  background:var(--line);
+  align-self:start;
+}
+
+#etnika-studio-features .b05-meta-item{
+  min-height:92px;
+  padding:16px 16px 14px;
+  background:var(--paper);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+#etnika-studio-features .b05-meta-num{
+  font-family:'Forum',Georgia,serif;
+  font-size:32px;
+  line-height:1;
+}
+
+#etnika-studio-features .b05-meta-label{
+  font-size:11px;
+  font-weight:200;
+  line-height:1.45;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+#etnika-studio-features .b05-list{
+  display:grid;
+  gap:1px;
+  background:var(--line);
+  align-self:end;
+}
+
+#etnika-studio-features .b05-item{
+  width:100%;
+  min-height:78px;
+  padding:14px 16px;
+  border:0;
+  background:var(--paper);
+  color:inherit;
+  cursor:pointer;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:18px;
+  align-items:center;
+  text-align:left;
+  transition:background-color .24s ease, color .24s ease;
+}
+
+#etnika-studio-features .b05-item:hover{
+  background:#ece8e2;
+}
+
+#etnika-studio-features .b05-item.is-active{
+  background:var(--ink);
+  color:#fff;
+}
+
+#etnika-studio-features .b05-item-main{
+  min-width:0;
+}
+
+#etnika-studio-features .b05-item-title{
+  margin:0;
+  font-family:'Forum',Georgia,serif;
+  font-size:clamp(24px,1.5vw,30px);
+  font-weight:400;
+  line-height:1;
+}
+
+#etnika-studio-features .b05-item-text{
+  margin-top:7px;
+  font-size:13px;
+  font-weight:200;
+  line-height:1.48;
+  color:inherit;
+  opacity:.78;
+  text-wrap:pretty;
+}
+
+#etnika-studio-features .b05-item-index{
+  font-size:10px;
+  font-weight:200;
+  line-height:1;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  opacity:.82;
+}
+
+#etnika-studio-features .b05-stage{
+  position:relative;
+  min-width:0;
+  min-height:0;
+  background:#181818;
+  overflow:hidden;
+}
+
+#etnika-studio-features .b05-stage-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter:saturate(.96) contrast(1.01);
+}
+
+#etnika-studio-features .b05-stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.03) 0%, rgba(0,0,0,.02) 42%, rgba(0,0,0,.48) 100%),
+    linear-gradient(90deg,rgba(0,0,0,.18) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,.18) 100%);
+  pointer-events:none;
+  z-index:1;
+}
+
+#etnika-studio-features .b05-stage-top{
+  position:absolute;
+  top:24px;
+  left:24px;
+  right:24px;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  color:#fff;
+}
+
+#etnika-studio-features .b05-counter{
+  font-size:11px;
+  font-weight:200;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+#etnika-studio-features .b05-city{
+  text-align:right;
+}
+
+#etnika-studio-features .b05-city-name{
+  font-family:'Forum',Georgia,serif;
+  font-size:clamp(34px,2.3vw,52px);
+  line-height:.95;
+}
+
+#etnika-studio-features .b05-city-line{
+  width:176px;
+  height:1px;
+  margin:12px 0 10px auto;
+  background:rgba(255,255,255,.88);
+}
+
+#etnika-studio-features .b05-city-sub{
+  font-size:11px;
+  font-weight:200;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+#etnika-studio-features .b05-stage-bottom{
+  position:absolute;
+  left:24px;
+  right:24px;
+  bottom:22px;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:20px;
+  align-items:end;
+}
+
+#etnika-studio-features .b05-caption{
+  max-width:600px;
+  padding:18px 20px 16px;
+  background:rgba(11,11,11,.52);
+  backdrop-filter:blur(3px);
+  color:#fff;
+}
+
+
+#etnika-studio-features .b05-caption-title{
+  margin:0;
+  font-family:'Forum',Georgia,serif;
+  font-size:clamp(28px,1.95vw,42px);
+  font-weight:400;
+  line-height:.96;
+}
+
+#etnika-studio-features .b05-caption-text{
+  margin:10px 0 0;
+  font-size:15px;
+  font-weight:200;
+  line-height:1.5;
+  color:rgba(255,255,255,.84);
+}
+
+#etnika-studio-features .b05-nav{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+#etnika-studio-features .b05-arrow{
+  width:60px;
+  height:60px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.42);
+  background:rgba(11,11,11,.24);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background-color .22s ease, border-color .22s ease;
+}
+
+#etnika-studio-features .b05-arrow:hover{
+  background:rgba(169,21,29,.88);
+  border-color:rgba(169,21,29,.88);
+}
+
+#etnika-studio-features .b05-arrow svg{
+  width:28px;
+  height:14px;
+}
+
+@media (min-width:1920px){
+  #etnika-studio-features{
+    --edge:max(180px,calc((100vw - 2600px)/2));
+  }
+
+  #etnika-studio-features .b05-main{
+    grid-template-columns:minmax(460px,.8fr) minmax(900px,1.2fr);
+  }
+
+  #etnika-studio-features .b05-intro{
+    font-size:20px;
+    max-width:650px;
+  }
+
+  #etnika-studio-features .b05-item-text{
+    font-size:14px;
+  }
+
+  #etnika-studio-features .b05-caption-text{
+    font-size:17px;
+  }
+}
+
+@media (max-width:1440px){
+  #etnika-studio-features{
+    --edge:max(40px,calc((100vw - 1320px)/2));
+  }
+
+  #etnika-studio-features .b05-main{
+    grid-template-columns:minmax(330px,.78fr) minmax(560px,1.22fr);
+    gap:32px;
+  }
+
+  #etnika-studio-features .b05-title{
+    font-size:clamp(60px,5.35vw,82px);
+  }
+
+  #etnika-studio-features .b05-intro{
+    font-size:16px;
+  }
+
+  #etnika-studio-features .b05-meta-item{
+    min-height:82px;
+  }
+
+  #etnika-studio-features .b05-item{
+    min-height:72px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:24px;
+  }
+
+  #etnika-studio-features .b05-item-text{
+    font-size:12px;
+  }
+
+  #etnika-studio-features .b05-caption-text{
+    font-size:14px;
+  }
+}
+
+@media (max-height:820px) and (min-width:1101px){
+  #etnika-studio-features .b05-shell{
+    padding-top:24px;
+    padding-bottom:22px;
+    gap:20px;
+  }
+
+  #etnika-studio-features .b05-main{
+    gap:28px;
+  }
+
+  #etnika-studio-features .b05-copy{
+    gap:16px;
+  }
+
+  #etnika-studio-features .b05-title{
+    font-size:clamp(54px,4.8vw,74px);
+  }
+
+  #etnika-studio-features .b05-intro{
+    font-size:15px;
+    line-height:1.45;
+  }
+
+  #etnika-studio-features .b05-meta-item{
+    min-height:72px;
+    padding:13px 14px 12px;
+  }
+
+  #etnika-studio-features .b05-meta-num{
+    font-size:28px;
+  }
+
+  #etnika-studio-features .b05-meta-label{
+    font-size:10px;
+  }
+
+  #etnika-studio-features .b05-item{
+    min-height:66px;
+    padding:11px 14px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:22px;
+  }
+
+  #etnika-studio-features .b05-item-text{
+    margin-top:4px;
+    font-size:11px;
+    line-height:1.35;
+  }
+
+  #etnika-studio-features .b05-stage-top{
+    top:18px;
+    left:18px;
+    right:18px;
+  }
+
+  #etnika-studio-features .b05-stage-bottom{
+    left:18px;
+    right:18px;
+    bottom:18px;
+  }
+
+  #etnika-studio-features .b05-caption{
+    padding:16px 18px 14px;
+  }
+
+  #etnika-studio-features .b05-caption-title{
+    font-size:30px;
+  }
+
+  #etnika-studio-features .b05-caption-text{
+    font-size:13px;
+    line-height:1.42;
+  }
+
+  #etnika-studio-features .b05-arrow{
+    width:54px;
+    height:54px;
+  }
+}
+
+@media (max-width:1100px){
+  #etnika-studio-features{
+    --edge:30px;
+    height:auto;
+    min-height:100svh;
+    max-height:none;
+    overflow:visible;
+  }
+
+  #etnika-studio-features .b05-shell{
+    height:auto;
+    min-height:100svh;
+    display:block;
+    padding-top:48px;
+    padding-bottom:60px;
+  }
+
+  #etnika-studio-features .b05-top{
+    grid-template-columns:auto 1fr auto;
+    margin-bottom:40px;
+  }
+
+  #etnika-studio-features .b05-top .b05-divider,
+  #etnika-studio-features .b05-top .b05-context,
+  #etnika-studio-features .b05-top .b05-line-extra{
+    display:none;
+  }
+
+  #etnika-studio-features .b05-main{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  #etnika-studio-features .b05-copy{
+    gap:22px;
+  }
+
+  #etnika-studio-features .b05-title{
+    font-size:clamp(58px,10vw,92px);
+  }
+
+  #etnika-studio-features .b05-meta{
+    grid-template-columns:1fr;
+  }
+
+  #etnika-studio-features .b05-list{
+    order:3;
+  }
+
+  #etnika-studio-features .b05-stage{
+    min-height:66svh;
+  }
+}
+
+@media (max-width:700px){
+  #etnika-studio-features{    --edge:20px;
+  }
+
+  #etnika-studio-features .b05-shell{
+    padding-top:34px;
+    padding-bottom:42px;
+  }
+
+  #etnika-studio-features .b05-top{
+    margin-bottom:30px;
+    gap:10px;
+    font-size:8px;
+  }
+
+  #etnika-studio-features .b05-title{
+    font-size:clamp(46px,14.5vw,70px);
+  }
+
+  #etnika-studio-features .b05-intro{
+    font-size:15px;
+  }
+
+  #etnika-studio-features .b05-meta-item{
+    min-height:72px;
+    padding:14px;
+  }
+
+  #etnika-studio-features .b05-item{
+    min-height:76px;
+    padding:14px;
+    grid-template-columns:minmax(0,1fr);
+    gap:8px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:24px;
+  }
+
+  #etnika-studio-features .b05-item-text{
+    font-size:13px;
+  }
+
+  #etnika-studio-features .b05-item-index{
+    justify-self:start;
+  }
+
+  #etnika-studio-features .b05-stage{
+    min-height:58svh;
+  }
+
+  #etnika-studio-features .b05-stage-top{
+    top:14px;
+    left:14px;
+    right:14px;
+  }
+
+  #etnika-studio-features .b05-stage-bottom{
+    left:14px;
+    right:14px;
+    bottom:14px;
+    grid-template-columns:1fr;
+  }
+
+  #etnika-studio-features .b05-city-name{
+    font-size:40px;
+  }
+
+  #etnika-studio-features .b05-city-line{
+    width:130px;
+  }
+
+  #etnika-studio-features .b05-caption{
+    padding:14px 14px 13px;
+  }
+
+  #etnika-studio-features .b05-caption-title{
+    font-size:28px;
+  }
+
+  #etnika-studio-features .b05-caption-text{
+    font-size:14px;
+    line-height:1.45;
+  }
+
+  #etnika-studio-features .b05-nav{
+    justify-content:flex-end;
+  }
+
+  #etnika-studio-features .b05-arrow{
+    width:52px;
+    height:52px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  #etnika-studio-features .b05-item,
+  #etnika-studio-features .b05-arrow{
+    transition:none;
+  }
+}
+
+/* ADVANTAGES: минимальная адаптация исходного шаблона под 6 пунктов */
+#etnika-studio-features .b05-item{
+  min-height:64px;
+  padding-top:10px;
+  padding-bottom:10px;
+}
+#etnika-studio-features .b05-item-text{
+  margin-top:5px;
+}
+@media (min-width:1920px){
+  #etnika-studio-features .b05-item{
+    min-height:72px;
+  }
+}
+</style>
+
+<style>
+/* Screenshot fit correction: keep the supplied HTML design, fix proportions only */
+#etnika-studio-features .b05-main{
+  grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);
+  gap:clamp(26px,2.8vw,52px);
+}
+
+#etnika-studio-features .b05-title{
+  max-width:100%;
+  font-size:clamp(54px,4.65vw,88px);
+  line-height:.82;
+  overflow-wrap:normal;
+}
+
+#etnika-studio-features .b05-copy{
+  gap:clamp(14px,2vh,24px);
+}
+
+#etnika-studio-features .b05-intro{
+  max-width:520px;
+  font-size:clamp(15px,.9vw,17px);
+  line-height:1.48;
+}
+
+#etnika-studio-features .b05-meta-item{
+  min-height:72px;
+  padding:12px 14px 11px;
+}
+
+#etnika-studio-features .b05-meta-num{
+  font-size:28px;
+}
+
+#etnika-studio-features .b05-meta-label{
+  font-size:9px;
+  line-height:1.35;
+}
+
+#etnika-studio-features .b05-list{
+  align-self:stretch;
+}
+
+#etnika-studio-features .b05-item{
+  min-height:0;
+  padding:9px 14px;
+}
+
+#etnika-studio-features .b05-item-title{
+  font-size:clamp(20px,1.22vw,25px);
+  line-height:.98;
+}
+
+#etnika-studio-features .b05-item-text{
+  margin-top:4px;
+  font-size:clamp(11px,.69vw,13px);
+  line-height:1.34;
+}
+
+#etnika-studio-features .b05-caption{
+  max-width:560px;
+  padding:16px 18px 15px;
+}
+
+#etnika-studio-features .b05-caption-title{
+  font-size:clamp(27px,1.7vw,36px);
+}
+
+#etnika-studio-features .b05-caption-text{
+  font-size:14px;
+  line-height:1.42;
+}
+
+@media (max-height:950px) and (min-width:1101px){
+  #etnika-studio-features .b05-shell{
+    padding-top:28px;
+    padding-bottom:22px;
+    gap:18px;
+  }
+
+  #etnika-studio-features .b05-main{
+    gap:28px;
+  }
+
+  #etnika-studio-features .b05-copy{
+    gap:13px;
+  }
+
+  #etnika-studio-features .b05-title{
+    font-size:clamp(50px,4.25vw,72px);
+  }
+
+  #etnika-studio-features .b05-intro{
+    font-size:14px;
+    line-height:1.42;
+  }
+
+  #etnika-studio-features .b05-meta-item{
+    min-height:64px;
+    padding:10px 12px;
+  }
+
+  #etnika-studio-features .b05-meta-num{
+    font-size:25px;
+  }
+
+  #etnika-studio-features .b05-meta-label{
+    font-size:8.5px;
+  }
+
+  #etnika-studio-features .b05-item{
+    padding:7px 12px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:20px;
+  }
+
+  #etnika-studio-features .b05-item-text{
+    margin-top:3px;
+    font-size:11px;
+    line-height:1.28;
+  }
+
+  #etnika-studio-features .b05-stage-top{
+    top:18px;
+    left:18px;
+    right:18px;
+  }
+
+  #etnika-studio-features .b05-stage-bottom{
+    left:18px;
+    right:18px;
+    bottom:18px;
+  }
+
+  #etnika-studio-features .b05-caption{
+    max-width:520px;
+    padding:14px 16px 13px;
+  }
+
+  #etnika-studio-features .b05-caption-title{
+    font-size:30px;
+  }
+
+  #etnika-studio-features .b05-caption-text{
+    margin-top:8px;
+    font-size:12.5px;
+    line-height:1.38;
+  }
+
+  #etnika-studio-features .b05-arrow{
+    width:48px;
+    height:48px;
+  }
+}
+
+@media (max-width:1440px) and (min-width:1101px){
+  #etnika-studio-features .b05-main{
+    grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);
+  }
+}
+</style>
+
+<style>
+/* FINAL TYPOGRAPHY: readable text, no tiny captions */
+#etnika-studio-features .b05-title{
+  font-size:clamp(50px,4.3vw,80px);
+}
+
+#etnika-studio-features .b05-copy{
+  gap:clamp(10px,1.45vh,18px);
+}
+
+#etnika-studio-features .b05-intro{
+  max-width:560px;
+  font-size:clamp(17px,1vw,19px);
+  line-height:1.48;
+  font-weight:100;
+}
+
+#etnika-studio-features .b05-meta-item{
+  min-height:68px;
+  padding:10px 12px;
+}
+
+#etnika-studio-features .b05-meta-num{
+  font-size:30px;
+}
+
+#etnika-studio-features .b05-meta-label{
+  font-size:11px;
+  line-height:1.35;
+}
+
+#etnika-studio-features .b05-item{
+  padding:8px 12px;
+}
+
+#etnika-studio-features .b05-item-title{
+  font-size:clamp(23px,1.35vw,28px);
+  line-height:1;
+}
+
+#etnika-studio-features .b05-item-text{
+  margin-top:5px;
+  font-size:clamp(15.5px,.86vw,17px);
+  line-height:1.34;
+  font-weight:100;
+  opacity:.82;
+}
+
+#etnika-studio-features .b05-caption{
+  max-width:620px;
+  padding:17px 19px 16px;
+}
+
+
+#etnika-studio-features .b05-caption-title{
+  font-size:clamp(31px,1.9vw,40px);
+}
+
+#etnika-studio-features .b05-caption-text{
+  margin-top:10px;
+  font-size:clamp(16px,.92vw,18px);
+  line-height:1.46;
+  font-weight:100;
+}
+
+#etnika-studio-features .b05-stage-top{
+  justify-content:flex-start;
+}
+
+@media (max-height:950px) and (min-width:1101px){
+  #etnika-studio-features .b05-shell{
+    padding-top:24px;
+    padding-bottom:20px;
+    gap:14px;
+  }
+
+  #etnika-studio-features .b05-copy{
+    gap:9px;
+  }
+
+  #etnika-studio-features .b05-title{
+    font-size:clamp(46px,3.9vw,64px);
+  }
+
+  #etnika-studio-features .b05-intro{
+    font-size:16px;
+    line-height:1.4;
+  }
+
+  #etnika-studio-features .b05-meta-item{
+    min-height:58px;
+    padding:8px 10px;
+  }
+
+  #etnika-studio-features .b05-meta-num{
+    font-size:27px;
+  }
+
+  #etnika-studio-features .b05-meta-label{
+    font-size:10px;
+  }
+
+  #etnika-studio-features .b05-item{
+    padding:6px 11px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:22px;
+  }
+
+  #etnika-studio-features .b05-item-text{
+    margin-top:3px;
+    font-size:15px;
+    line-height:1.27;
+  }
+
+  #etnika-studio-features .b05-caption{
+    max-width:580px;
+    padding:15px 17px 14px;
+  }
+
+  #etnika-studio-features .b05-caption-title{
+    font-size:32px;
+  }
+
+  #etnika-studio-features .b05-caption-text{
+    margin-top:8px;
+    font-size:15.5px;
+    line-height:1.4;
+  }
+}
+
+@media (max-width:700px){
+  #etnika-studio-features .b05-intro{
+    font-size:16px;
+  }
+
+  #etnika-studio-features .b05-item-text{
+    font-size:16px;
+    line-height:1.4;
+  }
+
+  #etnika-studio-features .b05-caption-text{
+    font-size:16px;
+  }
+}
+</style>
+
+<style>
+/* LEFT COLUMN = NAVIGATION ONLY */
+#etnika-studio-features .b05-item{
+  min-height:58px;
+  padding:10px 12px;
+  grid-template-columns:minmax(0,1fr) auto;
+}
+
+#etnika-studio-features .b05-item-title{
+  font-size:clamp(24px,1.45vw,30px);
+  line-height:1;
+}
+
+@media (max-height:950px) and (min-width:1101px){
+  #etnika-studio-features .b05-item{
+    min-height:52px;
+    padding:8px 11px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:23px;
+  }
+}
+
+@media (max-width:700px){
+  #etnika-studio-features .b05-item{
+    min-height:58px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:24px;
+  }
+}
+</style>
+
+<style>
+/* Remove the hard plaque under the text and switch to a pure gradient overlay */
+#etnika-studio-features .b05-stage{
+  overflow:hidden;
+}
+
+#etnika-studio-features .b05-stage::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:46%;
+  pointer-events:none;
+  z-index:1;
+  background:linear-gradient(
+    180deg,
+    rgba(8,7,7,0) 0%,
+    rgba(8,7,7,.14) 18%,
+    rgba(8,7,7,.48) 52%,
+    rgba(8,7,7,.82) 100%
+  );
+}
+
+#etnika-studio-features .b05-stage-top,
+#etnika-studio-features .b05-stage-bottom{
+  z-index:2;
+}
+
+#etnika-studio-features .b05-stage-bottom{
+  align-items:end;
+  gap:20px;
+}
+
+#etnika-studio-features .b05-caption{
+  max-width:650px;
+  padding:0;
+  background:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+}
+
+
+#etnika-studio-features .b05-caption-title{
+  color:#fff;
+  text-shadow:0 1px 12px rgba(0,0,0,.28);
+}
+
+#etnika-studio-features .b05-caption-text{
+  color:rgba(255,255,255,.94);
+  text-shadow:0 1px 10px rgba(0,0,0,.25);
+}
+
+@media (max-height:950px) and (min-width:1101px){
+  #etnika-studio-features .b05-stage::after{
+    height:50%;
+  }
+}
+</style>
+
+<style>
+/* Airier left column */
+#etnika-studio-features .b05-copy{
+  gap:clamp(18px,2.2vh,30px);
+}
+
+#etnika-studio-features .b05-title{
+  margin:0;
+  line-height:.86;
+}
+
+#etnika-studio-features .b05-intro{
+  max-width:620px;
+  font-size:clamp(18px,1.04vw,20px);
+  line-height:1.6;
+  margin-top:2px;
+}
+
+#etnika-studio-features .b05-meta{
+  margin-top:4px;
+  gap:0;
+}
+
+#etnika-studio-features .b05-meta-item{
+  min-height:106px;
+  padding:18px 18px 14px;
+}
+
+#etnika-studio-features .b05-meta-num{
+  font-size:clamp(30px,1.9vw,40px);
+  line-height:.95;
+}
+
+#etnika-studio-features .b05-meta-label{
+  margin-top:10px;
+  font-size:12px;
+  line-height:1.45;
+  letter-spacing:.12em;
+}
+
+#etnika-studio-features .b05-list{
+  margin-top:2px;
+}
+
+@media (max-height:950px) and (min-width:1101px){
+  #etnika-studio-features .b05-copy{
+    gap:16px;
+  }
+
+  #etnika-studio-features .b05-intro{
+    font-size:17px;
+    line-height:1.52;
+  }
+
+  #etnika-studio-features .b05-meta-item{
+    min-height:92px;
+    padding:14px 14px 12px;
+  }
+
+  #etnika-studio-features .b05-meta-num{
+    font-size:32px;
+  }
+
+  #etnika-studio-features .b05-meta-label{
+    margin-top:8px;
+    font-size:11px;
+  }
+}
+
+@media (max-width:700px){
+  #etnika-studio-features .b05-copy{
+    gap:18px;
+  }
+
+  #etnika-studio-features .b05-intro{
+    font-size:17px;
+    line-height:1.55;
+  }
+
+  #etnika-studio-features .b05-meta-item{
+    min-height:86px;
+  }
+
+  #etnika-studio-features .b05-meta-label{
+    font-size:11px;
+  }
+}
+</style>
+
+<style>
+/* Keep the photo visible on tablet/narrow desktop instead of pushing it below */
+@media (min-width:701px) and (max-width:1100px){
+  #etnika-studio-features{
+    height:auto;
+    min-height:100svh;
+    max-height:none;
+    overflow:visible;
+  }
+
+  #etnika-studio-features .b05-shell{
+    height:auto;
+    min-height:100svh;
+    padding-top:40px;
+    padding-bottom:42px;
+  }
+
+  #etnika-studio-features .b05-main{
+    display:grid;
+    grid-template-columns:minmax(300px,.72fr) minmax(0,1.28fr);
+    gap:24px;
+    align-items:stretch;
+  }
+
+  #etnika-studio-features .b05-stage{
+    min-height:720px;
+    height:auto;
+  }
+
+  #etnika-studio-features .b05-title{
+    font-size:clamp(44px,6.2vw,62px);
+  }
+
+  #etnika-studio-features .b05-intro{
+    font-size:16px;
+    line-height:1.5;
+  }
+
+  #etnika-studio-features .b05-meta{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  #etnika-studio-features .b05-meta-item{
+    min-height:82px;
+    padding:12px 10px;
+  }
+
+  #etnika-studio-features .b05-meta-num{
+    font-size:28px;
+  }
+
+  #etnika-studio-features .b05-meta-label{
+    font-size:9px;
+  }
+
+  #etnika-studio-features .b05-item{
+    min-height:50px;
+    padding:8px 10px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:21px;
+  }
+}
+</style>
+
+<style>
+/* Make the advantage names more prominent */
+#etnika-studio-features .b05-item{
+  min-height:66px;
+  padding:12px 14px;
+}
+
+#etnika-studio-features .b05-item-title{
+  font-size:clamp(27px,1.65vw,34px);
+  line-height:1;
+}
+
+#etnika-studio-features .b05-item-index{
+  font-size:13px;
+}
+
+@media (max-height:950px) and (min-width:1101px){
+  #etnika-studio-features .b05-item{
+    min-height:60px;
+    padding:10px 12px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:26px;
+  }
+}
+
+@media (min-width:701px) and (max-width:1100px){
+  #etnika-studio-features .b05-item{
+    min-height:56px;
+    padding:10px 11px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:24px;
+  }
+}
+
+@media (max-width:700px){
+  #etnika-studio-features .b05-item{
+    min-height:62px;
+    padding:10px 12px;
+  }
+
+  #etnika-studio-features .b05-item-title{
+    font-size:24px;
+  }
+}
+</style>
+

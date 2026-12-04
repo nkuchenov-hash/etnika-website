@@ -1,0 +1,123 @@
+<!-- ETNIKA 09 · О тарифах · source 26d0d5663340ad495aa8563401e8f44d7a7a9590 -->
+<section id="etnika-faq-tariffs" aria-label="Частые вопросы о тарифах">
+  <div class="faq-shell">
+
+    <div class="faq-top etnika-editorial-top">
+      <div>ЭТНИКА</div>
+      <div class="faq-topline"></div>
+      <div class="faq-accent">FAQ / тарифы</div>
+      <div class="faq-divider"></div>
+      <div class="faq-context">Перед бронированием</div>
+      <div class="faq-topline faq-line-extra"></div>
+    </div>
+
+    <div class="faq-main">
+      <div class="faq-intro">
+        <h2 class="faq-title etnika-section-heading">
+          <span>О</span>
+          <span class="red">тарифах</span>
+        </h2>
+        <div class="faq-mark"></div>
+        <div class="faq-side-note">Частые вопросы о тарифах и условиях съёмки</div>
+      </div>
+
+      <div class="faq-list">
+
+        <article class="faq-item is-open">
+          <button class="faq-question" type="button" aria-expanded="true">
+            <span>Какой тариф выбрать?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Экспресс 30 минут подойдёт для быстрой индивидуальной съёмки или обновления фото. Стандарт 60 минут — оптимальный формат для пары, семьи или съёмки с друзьями. Премиум 100 минут лучше выбрать, если хочется спокойно сменить несколько образов и получить больше разнообразных кадров.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Сколько человек может участвовать в съёмке?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>В тарифе «Экспресс» могут участвовать до 2 человек, в «Стандарте» — до 4 человек, в «Премиуме» — до 6 человек. Большее количество гостей можно согласовать с администратором.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Что входит в стоимость?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>В стоимость входят съёмка в студии, профессиональный свет, базовый фон, цветокоррекция и готовые фотографии онлайн. В зависимости от тарифа доступны реквизит, гримёрная зона, чай, кофе, вода, сладости и онлайн-альбом.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Можно ли сменить образ во время съёмки?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Да. На более длительных тарифах удобнее подготовить несколько образов, переодеться и получить более разнообразные фотографии.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Можно ли получить исходники?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Да, исходники можно получить дополнительно по запросу.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+<script>window.etnikaTildaMount("etnika-faq-tariffs");</script>
+
+
+<script>
+(function(){
+  var block = document.getElementById('etnika-faq-tariffs');
+  if(!block) return;
+
+  var items = Array.prototype.slice.call(block.querySelectorAll('.faq-item'));
+
+  function setOpen(item, open){
+    item.classList.toggle('is-open', open);
+    var button = item.querySelector('.faq-question');
+    if(button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  items.forEach(function(item){
+    var button = item.querySelector('.faq-question');
+    if(!button) return;
+
+    button.addEventListener('click', function(){
+      var willOpen = !item.classList.contains('is-open');
+
+      items.forEach(function(other){
+        if(other !== item) setOpen(other, false);
+      });
+
+      setOpen(item, willOpen);
+    });
+  });
+})();
+</script>
+
+

@@ -1,0 +1,70 @@
+<!-- ETNIKA 02 · Первый экран · source 26d0d5663340ad495aa8563401e8f44d7a7a9590 -->
+<section id="etnika-hero" class="etnika-carousel is-red" aria-label="ЭТНИКА — студия автопортрета" data-static="true">
+<div class="ec-slidebox" aria-hidden="true">
+  <div class="ec-slide ec-slide--red is-current" data-tone="dark" data-name="Красный бумажный фон — новая съёмка"><picture><source media="(max-width:760px)" srcset="https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/hero-paper-mobile.jpg"><img class="ec-photo" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/hero-paper-wide.jpg" width="2752" height="1536" alt="" decoding="async" fetchpriority="high"></picture></div>
+</div>
+<div class="ec-shell">
+  <header class="ec-top"><div class="ec-award" aria-label="Хорошее место 2026"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 45" aria-hidden="true"><path d="M18 43S33 28 33 16.5A15 15 0 1 0 3 16.5C3 28 18 43 18 43Z" fill="none" stroke="#d21b27" stroke-width="2.3"/><circle cx="18" cy="16" r="5.5" fill="none" stroke="#d21b27" stroke-width="2"/></svg><span>Хорошее<br>место 2026</span></div></header>
+  <div class="ec-content"><div class="ec-lockup"><h1 class="ec-brand">ЭТНИКА</h1><img class="ec-love" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/love-heart-reference.png" alt="это по любви" width="174" height="190"></div><h2 class="ec-heading">Профессиональные снимки<br>без фотографа</h2><div class="ec-actions"><a class="ec-book ec-book--primary" href="https://n1268189.yclients.com/" target="_blank" rel="noopener noreferrer"><span>Выбрать время</span><span class="ec-arrow" aria-hidden="true">→</span></a><a class="ec-book ec-book--secondary" href="#etnika-process-interactive"><span>Как это работает</span><span class="ec-arrow" aria-hidden="true">↓</span></a></div></div>
+  <div class="ec-bottom"><div>Ленинская Слобода, 26А<br>Автозаводская · Москва</div><div class="ec-controls" role="group" aria-label="Выбор фотографии"><button class="ec-dot" type="button" aria-label="Показать: красный бумажный фон" aria-current="true" data-slide="0"></button><button class="ec-dot" type="button" aria-label="Показать: девушка с красной тканью" aria-current="false" data-slide="1"></button><button class="ec-dot" type="button" aria-label="Показать: чёрно-белый портрет" aria-current="false" data-slide="2"></button><button class="ec-dot" type="button" aria-label="Показать: оригинальный светлый фон" aria-current="false" data-slide="3"></button></div><div>10:00–22:00<br>7 дней в неделю</div></div>
+</div>
+<p class="ec-screenreader" role="status" aria-live="polite" id="etnika-slide-status">Красный бумажный фон.</p>
+</section>
+<script>window.etnikaTildaMount("etnika-hero");</script>
+
+
+
+<script>
+(function(){
+  var hero = document.getElementById('etnika-hero');
+  if(!hero || hero.dataset.ready === 'true') return;
+  hero.dataset.ready = 'true';
+
+  var video = hero.querySelector('.hero-video');
+  if(!video) return;
+
+  video.muted = true;
+  video.playsInline = true;
+
+  var heroVisible = true;
+  var reducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function syncVideoPlayback(){
+    if(reducedMotion || document.hidden || !heroVisible){
+      if(!video.paused) video.pause();
+      return;
+    }
+
+    if(video.paused){
+      video.play().catch(function(){});
+    }
+  }
+
+  if('IntersectionObserver' in window){
+    var observer = new IntersectionObserver(function(entries){
+      heroVisible = entries[0] ? entries[0].isIntersecting : true;
+      syncVideoPlayback();
+    }, {
+      root:null,
+      threshold:0.08
+    });
+
+    observer.observe(hero);
+  }
+
+  document.addEventListener('visibilitychange', syncVideoPlayback);
+
+  if(reducedMotion){
+    video.pause();
+    video.removeAttribute('autoplay');
+  } else {
+    syncVideoPlayback();
+  }
+})();
+</script>
+
+
+<!-- ETNIKA · Block 02 · editorial split / final composition -->
+
+
