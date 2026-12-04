@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261203-tariffs-balanced-v22">
+<meta name="etnika-build" content="20261204-special-sets-v1">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -16313,7 +16313,7 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 <script id="etnika-tariffs-v24-init">
 (()=>{const host=document.getElementById('etnika-tariff-host'),root=host.attachShadow({mode:'open'});root.append(document.getElementById('etnika-tariff-template').content.cloneNode(true));
 
-(()=>{let format='base',bg='Белый',mins='45',day='weekday',selectedSet=0;const prices={white:{weekday:{45:5000,90:9000},weekend:{45:6000,90:11000}},color:{weekday:{45:6000,90:11000},weekend:{45:7000,90:12000}}};const sets=[{"name":"ЭТНИКА portfolio","mins":30,"weekday":3500,"weekend":4200,"people":"до 1 человека","features":"\u003cli>белый фон\u003c/li>\u003cli>безлимитное число кадров\u003c/li>\u003cli>цветные или ч/б фото на выбор\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>цветокоррекция nude\u003c/li>\u003cli>ретушь трёх фотографий ИИ\u003c/li>\u003cli>гайд c модельными/актерскими позами\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки.\u003c/li>","short":"Portfolio","caption":"Модельное и актёрское портфолио","highlights":["Белый фон","Цветокоррекция nude","ИИ-ретушь 3 фотографий","Гайд с модельными и актёрскими позами"]},{"name":"ЭТНИКА business portrait","mins":30,"weekday":3800,"weekend":4500,"people":"до 1 человека","features":"\u003cli>белый фон\u003c/li>\u003cli>безлимитное число кадров\u003c/li>\u003cli>цветные или ч/б фото на выбор\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>цветокоррекция boss\u003c/li>\u003cli>ретушь трёх фотографий ИИ\u003c/li>\u003cli>белая/голубая рубашка/пиджак\u003c/li>\u003cli>гайд с деловыми позами\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки\u003c/li>","short":"Business Portrait","caption":"Деловой портрет","highlights":["Белый фон","Деловой гардероб","Цветокоррекция boss","ИИ-ретушь 3 фотографий"]},{"name":"ЭТНИКА editorial №1","mins":60,"weekday":6500,"weekend":7500,"people":"до 2 человек","features":"\u003cli>безлимитное число кадров\u003c/li>\u003cli>белый и один цветной фон на выбор (красный/черный/бежевый)\u003c/li>\u003cli>цветные или ч/б фото на выбор\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>cхема света на выбор\u003c/li>\u003cli>выбор цветокоррекции (nude/boss/insta)\u003c/li>\u003cli>ретушь десяти фотографий ИИ\u003c/li>\u003cli>аренда гардероба: вечернее платье/casual/деловой образ (два образа)\u003c/li>\u003cli>гайд по фотопозированию\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки\u003c/li>","short":"Editorial №1","caption":"Два образа и два фона","highlights":["Белый и один цветной фон","2 образа из гардероба","Цветокоррекция на выбор","ИИ-ретушь 10 фотографий"]},{"name":"ЭТНИКА privilege","mins":90,"weekday":11000,"weekend":14000,"people":"до 4 человек","features":"\u003cli>безлимитное число кадров\u003c/li>\u003cli>белый и два цветных фона на выбор (красный/черный/бежевый)\u003c/li>\u003cli>цветные и ч/б фото\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>две cхемы света на выбор\u003c/li>\u003cli>две цветокоррекции на выбор (nude/boss/insta/chic)\u003c/li>\u003cli>три цветовые схемы (diva, noir, violet)\u003c/li>\u003cli>ретушь пятнадцати фотографий ИИ\u003c/li>\u003cli>аренда гардероба: вечернее платье/casual/деловой образ (три образа)\u003c/li>\u003cli>premium-реквизит\u003c/li>\u003cli>гайд по фотопозированию\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки\u003c/li>","short":"Privilege","caption":"Расширенная творческая съёмка","highlights":["Белый и два цветных фона","3 образа из гардероба","2 схемы света и 3 цветовые схемы","ИИ-ретушь 15 фотографий"]},{"name":"Content Day (для блогов)","mins":120,"weekday":15000,"weekend":18000,"people":"до 4 человек","features":"\u003cli>безлимитное число кадров\u003c/li>\u003cli>белый и два цветных фона на выбор (красный/черный/бежевый)\u003c/li>\u003cli>цветные и ч/б фото\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>две cхемы света на выбор\u003c/li>\u003cli>три цветовые схемы (diva, noir, violet)\u003c/li>\u003cli>четыре цветокоррекции включены (nude/boss/insta/chic)\u003c/li>\u003cli>ретушь пятнадцати фотографий ИИ\u003c/li>\u003cli>аренда гардероба: вечернее платье/casual/деловой образ (четыре образа)\u003c/li>\u003cli>premium-реквизит\u003c/li>\u003cli>гайд по фотопозированию\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки\u003c/li>","short":"Content Day","caption":"Контент для соцсетей","highlights":["Белый и два цветных фона","4 образа из гардероба","4 цветокоррекции","ИИ-ретушь 15 фотографий"]},{"name":"Party Day","mins":120,"weekday":18000,"weekend":20000,"people":"до 8 человек","features":"\u003cli>праздничное оформление студии\u003c/li>\u003cli>сюрприз, подарок\u003c/li>\u003cli>праздничный реквизит\u003c/li>\u003cli>лаунж-зона для компании\u003c/li>\u003cli>возможность принести с собой закуску и напитки (по согласованию со студией)\u003c/li>\u003cli>безлимитное число кадров\u003c/li>\u003cli>белый фон\u003c/li>\u003cli>цветные или ч/б фото\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>две cхемы света на выбор\u003c/li>\u003cli>три цветовые схемы (diva, noir, violet)\u003c/li>\u003cli>четыре цветокоррекции включены (nude/boss/insta/chic)\u003c/li>\u003cli>ретушь двадцати фотографий ИИ\u003c/li>\u003cli>гайд по фотопозированию\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки\u003c/li>","short":"Party Day","caption":"Съёмка и праздник","highlights":["Праздничное оформление и реквизит","Лаунж-зона для компании","Сюрприз и подарок","ИИ-ретушь 20 фотографий"]},{"name":"Marketplace snap","mins":120,"weekday":15000,"weekend":18000,"people":"до 4 человек","features":"\u003cli>безлимитное число кадров\u003c/li>\u003cli>белый фон\u003c/li>\u003cli>цветные фото\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>две cхемы света\u003c/li>\u003cli>две цветокоррекции (nude, catalogue)\u003c/li>\u003cli>ретушь тридцати фотографий ИИ\u003c/li>\u003cli>помощь фотографа на съемочной площадке\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки.\u003c/li>","short":"Marketplace Snap","caption":"Съёмка для маркетплейсов","highlights":["Белый фон","Помощь фотографа на площадке","2 схемы света и 2 цветокоррекции","ИИ-ретушь 30 фотографий"]}];const money=x=>new Intl.NumberFormat('ru-RU').format(x)+' ₽';const buttons=s=>Array.from(root.querySelectorAll(s));const el=id=>root.getElementById(id);const current=()=>prices[bg==='Белый'?'white':'color'][day];const dayLabel=()=>day==='weekday'?'будни':'выходные';const capacity=()=>mins==='45'?'до 4 человек':'до 6 человек';
+(()=>{let format='base',bg='Белый',mins='45',day='weekday',selectedSet=0;const prices={white:{weekday:{45:5000,90:9000},weekend:{45:6000,90:11000}},color:{weekday:{45:6000,90:11000},weekend:{45:7000,90:12000}}};const sets=[{"name":"ЭТНИКА portfolio","mins":30,"weekday":3500,"weekend":4200,"people":"до 1 человека","features":"\u003cli>белый фон\u003c/li>\u003cli>безлимитное число кадров\u003c/li>\u003cli>цветные или ч/б фото на выбор\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>цветокоррекция nude\u003c/li>\u003cli>ретушь трёх фотографий ИИ\u003c/li>\u003cli>гайд c модельными/актерскими позами\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки.\u003c/li>","short":"Portfolio","caption":"Модельное и актёрское портфолио","highlights":["Белый фон","Цветокоррекция nude","ИИ-ретушь 3 фотографий","Гайд с модельными и актёрскими позами"]},{"name":"ЭТНИКА business portrait","mins":30,"weekday":3800,"weekend":4500,"people":"до 1 человека","features":"\u003cli>белый фон\u003c/li>\u003cli>безлимитное число кадров\u003c/li>\u003cli>цветные или ч/б фото на выбор\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>цветокоррекция boss\u003c/li>\u003cli>ретушь трёх фотографий ИИ\u003c/li>\u003cli>белая/голубая рубашка/пиджак\u003c/li>\u003cli>гайд с деловыми позами\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки\u003c/li>","short":"Business Portrait","caption":"Деловой портрет","highlights":["Белый фон","Деловой гардероб","Цветокоррекция boss","ИИ-ретушь 3 фотографий"]},{"name":"ЭТНИКА editorial №1","mins":60,"weekday":6500,"weekend":7500,"people":"до 2 человек","features":"\u003cli>безлимитное число кадров\u003c/li>\u003cli>белый и один цветной фон на выбор (красный/черный/бежевый)\u003c/li>\u003cli>цветные или ч/б фото на выбор\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>cхема света на выбор\u003c/li>\u003cli>выбор цветокоррекции (nude/boss/insta)\u003c/li>\u003cli>ретушь десяти фотографий ИИ\u003c/li>\u003cli>аренда гардероба: вечернее платье/casual/деловой образ (два образа)\u003c/li>\u003cli>гайд по фотопозированию\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки\u003c/li>","short":"Editorial №1","caption":"Два образа и два фона","highlights":["Белый и один цветной фон","2 образа из гардероба","Цветокоррекция на выбор","ИИ-ретушь 10 фотографий"]},{"name":"ЭТНИКА privilege","mins":90,"weekday":11000,"weekend":14000,"people":"до 4 человек","features":"\u003cli>безлимитное число кадров\u003c/li>\u003cli>белый и два цветных фона на выбор (красный/черный/бежевый)\u003c/li>\u003cli>цветные и ч/б фото\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>две cхемы света на выбор\u003c/li>\u003cli>две цветокоррекции на выбор (nude/boss/insta/chic)\u003c/li>\u003cli>три цветовые схемы (diva, noir, violet)\u003c/li>\u003cli>ретушь пятнадцати фотографий ИИ\u003c/li>\u003cli>аренда гардероба: вечернее платье/casual/деловой образ (три образа)\u003c/li>\u003cli>premium-реквизит\u003c/li>\u003cli>гайд по фотопозированию\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки\u003c/li>","short":"Privilege","caption":"Расширенная творческая съёмка","highlights":["Белый и два цветных фона","3 образа из гардероба","2 схемы света и 3 цветовые схемы","ИИ-ретушь 15 фотографий"]},{"name":"Content Day (для блогов)","mins":120,"weekday":15000,"weekend":18000,"people":"до 4 человек","features":"\u003cli>безлимитное число кадров\u003c/li>\u003cli>белый и два цветных фона на выбор (красный/черный/бежевый)\u003c/li>\u003cli>цветные и ч/б фото\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>две cхемы света на выбор\u003c/li>\u003cli>три цветовые схемы (diva, noir, violet)\u003c/li>\u003cli>четыре цветокоррекции включены (nude/boss/insta/chic)\u003c/li>\u003cli>ретушь пятнадцати фотографий ИИ\u003c/li>\u003cli>аренда гардероба: вечернее платье/casual/деловой образ (четыре образа)\u003c/li>\u003cli>premium-реквизит\u003c/li>\u003cli>гайд по фотопозированию\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки\u003c/li>","short":"Content Day","caption":"Контент для соцсетей","highlights":["Белый и два цветных фона","4 образа из гардероба","4 цветокоррекции","ИИ-ретушь 15 фотографий"]},{"name":"Party Day","mins":120,"weekday":18000,"weekend":20000,"people":"до 8 человек","features":"\u003cli>праздничное оформление студии\u003c/li>\u003cli>сюрприз, подарок\u003c/li>\u003cli>праздничный реквизит\u003c/li>\u003cli>лаунж-зона для компании\u003c/li>\u003cli>возможность принести с собой закуску и напитки (по согласованию со студией)\u003c/li>\u003cli>безлимитное число кадров\u003c/li>\u003cli>белый фон\u003c/li>\u003cli>цветные или ч/б фото\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>две cхемы света на выбор\u003c/li>\u003cli>три цветовые схемы (diva, noir, violet)\u003c/li>\u003cli>четыре цветокоррекции включены (nude/boss/insta/chic)\u003c/li>\u003cli>ретушь двадцати фотографий ИИ\u003c/li>\u003cli>гайд по фотопозированию\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки\u003c/li>","short":"Party Day","caption":"Съёмка и праздник","highlights":["Праздничное оформление и реквизит","Лаунж-зона для компании","Сюрприз и подарок","ИИ-ретушь 20 фотографий"]},{"name":"Marketplace snap","mins":120,"weekday":15000,"weekend":18000,"people":"до 4 человек","features":"\u003cli>безлимитное число кадров\u003c/li>\u003cli>белый фон\u003c/li>\u003cli>цветные фото\u003c/li>\u003cli>портретные и в полный рост фото\u003c/li>\u003cli>две cхемы света\u003c/li>\u003cli>две цветокоррекции (nude, catalogue)\u003c/li>\u003cli>ретушь тридцати фотографий ИИ\u003c/li>\u003cli>помощь фотографа на съемочной площадке\u003c/li>\u003cli>готовые фото течение 24 часов после съёмки.\u003c/li>","short":"Marketplace Snap","caption":"Съёмка для маркетплейсов","highlights":["Белый фон","Помощь фотографа на площадке","2 схемы света и 2 цветокоррекции","ИИ-ретушь 30 фотографий"]}];host.etnikaSpecialSets=sets;const money=x=>new Intl.NumberFormat('ru-RU').format(x)+' ₽';const buttons=s=>Array.from(root.querySelectorAll(s));const el=id=>root.getElementById(id);const current=()=>prices[bg==='Белый'?'white':'color'][day];const dayLabel=()=>day==='weekday'?'будни':'выходные';const capacity=()=>mins==='45'?'до 4 человек':'до 6 человек';
 function render(){buttons('[data-format]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.format===format)));el('base-panel').hidden=format!=='base';el('set-panel').hidden=format!=='set';buttons('[data-bg]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bg===bg)));buttons('[data-day]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.day===day)));buttons('[data-min]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.min===mins));b.querySelector('.price').textContent=money(current()[b.dataset.min])});el('selected-bg').textContent=(day==='weekday'?'Будний день':'Выходной день')+' · '+bg.toLowerCase()+' фон';el('duration-ideas').textContent=mins==='45'?'индивидуального портрета, съёмки вдвоём или короткой семейной фотосессии.':'съёмки нескольких образов, семейной фотосессии или съёмки компанией.';el('selected-bg-meta').textContent=mins+' минут · '+capacity();el('total').textContent=money(current()[mins]);buttons('[data-set-price]').forEach(b=>b.textContent=money(sets[Number(b.dataset.setPrice)][day]));buttons('[data-set-choice]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.setChoice)===selectedSet)));const x=sets[selectedSet];el('set-title').textContent=x.short;el('set-caption').textContent=x.caption;el('set-mins').textContent=x.mins;el('set-people').textContent='до '+x.people.match(/\d+/)[0];el('set-people-unit').textContent=x.people.includes('человека')?'человека':'человек';el('set-total').textContent=money(x[day]);el('set-highlights').replaceChildren(...x.highlights.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));el('set-features').innerHTML=x.features;}
 
 buttons('[data-format]').forEach(b=>b.addEventListener('click',()=>{format=b.dataset.format;render()}));buttons('[data-bg]').forEach(b=>b.addEventListener('click',()=>{bg=b.dataset.bg;render()}));buttons('[data-day]').forEach(b=>b.addEventListener('click',()=>{day=b.dataset.day;render()}));buttons('[data-min]').forEach(b=>b.addEventListener('click',()=>{mins=b.dataset.min;render()}));buttons('[data-set-choice]').forEach(b=>b.addEventListener('click',()=>{selectedSet=Number(b.dataset.setChoice);root.querySelector('#set-panel .set-full').open=false;render()}));render()})();
@@ -16333,6 +16333,134 @@ host.dataset.initialized='true';})();
 
 
 
+
+
+<!-- ETNIKA · Special sets · separate editorial block, 04 Dec 2026 -->
+<style id="etnika-special-sets-style">
+#etnika-review-flow > #etnika-special-sets{
+ --red:#981018;--ss-line:rgba(10,10,10,.16);
+ box-sizing:border-box;background:#f3f0eb;color:#141414;
+ padding:var(--etnika-photo-section-y,44px) var(--et-u-edge,6vw);
+ min-height:calc(100svh - var(--etnika-nav-height,60px));
+ display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3svh,36px);
+ font-family:var(--etnika-font-ui,'Geologica',Arial,sans-serif);
+}
+#etnika-special-sets *,#etnika-special-sets *::before,#etnika-special-sets *::after{box-sizing:border-box}
+#etnika-special-sets .ss-top{
+ display:grid;grid-template-columns:auto minmax(80px,1fr) auto 1px auto minmax(80px,1fr);
+ align-items:center;gap:var(--etnika-overline-gap,16px);
+ font-family:var(--etnika-font-ui);font-size:var(--etnika-overline-size);
+ font-weight:var(--etnika-overline-weight,200);line-height:1.2;letter-spacing:var(--etnika-overline-letter-spacing,.13em);
+ text-transform:uppercase;white-space:nowrap;
+}
+#etnika-special-sets .ss-top i{height:1px;background:var(--ss-line)}
+#etnika-special-sets .ss-top i:nth-child(4){width:1px;height:28px}
+#etnika-special-sets .ss-top span:nth-child(3){color:var(--red)}
+#etnika-special-sets .ss-layout{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:clamp(28px,5vw,100px);align-items:center;flex:1;min-width:0}
+#etnika-special-sets .ss-copy{min-width:0;display:grid;gap:clamp(12px,1.8svh,24px);align-content:center}
+#etnika-special-sets .ss-title{font:400 var(--etnika-section-title)/.91 var(--etnika-font-display);letter-spacing:-.04em;margin:0;overflow-wrap:normal}
+#etnika-special-sets .ss-caption,#etnika-special-sets .ss-features,#etnika-special-sets .ss-meta,#etnika-special-sets .ss-prices,#etnika-special-sets .ss-controls,#etnika-special-sets .ss-book{
+ font-family:var(--etnika-body-font,'Geologica',Arial,sans-serif);
+ font-size:var(--etnika-body-size,18px);font-weight:100;line-height:1.55;letter-spacing:-.006em;
+}
+#etnika-special-sets .ss-caption{margin:0;color:var(--red)}
+#etnika-special-sets .ss-features{margin:0;list-style:none;padding:0;display:grid;gap:5px}
+#etnika-special-sets .ss-features li{display:flex;gap:12px}
+#etnika-special-sets .ss-features li::before{content:'—';color:var(--red);flex:none}
+#etnika-special-sets .ss-meta{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ss-line);padding-top:14px}
+#etnika-special-sets .ss-prices{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ss-line);border-bottom:1px solid var(--ss-line)}
+#etnika-special-sets .ss-price{padding:10px 0;display:grid;gap:1px}
+#etnika-special-sets .ss-price+ .ss-price{padding-left:20px;border-left:1px solid var(--ss-line)}
+#etnika-special-sets .ss-price strong{font:400 clamp(29px,3vw,48px)/1.1 var(--etnika-font-display);white-space:nowrap}
+#etnika-special-sets .ss-book{display:flex;align-items:center;justify-content:space-between;background:var(--red);color:#fff;text-decoration:none;padding:13px 20px;font-weight:400;min-height:48px}
+#etnika-special-sets .ss-book:hover{background:#761017}
+#etnika-special-sets .ss-gallery{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;align-items:center}
+#etnika-special-sets .ss-stack{display:block;position:relative;isolation:isolate;width:100%;height:clamp(380px,61svh,780px);border:0;background:transparent;padding:0;cursor:pointer;touch-action:pan-y}
+#etnika-special-sets .ss-print{position:absolute;top:3%;height:94%;width:61%;object-fit:contain;object-position:center;background:#faf9f7;border:5px solid #fff;box-shadow:0 10px 22px #0002;transition:transform .35s ease}
+#etnika-special-sets .ss-print:nth-child(1){left:30%;transform:rotate(8deg) scale(.91);z-index:1}
+#etnika-special-sets .ss-print:nth-child(2){left:19%;transform:rotate(3deg) scale(.96);z-index:2}
+#etnika-special-sets .ss-print:nth-child(3){left:6%;transform:rotate(-3deg);z-index:3}
+#etnika-special-sets .ss-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#etnika-special-sets .ss-controls button{font:inherit;font-weight:400;display:grid;place-items:center;min-height:44px;min-width:48px;background:none;border:1px solid var(--ss-line);color:#141414;cursor:pointer}
+#etnika-special-sets .ss-controls button:hover{border-color:var(--red);color:var(--red)}
+#etnika-special-sets :is(button,a):focus-visible{outline:2px solid var(--red);outline-offset:4px}
+#etnika-special-sets .ss-count{font-variant-numeric:tabular-nums}
+#etnika-special-sets .ss-photo-hint{margin:0;text-align:center}
+@media(max-width:1100px){
+ #etnika-special-sets .ss-top{grid-template-columns:auto minmax(0,1fr) auto}
+ #etnika-special-sets .ss-top>:nth-child(n+4){display:none}
+}
+@media(max-width:760px){
+ #etnika-review-flow > #etnika-special-sets{padding:32px var(--et-u-edge,20px);gap:22px}
+ #etnika-special-sets .ss-layout{grid-template-columns:1fr;gap:20px}
+ #etnika-special-sets .ss-gallery{grid-row:1}
+ #etnika-special-sets .ss-stack{height:clamp(260px,43svh,440px)}
+ #etnika-special-sets .ss-title{font-size:var(--etnika-section-title);line-height:.95}
+ #etnika-special-sets .ss-copy{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){#etnika-special-sets .ss-print{transition:none}}
+</style>
+<section id="etnika-special-sets" aria-label="Специальные сеты">
+ <div class="ss-top etnika-editorial-top"><span>ЭТНИКА</span><i></i><span>Специальные сеты</span><i></i><span>Для особых задач</span><i></i></div>
+ <div class="ss-layout">
+  <div class="ss-copy" aria-live="polite">
+   <h2 class="ss-title">Portfolio</h2>
+   <p class="ss-caption">Модельное и актёрское портфолио</p>
+   <ul class="ss-features"><li>Белый фон</li><li>Цветокоррекция nude</li><li>ИИ-ретушь 3 фотографий</li><li>Гайд с модельными и актёрскими позами</li></ul>
+   <div class="ss-meta"><span class="ss-time">30 минут</span><span class="ss-people">до 1 человека</span></div>
+   <div class="ss-prices"><div class="ss-price"><span>Будни</span><strong class="ss-weekday">3 500 ₽</strong></div><div class="ss-price"><span>Выходные</span><strong class="ss-weekend">4 200 ₽</strong></div></div>
+   <a class="ss-book" href="#etnika-prices-clear">Выбрать этот сет <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="ss-gallery" role="group" aria-label="Примеры образов и переключение сетов">
+   <button class="ss-stack" type="button" aria-label="Следующая фотография в подборке">
+    <img class="ss-print" src="assets/extra/tariff-white-approved.webp" alt="Пример образа в полный рост" loading="lazy" decoding="async">
+    <img class="ss-print" src="assets/curated/look-editorial-alt.jpg" alt="Пример портретного кадра" loading="lazy" decoding="async">
+    <img class="ss-print" src="assets/portfolio/goals-20261127/portfolio.jpg" alt="Пример модельного портфолио" loading="lazy" decoding="async">
+   </button>
+   <div class="ss-controls"><button type="button" class="ss-prev" aria-label="Предыдущий сет">←</button><span class="ss-count" aria-live="polite">01 / 07</span><button type="button" class="ss-next" aria-label="Следующий сет">→</button></div>
+  </div>
+ </div>
+</section>
+<script id="etnika-special-sets-init">
+(function(){
+ const section=document.getElementById('etnika-special-sets'),host=document.getElementById('etnika-tariff-host');
+ if(!section||!host||!Array.isArray(host.etnikaSpecialSets))return;
+ const sets=host.etnikaSpecialSets;
+ const p='assets/portfolio/goals-20261127/',q='assets/portfolio/goals-20261201/',e='assets/extra/',c='assets/curated/';
+ const photos=[
+ [p+'portfolio.jpg',c+'look-editorial-alt.jpg',e+'tariff-white-approved.webp'],
+ [q+'business.jpg',c+'look-editorial-alt.jpg',p+'portfolio.jpg'],
+ [p+'art.jpg',e+'tariff-white-approved.webp',q+'individual.jpg'],
+ [e+'tariff-white-approved.webp',p+'art.jpg',c+'look-editorial-alt.jpg'],
+ [q+'blog.jpg',q+'business.jpg',c+'look-editorial-alt.jpg'],
+ [p+'birthday.jpg',p+'friends.jpg',q+'date.jpg'],
+ [q+'marketplace.jpg',q+'business.jpg',e+'tariff-white-approved.webp']
+ ];
+ let selected=0,photo=0;
+ const find=x=>section.querySelector(x),prints=Array.from(section.querySelectorAll('.ss-print'));
+ const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+ const pad=n=>String(n).padStart(2,'0');
+ function renderPhotos(){
+  const group=photos[selected];
+  prints.forEach((img,i)=>{const src=group[(photo+2-i)%group.length];if(img.getAttribute('src')!==src)img.src=src;img.alt='Пример съёмки — '+sets[selected].short+', кадр '+(1+(photo+2-i)%group.length)});
+ }
+ function render(){
+  const x=sets[selected];find('.ss-title').textContent=x.short;find('.ss-caption').textContent=x.caption;
+  find('.ss-features').replaceChildren(...x.highlights.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+  find('.ss-time').textContent=x.mins+' минут';find('.ss-people').textContent=x.people;
+  find('.ss-weekday').textContent=money(x.weekday);find('.ss-weekend').textContent=money(x.weekend);
+  find('.ss-count').textContent=pad(selected+1)+' / '+pad(sets.length);
+  renderPhotos();
+ }
+ function step(delta){selected=(selected+delta+sets.length)%sets.length;photo=0;render()}
+ find('.ss-prev').addEventListener('click',()=>step(-1));
+ find('.ss-next').addEventListener('click',()=>step(1));
+ find('.ss-stack').addEventListener('click',()=>{photo=(photo+1)%photos[selected].length;renderPhotos()});
+ section.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}});
+ find('.ss-book').addEventListener('click',()=>{const root=host.shadowRoot;if(!root)return;root.querySelector('[data-format="set"]')?.click();root.querySelector('[data-set-choice="'+selected+'"]')?.click()});
+ render();
+})();
+</script>
 
 <section id="etnika-extra" aria-label="Дополнительные детали для съёмки">
   <div class="ee-shell">
@@ -17016,6 +17144,8 @@ host.dataset.initialized='true';})();
  const ids=['etnika-hero','etnika-block-02-final','etnika-space-photo','etnika-stories','etnika-process-interactive','etnika-prices-clear','etnika-extra','etnika-faq-tariffs','etnika-gift','etnika-faq','etnika-reviews','etnika-contacts-source'];
  const flow=document.getElementById('etnika-review-flow');
  for(const id of ids){const item=document.getElementById(id);if(item)flow.appendChild(item);}
+ // Supplemental special-set gallery follows the existing tariff section; core order stays unchanged.
+ const special=document.getElementById('etnika-special-sets');const tariff=document.getElementById('etnika-prices-clear');if(special&&tariff)tariff.after(special);
  // Keep the site-wide footer outside <main>, after the last content block.
  const footer=document.getElementById('etnika-site-footer');
  if(footer&&flow)flow.after(footer);
