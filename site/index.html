@@ -14738,12 +14738,12 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
 ];
   var sectionIndex=0, photoIndex=0;
   function fit(){
-    // Preserve each original image's proportions; no artificial detail zoom.
+    // Fill every gallery frame edge to edge, preserving the original image proportions.
     img.style.setProperty('--spf-img-w','100%');
     img.style.setProperty('--spf-img-h','100%');
     img.style.setProperty('--spf-img-x','0px');
     img.style.setProperty('--spf-img-y','0px');
-    img.style.setProperty('object-fit',sectionIndex===3||sectionIndex===4?'contain':'cover','important');
+    img.style.setProperty('object-fit','cover','important');
     img.style.setProperty('object-position','center','important');
   }
   function render(){
