@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="etnika-certificate-build" content="20261204-v10-hero-studio"><link rel="preconnect" href="https://api-maps.yandex.ru" crossorigin><link rel="dns-prefetch" href="//api-maps.yandex.ru"><meta name="etnika-certificate-source" content="Tilda page 72443527; saved HTML 2026-12-04"><title>Сертификат на фотосессию в подарок в Москве | ЭТНИКА</title><link rel="stylesheet" href="assets/etnika-body-type.css"><link rel="stylesheet" href="assets/etnika-editorial-overline.css"><style id="etnika-header-design-system-20261105">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="etnika-certificate-build" content="20261204-v10-hero-studio"><link rel="preconnect" href="https://api-maps.yandex.ru" crossorigin><link rel="dns-prefetch" href="//api-maps.yandex.ru"><meta name="etnika-certificate-source" content="Tilda page 72443527; saved HTML 2026-12-04"><title>Сертификат на фотосессию в подарок в Москве | ЭТНИКА</title><link rel="stylesheet" href="etnika-map.css?v=20261113-exit3-route"><link rel="stylesheet" href="assets/etnika-body-type.css"><link rel="stylesheet" href="assets/etnika-editorial-overline.css"><style id="etnika-header-design-system-20261105">
 :root{
   --etnika-nav-height:60px;
   --etnika-overline-size:clamp(9px,.62vw,11px);
@@ -1225,24 +1225,18 @@ section[id]{scroll-margin-top:var(--etnika-nav-height);}
 /* Preserve the entire original photograph. Never crop or stretch content
    photographs to force them into a predetermined tile ratio. */
 #price .design-grid img,
-#certificate-plans .plan-photo>img:first-child,
 #certificate-types .type-image img{
   object-fit:contain!important;
   object-position:center center;
 }
 
 
-#certificate-plans .plan-photo{background:transparent}
-#certificate-plans .plan-photo>img:first-child{
-  width:100%;height:clamp(280px,48svh,680px);aspect-ratio:auto;
-}
 #price .design-grid button,#price .design-grid img,#certificate-types .type-image{background:transparent}
 @media(max-width:760px){
   #certificate-gallery .gallery-track button{flex-basis:100%}
-  #certificate-plans .plan-photo>img:first-child{height:auto;max-height:70svh}
   #price .design-grid{grid-template-columns:repeat(3,100%)}
 }
-</style><link rel="stylesheet" href="etnika-map.css?v=20261113-exit3-route"><style id="certificate-shared-home-sections">
+</style><style id="certificate-shared-home-sections">
 #etnika-contacts-source{
   --black:#090909;
   --white:#ffffff;
@@ -3353,4 +3347,9 @@ section[id]{scroll-margin-top:var(--etnika-nav-height);}
 (()=>{const h=document.getElementById('etnika-site-header'),t=h.querySelector('.esh__toggle'),n=h.querySelector('.esh__mobile');function open(v){h.classList.toggle('is-open',v);t.setAttribute('aria-expanded',String(v));t.setAttribute('aria-label',v?'Закрыть меню':'Открыть меню');n.inert=!v}t.addEventListener('click',()=>open(!h.classList.contains('is-open')));n.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});document.addEventListener('click',e=>{if(!h.contains(e.target))open(false)});const mobile=document.querySelector('.mobile-buy');function scrollState(){mobile.classList.toggle('visible',scrollY>500)}window.addEventListener('scroll',scrollState,{passive:true});scrollState();const track=document.getElementById('gallery-track'),items=[...track.querySelectorAll('button')],count=document.getElementById('gallery-counter');function index(){let p=track.scrollLeft;return items.reduce((a,b,i)=>Math.abs(b.offsetLeft-items[0].offsetLeft-p)<Math.abs(items[a].offsetLeft-items[0].offsetLeft-p)?i:a,0)}function move(i){track.scrollTo({left:items[(i+items.length)%items.length].offsetLeft-items[0].offsetLeft,behavior:'smooth'})}function showCount(){count.textContent=String(index()+1).padStart(2,'0')+' / '+items.length}track.addEventListener('scroll',showCount,{passive:true});document.getElementById('gallery-prev').onclick=()=>move(index()-1);document.getElementById('gallery-next').onclick=()=>move(index()+1);const d=document.getElementById('certificate-lightbox'),picture=d.querySelector('img');let set=[],current=0;function show(i){current=(i+set.length)%set.length;const image=set[current].querySelector('img');picture.src=image.src;picture.alt=image.alt;d.querySelector('[data-count]').textContent=(current+1)+' / '+set.length}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{set=[...document.querySelectorAll('[data-view="'+b.dataset.view+'"]')];show(Number(b.dataset.index));d.showModal()}));d.querySelector('[data-prev]').onclick=()=>show(current-1);d.querySelector('[data-next]').onclick=()=>show(current+1);d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});d.addEventListener('click',e=>{if(e.target===d)d.close()});})();
 </script><dialog id="etnika-review-photo-dialog" aria-label="Фотографии из отзыва"><div class="erpd-head"><span class="erpd-count" aria-live="polite"></span><button class="erpd-close" type="button" aria-label="Закрыть">×</button></div><div class="erpd-stage"><button class="erpd-prev" type="button" aria-label="Предыдущая фотография">←</button><img alt="Фото из отзыва"><button class="erpd-next" type="button" aria-label="Следующая фотография">→</button></div></dialog><script id="etnika-dec01-review-photos">
 (function(){const section=document.getElementById('etnika-reviews'),d=document.getElementById('etnika-review-photo-dialog');if(!section||!d||!d.showModal)return;const img=d.querySelector('img'),prev=d.querySelector('.erpd-prev'),next=d.querySelector('.erpd-next'),close=d.querySelector('.erpd-close'),count=d.querySelector('.erpd-count');let urls=[],index=0,trigger=null;function render(){img.src=urls[index];count.textContent=(index+1)+' / '+urls.length;prev.hidden=next.hidden=urls.length<2;}function step(delta){index=(index+delta+urls.length)%urls.length;render()}section.addEventListener('click',function(e){const a=e.target.closest('a.urw-media-item');if(!a||a.querySelector('.urw-play')||!a.querySelector('img'))return;e.preventDefault();e.stopImmediatePropagation();const group=a.closest('.urw-media');const photos=Array.from(group.querySelectorAll('a.urw-media-item')).filter(x=>!x.querySelector('.urw-play')&&x.querySelector('img'));urls=photos.map(x=>x.href);index=photos.indexOf(a);trigger=a;render();d.showModal();close.focus();},true);prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));close.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});d.addEventListener('close',()=>{if(trigger&&trigger.isConnected)trigger.focus();img.removeAttribute('src')});})();
-</script><script src="etnika-map.js?v=20261113-exit3-route"></script></body></html>
+</script><script src="etnika-map.js?v=20261113-exit3-route"></script><script id="certificate-map-availability">
+(()=>{const shell=document.querySelector('#etnika-contacts-source .location-map'),root=document.getElementById('etnika-contacts-map-live');if(!shell||!root)return;const frame=shell.querySelector('iframe.etnika-map-widget-fallback');if(frame)frame.loading='eager';
+function check(){if(shell.dataset.mapState==='ready'&&(!root.querySelector('canvas')||!root.querySelector('.etnika-map-studio'))){shell.dataset.mapState='fallback';root.setAttribute('aria-hidden','true')}if(shell.dataset.mapState!=='ready'&&frame){if(!frame.getAttribute('src')&&frame.dataset.mapSrc)frame.src=frame.dataset.mapSrc;frame.style.visibility='visible';}}
+setTimeout(check,12000);setTimeout(check,20000);
+})();
+</script></body></html>
