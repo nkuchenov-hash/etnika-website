@@ -32,6 +32,8 @@ with sync_playwright() as p:
               croppedPhotos:[...document.querySelectorAll('#studio .studio-tile img,#certificate-gallery .gallery-track img,#certificate-included .included-grid img,#price .design-grid img,#certificate-plans .plan-photo>img:first-child,#certificate-types .type-image img')].filter(i=>{const f=getComputedStyle(i).objectFit;return f!=='contain'&&f!=='scale-down'}).map(i=>({src:i.src,fit:getComputedStyle(i).objectFit})),
               choice:{overlines:document.querySelectorAll('#price .cert-overline').length,steps:document.querySelectorAll('#price .step-head').length,topSections:document.querySelectorAll('main > #certificate-plans, main > #certificate-types').length},
               sharedComponents:{reviews:!!document.querySelector('#etnika-reviews .etnika-reviews-mount'),reviewDialog:!!document.getElementById('etnika-review-photo-dialog'),map:!!document.getElementById('etnika-contacts-map-live'),route:!!document.querySelector('#etnika-contacts-source .etnika-map-directions')},
+              includedFraming:[...document.querySelectorAll('#certificate-included .included-photo')].map(p=>{const i=p.querySelector('img'),r=i.getBoundingClientRect(),native=i.naturalWidth/i.naturalHeight,actual=r.width/r.height;return {src:i.src,ratioError:Number.isFinite(native)?Math.abs(actual/native-1):null,width:r.width,height:r.height}}),
+              includedRows:[...document.querySelectorAll('#certificate-included .included-row')].map(row=>{const photos=[...row.querySelectorAll('.included-photo')].map(p=>p.getBoundingClientRect());return {heights:photos.map(p=>p.height),gap:getComputedStyle(row).columnGap}}),
               heroLines:document.querySelectorAll('#certificate-hero .cert-overline').length,
               headerLinks:[...document.querySelectorAll('#etnika-site-header .esh__inner a')].filter(e=>e.getBoundingClientRect().width>0).map(e=>({label:e.textContent.trim()||e.getAttribute('aria-label'),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right})),
               badAnchors:[...document.querySelectorAll('a[href^="#"]')].map(e=>e.getAttribute('href')).filter(h=>h.length>1&&!document.getElementById(h.slice(1))),
@@ -47,6 +49,8 @@ with sync_playwright() as p:
             if geometry["croppedPhotos"]: issues.append({"cropped_original_photos":geometry["croppedPhotos"]})
             if geometry["choice"]!={"overlines":1,"steps":3,"topSections":0}: issues.append({"choice_structure":geometry["choice"]})
             if not all(geometry["sharedComponents"].values()): issues.append({"missing_homepage_components":geometry["sharedComponents"]})
+            if len(geometry["includedFraming"])!=6 or any(p["ratioError"] is None or p["ratioError"]>0.015 for p in geometry["includedFraming"]): issues.append({"benefits_photo_proportions":geometry["includedFraming"]})
+            if width>760 and any(max(r["heights"])-min(r["heights"])>2 for r in geometry["includedRows"]): issues.append({"benefits_row_alignment":geometry["includedRows"]})
             if geometry["heroLines"]: issues.append("Unexpected hero overline")
             if geometry["badAnchors"]: issues.append({"bad_anchors":geometry["badAnchors"]})
             if geometry["photos"]!=27 or geometry["designs"]!=3 or geometry["purchase"]!=6: issues.append("Gallery/design/purchase count mismatch")
