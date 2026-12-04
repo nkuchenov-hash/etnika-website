@@ -48,6 +48,7 @@ jobs:
           cp site/tariffs-draft.html _site/site/tariffs-draft.html
           cp site/stories-variants.html _site/site/stories-variants.html
           cp site/typography-preview.html _site/site/typography-preview.html
+          cp site/certificate.html _site/site/certificate.html
           cp site/etnika-map.css site/etnika-map.js _site/site/
           cp site/prices-v3.css site/prices-v3.js _site/site/
           cp -R site/assets _site/site/
@@ -66,7 +67,9 @@ jobs:
           grep -q 'noindex,nofollow' _site/site/stories-variants.html
           test -s _site/site/typography-preview.html
           grep -q 'noindex,nofollow' _site/site/typography-preview.html
-          test "$(find _site/site -maxdepth 1 -name '*.html' | wc -l)" -eq 4
+          test -s _site/site/certificate.html
+          grep -q 'noindex, nofollow' _site/site/certificate.html
+          test "$(find _site/site -maxdepth 1 -name '*.html' | wc -l)" -eq 5
           echo 'Prepared canonical ETNIKA site and isolated tariff draft'
 
       - name: Configure Pages
