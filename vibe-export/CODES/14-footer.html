@@ -830,9 +830,8 @@ body.etnika-gallery-lock{
   --et-u-body:clamp(14px,min(1.05vw,2.05vh),18px);
   --et-u-body-line:1.58;
 }
-html,
-body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden}
-body{font-family:'Geologica',Arial,sans-serif;background:#f3f0eb}
+
+
 
 
 /* 1440/laptop rhythm follows the stories/reference title scale. */
@@ -1021,9 +1020,8 @@ body{font-family:'Geologica',Arial,sans-serif;background:#f3f0eb}
 
 }
 
-html{scroll-behavior:smooth}
-html,
-body{background:#f8f8f7;font-family:'Geologica',Arial,sans-serif}
+
+
 :where([data-etnika-vibe="14"]) #etnika-prices-clear .t7-plan:not([aria-pressed="true"]){opacity:.66}
 :where([data-etnika-vibe="14"]) #etnika-prices-clear .t7-plan:not([aria-pressed="true"]):hover{opacity:1}
 :is(#etnika-review-flow,[data-etnika-vibe-flow="14"])>section{scroll-margin-top:12px}
@@ -1059,7 +1057,7 @@ body{background:#f8f8f7;font-family:'Geologica',Arial,sans-serif}
   letter-spacing:-.054em;transform-origin:top left;
   will-change:transform,opacity;
 }
-html{scroll-padding-top:var(--etnika-nav-height);}
+
 :where([data-etnika-vibe="14"]) section[id]{scroll-margin-top:var(--etnika-nav-height);}
 
 @media(max-width:1340px){:root{--etnika-menu-item-gap:clamp(18px,1.65vw,24px);}
@@ -1395,11 +1393,11 @@ html{scroll-padding-top:var(--etnika-nav-height);}
       </nav>
       <nav class="etf-column etf-pages" aria-label="Разделы сайта">
         <h2>РАЗДЕЛЫ САЙТА</h2>
-        <a href="#etnika-block-02-final">Об услуге</a>
-        <a href="#etnika-prices-clear">Цены</a>
-        <a href="#etnika-gift">Подарочный сертификат</a>
-        <a href="#etnika-space-photo">О студии</a>
-        <a href="#etnika-reviews">Отзывы</a>
+        <a href="/#etnika-block-02-final" data-etnika-target="etnika-block-02-final">Об услуге</a>
+        <a href="/#etnika-prices-clear" data-etnika-target="etnika-prices-clear">Цены</a>
+        <a href="/#etnika-gift" data-etnika-target="etnika-gift">Подарочный сертификат</a>
+        <a href="/#etnika-space-photo" data-etnika-target="etnika-space-photo">О студии</a>
+        <a href="/#etnika-reviews" data-etnika-target="etnika-reviews">Отзывы</a>
         <a href="https://etnika-studio.ru/blog" target="_blank" rel="noopener noreferrer">Блог</a>
       </nav>
       <div class="etf-column etf-legal">
@@ -1416,7 +1414,7 @@ html{scroll-padding-top:var(--etnika-nav-height);}
       </div>
     </div>
     <div class="etf-bottom">
-      <a class="etf-brand" href="#etnika-hero" aria-label="ЭТНИКА — вернуться к началу">
+      <a class="etf-brand" href="/#etnika-hero" data-etnika-target="etnika-hero" aria-label="ЭТНИКА — вернуться к началу">
         <span class="etf-brand-name">ЭТНИКА</span>
         <span class="etf-brand-caption">студия автопортрета</span>
       </a>
@@ -1434,3 +1432,10 @@ html{scroll-padding-top:var(--etnika-nav-height);}
 
 </div>
 
+<script id="etnika-global-footer-20261204">
+(function(){
+ const footer=document.getElementById('etnika-site-footer');if(!footer)return;
+ function resolve(){footer.querySelectorAll('a[data-etnika-target]').forEach(a=>{const id=a.dataset.etnikaTarget;a.setAttribute('href',(document.getElementById(id)?'':'/')+'#'+id);});}
+ resolve();document.addEventListener('DOMContentLoaded',resolve,{once:true});window.addEventListener('load',resolve,{once:true});
+})();
+</script>

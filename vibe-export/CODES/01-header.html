@@ -727,9 +727,8 @@ body.etnika-gallery-lock{
   --et-u-body:clamp(14px,min(1.05vw,2.05vh),18px);
   --et-u-body-line:1.58;
 }
-html,
-body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden}
-body{font-family:'Geologica',Arial,sans-serif;background:#f3f0eb}
+
+
 
 
 /* 1440/laptop rhythm follows the stories/reference title scale. */
@@ -918,9 +917,8 @@ body{font-family:'Geologica',Arial,sans-serif;background:#f3f0eb}
 
 }
 
-html{scroll-behavior:smooth}
-html,
-body{background:#f8f8f7;font-family:'Geologica',Arial,sans-serif}
+
+
 :where([data-etnika-vibe="01"]) #etnika-prices-clear .t7-plan:not([aria-pressed="true"]){opacity:.66}
 :where([data-etnika-vibe="01"]) #etnika-prices-clear .t7-plan:not([aria-pressed="true"]):hover{opacity:1}
 :is(#etnika-review-flow,[data-etnika-vibe-flow="01"])>section{scroll-margin-top:12px}
@@ -1033,7 +1031,7 @@ body{background:#f8f8f7;font-family:'Geologica',Arial,sans-serif}
   will-change:transform,opacity;
 }
 :where([data-etnika-vibe="01"]) #etnika-site-header ~ #etnika-hero .ec-top{margin-top:var(--etnika-nav-height)!important;}
-html{scroll-padding-top:var(--etnika-nav-height);}
+
 :where([data-etnika-vibe="01"]) section[id]{scroll-margin-top:var(--etnika-nav-height);}
 
 @media(max-width:1340px){:root{--etnika-menu-item-gap:clamp(18px,1.65vw,24px);}
@@ -1503,19 +1501,29 @@ html{scroll-padding-top:var(--etnika-nav-height);}
 
 
 [data-etnika-vibe="01"]{width:100%;max-width:none;min-width:0;margin:0;padding:0;box-sizing:border-box;display:block;font-family:Geologica,Arial,sans-serif}
+
+/* Site-wide header: reserve space on internal pages only, not over the HERO. */
+[data-etnika-vibe="01"]{min-height:var(--etnika-nav-height,60px);}
+html:has(#etnika-hero) [data-etnika-vibe="01"]{min-height:0;}
+html:has(#etnika-site-header){scroll-padding-top:var(--etnika-nav-height,60px);}
+[data-etnika-vibe="01"] #etnika-site-header[data-hero="false"]:not(.is-open){
+ background:#fff!important;--esh-ink:#171514;--esh-muted:rgba(23,21,20,.78);--esh-nav-text:#171514;
+}
+[data-etnika-vibe="01"] #etnika-site-header .esh__booking{font-size:var(--etnika-body-size,16px)!important;}
+@media(max-width:365px){[data-etnika-vibe="01"] #etnika-site-header .esh__booking{padding-inline:7px!important;}}
 </style>
 <div data-etnika-vibe="01">
-<header id="etnika-site-header" class="esh" data-hero="true">
+<header id="etnika-site-header" class="esh" data-hero="false" data-tone="light">
   <div class="esh__inner">
     <div class="esh__identity">
       <span class="esh__descriptor">СТУДИЯ АВТОПОРТРЕТА</span>
-      <a href="#etnika-hero" class="esh__logo" aria-label="ЭТНИКА — на первый экран">ЭТНИКА</a>
+      <a href="/#etnika-hero" data-etnika-target="etnika-hero" class="esh__logo" aria-label="ЭТНИКА — на первый экран">ЭТНИКА</a>
     </div>
     <nav class="esh__nav" aria-label="Основная навигация">
-      <a href="#etnika-prices-clear">Цены</a>
-      <a href="#etnika-gift">Сертификат</a>
+      <a href="/#etnika-prices-clear" data-etnika-target="etnika-prices-clear">Цены</a>
+      <a href="/#etnika-gift" data-etnika-target="etnika-gift">Сертификат</a>
       <a href="https://etnika-studio.ru/otkryt-studiyu-avtoportreta" target="_blank" rel="noopener noreferrer">Открыть свою студию</a>
-      <a href="#etnika-contacts-source">Контакты</a>
+      <a href="/#etnika-contacts-source" data-etnika-target="etnika-contacts-source">Контакты</a>
     </nav>
     <div class="esh__socials" aria-label="Мессенджеры">
       <a class="esh__social-link esh__social-link--tg" href="https://t.me/etnikaphotostudio" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" title="Написать в Telegram"><img src="https://nkuchenov-hash.github.io/etnika-website/site/assets/icons/telegram.svg" width="22" height="22" alt="" aria-hidden="true"></a>
@@ -1526,10 +1534,10 @@ html{scroll-padding-top:var(--etnika-nav-height);}
     <button class="esh__toggle" type="button" aria-label="Открыть меню" aria-controls="etnika-mobile-nav" aria-expanded="false"><span></span><span></span></button>
   </div>
   <nav class="esh__mobile" id="etnika-mobile-nav" aria-label="Навигация по сайту" inert>
-    <a href="#etnika-prices-clear">Цены</a>
-    <a href="#etnika-gift">Сертификат</a>
+    <a href="/#etnika-prices-clear" data-etnika-target="etnika-prices-clear">Цены</a>
+    <a href="/#etnika-gift" data-etnika-target="etnika-gift">Сертификат</a>
     <a href="https://etnika-studio.ru/otkryt-studiyu-avtoportreta" target="_blank" rel="noopener noreferrer">Открыть свою студию ↗</a>
-    <a href="#etnika-contacts-source">Контакты</a>
+    <a href="/#etnika-contacts-source" data-etnika-target="etnika-contacts-source">Контакты</a>
     <div class="esh__mobile-socials" aria-label="Мессенджеры">
       <a href="https://t.me/etnikaphotostudio" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" title="Telegram"><img src="https://nkuchenov-hash.github.io/etnika-website/site/assets/icons/telegram.svg" width="24" height="24" alt="" aria-hidden="true"></a>
       <a href="https://max.ru/u/f9LHodD0cOKxmSHLQabVjm77V7nrWrVOUsrbViRvVolTDMZKa6yXnjlZ8bI" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX" title="MAX"><img src="https://nkuchenov-hash.github.io/etnika-website/site/assets/icons/max.svg" width="27" height="27" alt="" aria-hidden="true"></a>
@@ -1541,136 +1549,48 @@ html{scroll-padding-top:var(--etnika-nav-height);}
 <div id="etnika-brand-flight" class="esh__flight" aria-hidden="true">ЭТНИКА</div>
 
 </div>
-<script id="etnika-first-screen-guard-20261111">
-/* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
-   Explicit section deep links remain usable. */
-if('scrollRestoration' in history) history.scrollRestoration='manual';
-window.addEventListener('pageshow',function(event){
-  /* Do not undo scroll that the visitor or header tests performed while the
-     page was loading. Only reset restored back-forward-cache pages. */
-  if(event.persisted && !location.hash) window.scrollTo(0,0);
-});
-</script>
-
-<script id="etnika-header-interaction-20261105">
-(function(){var started=false,observer;function init(){if(started||!["etnika-site-header","etnika-hero"].every(function(id){return document.getElementById(id)}))return;started=true;if(observer)observer.disconnect();
-
+<script id="etnika-global-header-20261204">
 (function(){
-  'use strict';
-  const header=document.getElementById('etnika-site-header');
-  const hero=document.getElementById('etnika-hero');
-  const brand=hero && hero.querySelector('.ec-brand');
-  const logo=header && header.querySelector('.esh__logo');
-  const descriptor=header && header.querySelector('.esh__descriptor');
-  const flight=document.getElementById('etnika-brand-flight');
-  const toggle=header && header.querySelector('.esh__toggle');
-  const mobile=header && header.querySelector('.esh__mobile');
-  if(!header||!hero||!brand||!logo||!flight||!toggle||!mobile)return;
-  let scheduled=false;
-  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  function closeMenu(){
-    header.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded','false');
-    toggle.setAttribute('aria-label','Открыть меню');
-    mobile.inert=true;
-  }
-  toggle.addEventListener('click',function(){
-    const isOpen=!header.classList.contains('is-open');
-    header.classList.toggle('is-open',isOpen);
-    toggle.setAttribute('aria-expanded',String(isOpen));
-    toggle.setAttribute('aria-label',isOpen?'Закрыть меню':'Открыть меню');
-    mobile.inert=!isOpen;
-  });
-  header.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',closeMenu);});
-  /* B-06 starts immediately below the fixed header: align navigation to its visible top. */
-  header.querySelectorAll('a[href="#etnika-space-photo"]').forEach(function(link){
-    link.addEventListener('click',function(event){
-      const section=document.getElementById('etnika-space-photo');
-      if(!section)return;
-      event.preventDefault();
-      closeMenu();
-      history.replaceState(null,'','#etnika-space-photo');
-      const top=section.getBoundingClientRect().top+window.scrollY;
-      window.scrollTo({top:Math.max(0,top-header.getBoundingClientRect().height),behavior:motion.matches?'instant':'smooth'});
-    });
-  });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
-  document.addEventListener('click',function(e){if(!header.contains(e.target))closeMenu();});
-  function update(){
-    scheduled=false;
-    const r=hero.getBoundingClientRect();
-    const viewportH=window.innerHeight;
-    const complete=r.bottom<=Math.max(80,viewportH*.12);
-    const heroVisible=r.top<=header.getBoundingClientRect().bottom+2 && !complete;
-    header.dataset.hero=heroVisible?'true':'false';
-    const distance=Math.max(1,r.height);
-    const scrollIntoHero=Math.min(1,Math.max(0,-r.top/distance));
-    const t=Math.max(0,Math.min(1,(scrollIntoHero-.32)/.58));
-    if(motion.matches||t<=0||t>=1||complete){
-      flight.style.display='none';
-      brand.style.opacity='';
-      descriptor.style.opacity='';
-      return;
-    }
-    const b=brand.getBoundingClientRect();
-    const end=logo.getBoundingClientRect();
-    const base=parseFloat(getComputedStyle(brand).fontSize)||110;
-    const finalSize=parseFloat(getComputedStyle(logo).fontSize)||33;
-    const scale=1-t+(finalSize/base-1)*t;
-    const x=b.left+(end.left-b.left)*t;
-    const y=b.top+(end.top-b.top)*t;
-    flight.style.fontFamily=getComputedStyle(brand).fontFamily;
-    flight.style.fontSize=base+'px';
-    flight.style.fontWeight='400';
-    flight.style.letterSpacing=getComputedStyle(brand).letterSpacing;
-    flight.style.color=getComputedStyle(brand).color;
-    flight.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
-    const blend=Math.min(1,t/.15);
-    flight.style.opacity=String(blend);
-    flight.style.display='block';
-    brand.style.opacity=String(1-blend);
-    descriptor.style.opacity=String(1-Math.min(1,t*1.2));
-  }
-  function requestUpdate(){
-    if(!scheduled){scheduled=true;requestAnimationFrame(update);}
-  }
-  window.addEventListener('scroll',requestUpdate,{passive:true});
-  window.addEventListener('resize',requestUpdate,{passive:true});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(requestUpdate);
-  update();
-})();
-
-}init();if(!started){observer=new MutationObserver(init);observer.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',init,{once:true});window.addEventListener('load',init,{once:true});setTimeout(function(){if(observer)observer.disconnect()},20000);}})();
-</script>
-
-<script id="etnika-header-adaptive-tone-20261124">
-(function(){var started=false,observer;function init(){if(started||!["etnika-site-header","etnika-hero"].every(function(id){return document.getElementById(id)}))return;started=true;if(observer)observer.disconnect();
-
-(function(){
- const header=document.getElementById('etnika-site-header'),hero=document.getElementById('etnika-hero');
- if(!header||!hero)return;
- let queued=false;
- const luminance=c=>{
-  const n=c.match(/[\d.]+/g);if(!n||n.length<3||(+n[3]===0))return null;
-  const rgb=n.slice(0,3).map(x=>{const v=+x/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
-  return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
- };
- function update(){
-  queued=false;
-  const y=Math.max(1,header.getBoundingClientRect().height/2),x=innerWidth/2;
-  const hr=hero.getBoundingClientRect();
-  if(hr.top<=y&&hr.bottom>y){header.dataset.tone=hero.classList.contains('is-light')?'light':'dark';return}
-  const section=document.elementsFromPoint(x,y).map(e=>e.closest('section')).find(e=>e&&e!==hero);
-  let node=section,light=null;
-  while(node&&light===null){light=luminance(getComputedStyle(node).backgroundColor);node=node.parentElement}
-  header.dataset.tone=light===null||light>.28?'light':'dark';
+ const header=document.getElementById('etnika-site-header');
+ if(!header||header.dataset.globalReady==='1')return;
+ header.dataset.globalReady='1';
+ const logo=header.querySelector('.esh__logo'),descriptor=header.querySelector('.esh__descriptor'),flight=document.getElementById('etnika-brand-flight');
+ const toggle=header.querySelector('.esh__toggle'),mobile=header.querySelector('.esh__mobile');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const localLinks=[...header.querySelectorAll('a[data-etnika-target]')];
+ let hero=null,brand=null,scheduled=false,heroObserver=null;
+ function closeMenu(){header.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Открыть меню');mobile.inert=true;}
+ toggle.addEventListener('click',function(){const open=!header.classList.contains('is-open');header.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');mobile.inert=!open;});
+ header.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+ document.addEventListener('click',e=>{if(!header.contains(e.target))closeMenu();});
+ function resolveLinks(){for(const a of localLinks){const id=a.dataset.etnikaTarget;a.setAttribute('href',(document.getElementById(id)?'':'/')+'#'+id);}}
+ function syncHero(){
+   const next=document.getElementById('etnika-hero');
+   if(next!==hero){if(heroObserver)heroObserver.disconnect();hero=next;brand=hero&&hero.querySelector('.ec-brand');if(hero){heroObserver=new MutationObserver(requestUpdate);heroObserver.observe(hero,{attributes:true,attributeFilter:['class']});}}
+   resolveLinks();requestUpdate();
  }
- function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}
- new MutationObserver(schedule).observe(hero,{attributes:true,attributeFilter:['class']});
- window.addEventListener('scroll',schedule,{passive:true});
- window.addEventListener('resize',schedule,{passive:true});
- update();
+ function update(){
+   scheduled=false;
+   if(!hero||!brand){header.dataset.hero='false';header.dataset.tone='light';flight.style.display='none';descriptor.style.opacity='';return;}
+   const r=hero.getBoundingClientRect(),vh=window.innerHeight;
+   const complete=r.bottom<=Math.max(80,vh*.12);
+   const visible=r.top<=header.getBoundingClientRect().bottom+2&&!complete;
+   header.dataset.hero=visible?'true':'false';
+   header.dataset.tone=visible&&!hero.classList.contains('is-light')?'dark':'light';
+   const t=Math.max(0,Math.min(1,(Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)))-.32)/.58));
+   if(motion.matches||t<=0||t>=1||complete){flight.style.display='none';brand.style.opacity='';descriptor.style.opacity='';return;}
+   const b=brand.getBoundingClientRect(),end=logo.getBoundingClientRect(),base=parseFloat(getComputedStyle(brand).fontSize)||110,finalSize=parseFloat(getComputedStyle(logo).fontSize)||33;
+   const scale=1-t+(finalSize/base-1)*t;
+   flight.style.fontFamily=getComputedStyle(brand).fontFamily;flight.style.fontSize=base+'px';flight.style.fontWeight='400';flight.style.letterSpacing=getComputedStyle(brand).letterSpacing;flight.style.color=getComputedStyle(brand).color;
+   flight.style.transform='translate('+(b.left+(end.left-b.left)*t)+'px,'+(b.top+(end.top-b.top)*t)+'px) scale('+scale+')';
+   const blend=Math.min(1,t/.15);flight.style.opacity=String(blend);flight.style.display='block';brand.style.opacity=String(1-blend);descriptor.style.opacity=String(1-Math.min(1,t*1.2));
+ }
+ function requestUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
+ window.addEventListener('scroll',requestUpdate,{passive:true});window.addEventListener('resize',requestUpdate,{passive:true});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(requestUpdate);
+ document.addEventListener('DOMContentLoaded',syncHero,{once:true});window.addEventListener('load',syncHero,{once:true});
+ const observer=new MutationObserver(syncHero);observer.observe(document.documentElement,{childList:true,subtree:true});
+ syncHero();update();
 })();
-
-}init();if(!started){observer=new MutationObserver(init);observer.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',init,{once:true});window.addEventListener('load',init,{once:true});setTimeout(function(){if(observer)observer.disconnect()},20000);}})();
 </script>
