@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261204-special-sets-dots-v5">
+<meta name="etnika-build" content="20261204-special-sets-stable-v6">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15689,6 +15689,10 @@ host.dataset.initialized='true';})();
 #etnika-special-sets .ss-top span:nth-child(3){color:var(--red)}
 #etnika-special-sets .ss-layout{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:clamp(40px,6vw,120px);align-items:center;flex:1;min-width:0}
 #etnika-special-sets .ss-copy{min-width:0;display:grid;gap:clamp(20px,2.7svh,34px);align-content:center}
+#etnika-special-sets .ss-slot{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;min-width:0}
+#etnika-special-sets .ss-slot>*{grid-area:1/1;min-width:0}
+#etnika-special-sets .ss-slot>[data-ss-sizing]{visibility:hidden;pointer-events:none;user-select:none}
+#etnika-special-sets .ss-slot>[data-ss-current]{align-self:start}
 #etnika-special-sets .ss-title{font:400 var(--etnika-section-title)/.91 var(--etnika-font-display);letter-spacing:-.04em;margin:0;overflow-wrap:normal;text-wrap:balance}
 #etnika-special-sets .ss-caption,#etnika-special-sets .ss-features,#etnika-special-sets .ss-meta,#etnika-special-sets .ss-prices,#etnika-special-sets .ss-controls,#etnika-special-sets .ss-book{
  font-family:var(--etnika-body-font,'Geologica',Arial,sans-serif);
@@ -15706,12 +15710,12 @@ host.dataset.initialized='true';})();
 #etnika-special-sets .ss-book{display:flex;align-items:center;justify-content:space-between;background:var(--red);color:#fff;text-decoration:none;padding:13px 20px;font-weight:400;min-height:48px}
 #etnika-special-sets .ss-book:hover{background:#761017}
 #etnika-special-sets .ss-gallery{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;align-items:center;container-type:inline-size}
-#etnika-special-sets .ss-stack{--ss-stack-h:min(clamp(380px,66svh,850px),96cqw);position:relative;isolation:isolate;width:100%;height:var(--ss-stack-h);touch-action:pan-y}
-#etnika-special-sets .ss-card{position:absolute;display:block;top:2%;height:96%;width:min(65%,calc(var(--ss-stack-h)*.64));background:transparent;border:0;padding:0;box-shadow:0 12px 30px rgba(20,14,12,.18),0 2px 6px rgba(20,14,12,.10);border-radius:0;cursor:pointer;transition:left .48s cubic-bezier(.22,.7,.25,1),transform .48s cubic-bezier(.22,.7,.25,1);touch-action:pan-y}
+#etnika-special-sets .ss-stack{--ss-stack-h:min(clamp(380px,66svh,850px),96cqw);--ss-card-w:min(65cqw,calc(var(--ss-stack-h)*.64));--ss-fan-shift:min(6cqw,max(0px,calc(62cqw - var(--ss-card-w))));position:relative;isolation:isolate;width:100%;height:var(--ss-stack-h);touch-action:pan-y}
+#etnika-special-sets .ss-card{position:absolute;display:block;top:2%;height:96%;width:var(--ss-card-w);background:transparent;border:0;padding:0;box-shadow:0 12px 30px rgba(20,14,12,.18),0 2px 6px rgba(20,14,12,.10);border-radius:0;cursor:pointer;transition:left .48s cubic-bezier(.22,.7,.25,1),transform .48s cubic-bezier(.22,.7,.25,1);touch-action:pan-y}
 #etnika-special-sets .ss-print{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:transparent;border:0;padding:0;box-shadow:none;border-radius:0}
-#etnika-special-sets .ss-card[data-position="2"]{left:31%;transform:rotate(5deg) scale(.91);z-index:1}
-#etnika-special-sets .ss-card[data-position="1"]{left:17%;transform:rotate(2deg) scale(.96);z-index:2}
-#etnika-special-sets .ss-card[data-position="0"]{left:2%;transform:rotate(-2deg);z-index:3;cursor:default}
+#etnika-special-sets .ss-card[data-position="2"]{left:calc(31% + var(--ss-fan-shift));transform:rotate(5deg) scale(.91);z-index:1}
+#etnika-special-sets .ss-card[data-position="1"]{left:calc(17% + var(--ss-fan-shift));transform:rotate(2deg) scale(.96);z-index:2}
+#etnika-special-sets .ss-card[data-position="0"]{left:calc(2% + var(--ss-fan-shift));transform:rotate(-2deg);z-index:3;cursor:default}
 @media(hover:hover){#etnika-special-sets .ss-card[data-position="2"]:hover{transform:translateX(7px) rotate(5deg) scale(.91)}#etnika-special-sets .ss-card[data-position="1"]:hover{transform:translateX(7px) rotate(2deg) scale(.96)}}
 #etnika-special-sets .ss-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:15px;border-bottom:1px solid var(--ss-line)}
 #etnika-special-sets .ss-set-indicator{display:flex;align-items:baseline;gap:14px}
@@ -15734,7 +15738,7 @@ host.dataset.initialized='true';})();
  #etnika-review-flow > #etnika-special-sets{padding:32px var(--et-u-edge,20px);gap:22px}
  #etnika-special-sets .ss-layout{grid-template-columns:1fr;gap:20px}
  #etnika-special-sets .ss-gallery{grid-row:1}
- #etnika-special-sets .ss-stack{--ss-stack-h:min(clamp(300px,53svh,520px),96cqw)}
+ #etnika-special-sets .ss-stack{--ss-stack-h:min(clamp(300px,53svh,520px),96cqw);--ss-fan-shift:0px}
  #etnika-special-sets .ss-controls button{width:44px;height:44px}
  #etnika-special-sets .ss-title{font-size:var(--etnika-section-title);line-height:.95}
  #etnika-special-sets .ss-copy{gap:20px}
@@ -15786,6 +15790,21 @@ host.dataset.initialized='true';})();
  const find=x=>section.querySelector(x),cards=Array.from(section.querySelectorAll('.ss-card')),dots=Array.from(section.querySelectorAll('.ss-dot'));
  const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
  const pad=n=>String(n).padStart(2,'0');
+ // Intrinsic sizing: every variant participates in each row's sizing,
+ // so switching sets never moves the gallery, controls or later sections.
+ function stableSlot(selector,fill){
+  const current=find(selector),slot=document.createElement('div');
+  slot.className='ss-slot';current.before(slot);slot.append(current);current.dataset.ssCurrent='';
+  sets.forEach(set=>{
+   const sizing=document.createElement(current.tagName==='H2'?'div':current.tagName.toLowerCase());
+   sizing.className=current.className;sizing.dataset.ssSizing='';sizing.setAttribute('aria-hidden','true');sizing.inert=true;
+   fill(sizing,set);slot.append(sizing);
+  });
+ }
+ stableSlot('.ss-title',(node,set)=>{node.textContent=set.short});
+ stableSlot('.ss-caption',(node,set)=>{node.textContent=set.caption});
+ stableSlot('.ss-features',(node,set)=>{node.replaceChildren(...set.highlights.map(text=>{const li=document.createElement('li');li.textContent=text;return li}))});
+ stableSlot('.ss-meta',(node,set)=>{const time=document.createElement('span'),people=document.createElement('span');time.textContent=set.mins+' минут';people.textContent=set.people;node.append(time,people)});
  function renderPhotos(){
   const group=photos[selected];
   cards.forEach((card,i)=>{const img=card.querySelector('img');if(img.getAttribute('src')!==group[i])img.src=group[i];img.alt='Пример съёмки — '+sets[selected].short+', кадр '+(i+1);card.dataset.position=String((i-photo+group.length)%group.length);card.setAttribute('aria-pressed',String(i===photo));card.tabIndex=i===photo?-1:0});

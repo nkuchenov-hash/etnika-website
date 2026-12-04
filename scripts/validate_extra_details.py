@@ -27,7 +27,26 @@ try:
             assert page.locator("#etnika-special-sets").count() == 1
             assert page.locator("#etnika-faq-tariffs").count() == 1
             assert page.evaluate("() => document.querySelector('#etnika-prices-clear').nextElementSibling.id") == "etnika-special-sets"
-            print(f"PASS {width}x{height}: extra services absent; tariffs and sets retained", flush=True)
+            page.evaluate("() => document.fonts.ready")
+            gallery = page.locator("#etnika-special-sets")
+            def geometry():
+                return gallery.evaluate("""s => {
+                    const selectors = ['.ss-controls','.ss-title[data-ss-current]','.ss-caption[data-ss-current]','.ss-features[data-ss-current]','.ss-meta[data-ss-current]','.ss-prices','.ss-book','.ss-stack','.ss-photo-nav'];
+                    const rect = el => {const r=el.getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width]};
+                    return [rect(s),[s.offsetHeight],...selectors.map(q=>rect(s.querySelector(q)))];
+                }""")
+            initial = geometry()
+            for index in range(7):
+                assert gallery.locator(".ss-count").inner_text() == f"{index+1:02d} / 07"
+                measured = geometry()
+                assert all(abs(a-b)<=1 for row1,row2 in zip(initial,measured) for a,b in zip(row1,row2)), (width,height,index,initial,measured)
+                gallery.locator(".ss-next").evaluate("e => e.click()")
+            assert gallery.locator(".ss-count").inner_text() == "01 / 07"
+            gallery.locator(".ss-dot").nth(2).evaluate("e => e.click()")
+            assert gallery.locator('.ss-card[data-position="0"]').get_attribute("data-photo") == "2"
+            gallery.locator(".ss-dot").first.evaluate("e => e.click()")
+            gallery.screenshot(path=str(REPORTS/f"extra-details-special-sets-{width}x{height}.png"))
+            print(f"PASS {width}x{height}: all seven sets have stable geometry; photo navigation works; extras absent", flush=True)
             page.close()
         browser.close()
 finally:
