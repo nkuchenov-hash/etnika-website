@@ -29,6 +29,7 @@ with sync_playwright() as p:
               overflow:document.documentElement.scrollWidth-innerWidth,
               copy:[...document.querySelectorAll('.hero-copy p,.studio-explanation p,.contact-copy p,.types-grid article>p')].map(e=>({text:e.textContent.slice(0,40),size:getComputedStyle(e).fontSize,weight:getComputedStyle(e).fontWeight,font:getComputedStyle(e).fontFamily})),
               galleryLayout:(()=>{const copy=document.querySelector('#certificate-gallery .gallery-copy'),view=document.querySelector('#certificate-gallery .gallery-view'),h=copy.querySelector('h2'),track=view.querySelector('.gallery-track'),c=copy.getBoundingClientRect(),v=view.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(h);const rects=[...range.getClientRects()];return {textOverflow:Math.max(0,...rects.map(r=>Math.max(r.right-c.right,c.left-r.left))),textOverPhoto:rects.some(r=>r.right>v.left+1&&r.left<v.right-1&&r.bottom>v.top+1&&r.top<v.bottom-1),scrollbar:getComputedStyle(track).scrollbarWidth,photoHeight:track.querySelector('button').getBoundingClientRect().height,photoWidth:track.querySelector('button').getBoundingClientRect().width};})(),
+              croppedPhotos:[...document.querySelectorAll('#studio .studio-tile img,#certificate-gallery .gallery-track img,#certificate-included .included-grid img,#price .design-grid img,#certificate-plans .plan-photo>img:first-child,#certificate-types .type-image img')].filter(i=>{const f=getComputedStyle(i).objectFit;return f!=='contain'&&f!=='scale-down'}).map(i=>({src:i.src,fit:getComputedStyle(i).objectFit})),
               heroLines:document.querySelectorAll('#certificate-hero .cert-overline').length,
               headerLinks:[...document.querySelectorAll('#etnika-site-header .esh__inner a')].filter(e=>e.getBoundingClientRect().width>0).map(e=>({label:e.textContent.trim()||e.getAttribute('aria-label'),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right})),
               badAnchors:[...document.querySelectorAll('a[href^="#"]')].map(e=>e.getAttribute('href')).filter(h=>h.length>1&&!document.getElementById(h.slice(1))),
@@ -41,6 +42,7 @@ with sync_playwright() as p:
             gallery=geometry["galleryLayout"]
             if gallery["textOverflow"]>1 or gallery["textOverPhoto"]: issues.append({"gallery_title_overlap":gallery})
             if gallery["scrollbar"]!="none": issues.append("Native gallery scrollbar visible")
+            if geometry["croppedPhotos"]: issues.append({"cropped_original_photos":geometry["croppedPhotos"]})
             if geometry["heroLines"]: issues.append("Unexpected hero overline")
             if geometry["badAnchors"]: issues.append({"bad_anchors":geometry["badAnchors"]})
             if geometry["photos"]!=27 or geometry["designs"]!=3 or geometry["purchase"]!=6: issues.append("Gallery/design/purchase count mismatch")
