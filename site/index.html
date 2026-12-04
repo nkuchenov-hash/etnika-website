@@ -14638,8 +14638,9 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     <div class="spf-gallery">
       <div class="spf-main" tabindex="0" aria-label="Фотографии пространства студии">
         <div class="spf-photo-frame">
-          <img class="spf-img spf-main-img" src="assets/studio/december-hall-mirror.jpg" alt="Общий вид обновлённого зала ЭТНИКА" loading="lazy" decoding="async">
-          <div class="spf-counter" aria-live="polite">01 / 02</div>
+          <img class="spf-img spf-main-img" src="assets/studio/december-beige-visualization.jpg" alt="Бежевый фон студии ЭТНИКА" loading="lazy" decoding="async">
+          <div class="spf-equipment-collage" hidden aria-label="Фотографии профессионального оборудования"></div>
+          <div class="spf-counter" aria-live="polite">01 / 03</div>
           <div class="spf-meta">
             <div class="spf-label">
               <h3 class="spf-label-title spf-main-title">Зал 46 м²</h3>
@@ -14653,7 +14654,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
 
     <div class="spf-nav">
       <button class="spf-tab is-active" type="button" data-index="0">Зал 46 м²</button>
-      <button class="spf-tab" type="button" data-index="1">Профессиональный свет</button>
+      <button class="spf-tab" type="button" data-index="1">Оборудование</button>
       <button class="spf-tab" type="button" data-index="2">Лаунж-зона</button>
       <button class="spf-tab" type="button" data-index="3">Реквизит</button>
       <button class="spf-tab" type="button" data-index="4">Зеркало 2×2 м</button>
@@ -14672,12 +14673,16 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
   var title=block.querySelector('.spf-main-title'), sub=block.querySelector('.spf-main-sub');
   var count=block.querySelector('.spf-counter'), prev=block.querySelector('.spf-prev'), next=block.querySelector('.spf-next');
   var tabs=Array.from(block.querySelectorAll('.spf-tab'));
-  // Two verified new source frames from Anna's December archive.
-  // Detail views are explicitly labelled crops, not new independent photographs.
+  // Reference-matched December frames and existing equipment images. Collage preserves original proportions.
   var sections=[
   {
     "name": "Зал 46 м²",
     "photos": [
+      {
+        "title": "Бежевый фон",
+        "sub": "Бежевый фон, студийное освещение и мебель для портретов.",
+        "image": "assets/studio/december-beige-visualization.jpg"
+      },
       {
         "title": "Зал 46 м²",
         "sub": "Просторная фотостудия с зеркалом и пультом, профессиональным светом и цветными фонами для самостоятельной съёмки.",
@@ -14687,21 +14692,6 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
         "title": "Съёмочная зона с фонами",
         "sub": "Белый и цветные фоны для портретов и съёмки в полный рост.",
         "image": "assets/studio/december-hall-lounge.jpg"
-      },
-      {
-        "title": "Красный фон",
-        "sub": "Цветной фон для выразительных портретов.",
-        "image": "assets/studio/studio-red.webp"
-      },
-      {
-        "title": "Белый фон",
-        "sub": "Нейтральное пространство для съёмки.",
-        "image": "assets/studio/studio-white.webp"
-      },
-      {
-        "title": "Съёмочное пространство",
-        "sub": "Белый фон и предметы для создания образа.",
-        "image": "assets/studio/hall-new.png"
       }
     ]
   },
@@ -14709,25 +14699,25 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     "name": "Профессиональный свет",
     "photos": [
       {
-        "title": "Студийный свет",
-        "sub": "Профессиональные источники света и софтбоксы.",
-        "image": "assets/studio/light-set.webp"
-      },
-      {
-        "title": "Световое оборудование",
-        "sub": "Источники света и насадки.",
-        "image": "assets/studio/light-close.webp"
-      },
-      {
-        "title": "Съёмочная схема",
-        "sub": "Расположение света относительно фона.",
-        "image": "assets/studio/light-wide.webp"
+        "title": "Профессиональное оборудование",
+        "sub": "Техника настроена профессиональным фотографом, снимающим для Vogue. Два источника импульсного света по 600 Дж, фотоаппарат и монитор предпросмотра.",
+        "image": "assets/studio/light-set.webp",
+        "collage": [
+          "assets/studio/light-set.webp",
+          "assets/studio/light-close.webp",
+          "assets/studio/camera-remote.webp"
+        ]
       }
     ]
   },
   {
     "name": "Лаунж-зона",
     "photos": [
+      {
+        "title": "Лаунж-зона",
+        "sub": "Диван и пространство для отдыха и подготовки к съёмке.",
+        "image": "assets/studio/december-hall-lounge.jpg"
+      },
       {
         "title": "Мягкая зона",
         "sub": "Диван и интерьерные детали для отдыха и подготовки.",
@@ -14779,9 +14769,9 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     "name": "Зеркало 2×2 м",
     "photos": [
       {
-        "title": "Зеркало в зале",
-        "sub": "Зеркало рядом со съёмочным оборудованием.",
-        "image": "assets/studio/mirror-light.png"
+        "title": "Зеркало 2×2 м",
+        "sub": "Большое зеркало позволяет видеть себя в процессе съёмки.",
+        "image": "assets/studio/december-hall-mirror.jpg"
       }
     ]
   }
@@ -14799,6 +14789,16 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
   function render(){
     var group=sections[sectionIndex],p=group.photos[photoIndex];
     fit();
+    var collage=frame.querySelector('.spf-equipment-collage');
+    var equipment=Array.isArray(p.collage);
+    frame.classList.toggle('is-equipment',equipment);
+    collage.hidden=!equipment;
+    if(equipment){
+      if(!collage.childElementCount) p.collage.forEach(function(src,i){
+        var el=document.createElement('img');
+        el.src=src;el.alt=['Студийный свет','Световое оборудование крупным планом','Камера и пульт'][i];el.decoding='async';collage.appendChild(el);
+      });
+    }
     if(img.getAttribute('src')!==p.image)img.src=p.image;
     img.alt=p.title+' — студия ЭТНИКА';
     title.textContent=p.title;sub.textContent=p.sub;
@@ -17097,5 +17097,20 @@ host.dataset.initialized='true';})();
 })();
 </script>
 
+<style id="etnika-space-equipment-collage-20261204">
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage[hidden]{display:none!important}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;gap:0}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-main-img{visibility:hidden!important}
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:42px 10px 10px;min-height:0;min-width:0}
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage img{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain!important;object-position:center;transform:none!important}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment::after{display:none!important}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-meta{position:relative!important;inset:auto!important;background:#151515;padding-top:12px}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-label-sub{font-size:var(--etnika-body-size,18px)!important;font-weight:100!important;line-height:1.55!important}
+@media(max-width:700px){
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,.8fr);padding:30px 6px 6px;gap:6px}
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:last-child{grid-column:1/-1}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-label-sub{font-size:16px!important;line-height:1.35!important}
+}
+</style>
 </body>
 </html>
