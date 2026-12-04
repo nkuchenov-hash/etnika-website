@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/materialize_studio_sources.py site
       - run: pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
       - name: Measure gallery and section boundaries
@@ -27,6 +28,13 @@ jobs:
                   for n in range(5):
                       s.locator('.spf-tab').nth(n).click()
                       s.locator('.spf-main-img').evaluate('e=>e.decode()')
+                      if n == 1:
+                          images=s.locator('.spf-equipment-collage img')
+                          assert images.count()==3
+                          for image in images.all():
+                              image.evaluate('e=>e.decode()')
+                              assert image.evaluate("e=>getComputedStyle(e).objectFit")=='contain'
+                          assert 'Vogue' in s.locator('.spf-main-sub').inner_text()
                       page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
                       result=s.evaluate("""s=>{
                         const q=x=>s.querySelector(x),b=e=>e.getBoundingClientRect();

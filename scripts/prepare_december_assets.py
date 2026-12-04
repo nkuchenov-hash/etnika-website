@@ -63,3 +63,7 @@ manifest = target / 'assets/december-display-manifest.json'
 manifest.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
 assert len(report) == len(plans)
 print('TOTAL', sum(x['original_bytes'] for x in report), '->', sum(x['display_bytes'] for x in report), flush=True)
+
+# Recover exact archived studio images into the publication directory.
+from materialize_studio_sources import materialize
+materialize(target)

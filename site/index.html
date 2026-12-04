@@ -14640,7 +14640,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
         <div class="spf-photo-frame">
           <img class="spf-img spf-main-img" src="assets/studio/december-beige-visualization.jpg" alt="Бежевый фон студии ЭТНИКА" loading="lazy" decoding="async">
           <div class="spf-equipment-collage" hidden aria-label="Фотографии профессионального оборудования"></div>
-          <div class="spf-counter" aria-live="polite">01 / 03</div>
+          <div class="spf-counter" aria-live="polite">01 / 02</div>
           <div class="spf-meta">
             <div class="spf-label">
               <h3 class="spf-label-title spf-main-title">Зал 46 м²</h3>
@@ -14687,11 +14687,6 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
         "title": "Зал 46 м²",
         "sub": "Просторная фотостудия с зеркалом и пультом, профессиональным светом и цветными фонами для самостоятельной съёмки.",
         "image": "assets/studio/december-hall-mirror.jpg"
-      },
-      {
-        "title": "Съёмочная зона с фонами",
-        "sub": "Белый и цветные фоны для портретов и съёмки в полный рост.",
-        "image": "assets/studio/december-hall-lounge.jpg"
       }
     ]
   },
@@ -14717,16 +14712,6 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
         "title": "Лаунж-зона",
         "sub": "Диван и пространство для отдыха и подготовки к съёмке.",
         "image": "assets/studio/december-hall-lounge.jpg"
-      },
-      {
-        "title": "Мягкая зона",
-        "sub": "Диван и интерьерные детали для отдыха и подготовки.",
-        "image": "assets/studio/lounge-new.png"
-      },
-      {
-        "title": "Зона отдыха",
-        "sub": "Уютное пространство между съёмками.",
-        "image": "assets/studio/lounge-sofa-light.png"
       }
     ]
   },
@@ -14734,34 +14719,9 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     "name": "Реквизит",
     "photos": [
       {
-        "title": "Мебель для съёмки",
-        "sub": "Кресла, стулья и табуреты для разных образов.",
-        "image": "assets/studio/studio-furniture.webp"
-      },
-      {
-        "title": "Кресла и стулья",
-        "sub": "Разнообразие форм и фактур.",
-        "image": "assets/studio/lounge-chairs.webp"
-      },
-      {
-        "title": "Реквизит на стеллаже",
-        "sub": "Предметы для создания образа.",
-        "image": "assets/studio/props-shelf.webp"
-      },
-      {
-        "title": "Книги и аксессуары",
-        "sub": "Детали для портретной съёмки.",
-        "image": "assets/studio/props-books.webp"
-      },
-      {
-        "title": "Детали",
-        "sub": "Кинохлопушка и журналы.",
-        "image": "assets/studio/props-details.webp"
-      },
-      {
-        "title": "Предметы интерьера",
-        "sub": "Дополнительные детали для композиции кадра.",
-        "image": "assets/studio/props-new.png"
+        "title": "Реквизит для съёмки",
+        "sub": "Дизайнерские стулья, фактурная мебель и детали для композиции кадра.",
+        "image": "assets/studio/december-chairs-canon.jpg"
       }
     ]
   },
@@ -14771,7 +14731,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
       {
         "title": "Зеркало 2×2 м",
         "sub": "Большое зеркало позволяет видеть себя в процессе съёмки.",
-        "image": "assets/studio/december-hall-mirror.jpg"
+        "image": "assets/studio/december-mirror-beige.png"
       }
     ]
   }
@@ -14783,7 +14743,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     img.style.setProperty('--spf-img-h','100%');
     img.style.setProperty('--spf-img-x','0px');
     img.style.setProperty('--spf-img-y','0px');
-    img.style.setProperty('object-fit','cover','important');
+    img.style.setProperty('object-fit',sectionIndex===3||sectionIndex===4?'contain':'cover','important');
     img.style.setProperty('object-position','center','important');
   }
   function render(){
