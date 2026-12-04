@@ -17060,18 +17060,22 @@ host.dataset.initialized='true';})();
 <style id="etnika-space-equipment-collage-20261204">
 #etnika-review-flow #etnika-space-photo .spf-equipment-collage[hidden]{display:none!important}
 #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-main-img{visibility:hidden!important}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:0;overflow:hidden}
+/* All three originals are 3:4 portraits. Keep portrait-shaped panels instead
+   of cutting two of the lighting setups into landscape fragments. */
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,30fr) minmax(0,30fr);grid-template-rows:minmax(0,1fr);gap:0;overflow:hidden}
 #etnika-review-flow #etnika-space-photo .spf-equipment-collage img{display:block;width:100%;height:100%;min-height:0;min-width:0;max-width:none;max-height:none;object-fit:cover!important;object-position:center;transform:none!important}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(1){grid-area:1/1/3/2;object-position:center 45%}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(2){grid-area:1/2/2/3;object-position:center 36%}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(3){grid-area:2/2/3/3;object-position:center 53%}
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(1){object-position:50% 50%}
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(2){object-position:64% 50%}
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(3){object-position:51% 50%}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment::after{background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 15%,transparent 42%);mask-image:linear-gradient(to right,#000 0%,#000 40%,transparent 72%)}
 #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-toolbar{display:none}
 #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-counter{display:none!important}
 @media(max-width:700px){
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,.85fr)}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(1){grid-area:1/1/2/3;object-position:center 38%}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(2){grid-area:2/1/3/2;object-position:center 45%}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(3){grid-area:2/2/3/3;object-position:center 48%}
+/* A narrow viewport cannot display three vertical photographs side by side
+   without losing the fixtures. Show one full-width original at a time. */
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage img{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment::after{mask-image:none;background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.5) 25%,transparent 54%)}
 }
 </style>
 </body>
