@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261204-special-sets-section-heading-v8">
+<meta name="etnika-build" content="20261204-special-sets-front-hover-v9">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15703,12 +15703,16 @@ host.dataset.initialized='true';})();
 #etnika-special-sets .ss-book:hover{background:#761017}
 #etnika-special-sets .ss-gallery{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;align-items:center;container-type:inline-size}
 #etnika-special-sets .ss-stack{--ss-stack-h:min(clamp(380px,66svh,850px),96cqw);--ss-card-w:min(65cqw,calc(var(--ss-stack-h)*.64));--ss-fan-shift:min(6cqw,max(0px,calc(62cqw - var(--ss-card-w))));position:relative;isolation:isolate;width:100%;height:var(--ss-stack-h);touch-action:pan-y}
-#etnika-special-sets .ss-card{position:absolute;display:block;top:2%;height:96%;width:var(--ss-card-w);background:transparent;border:0;padding:0;box-shadow:0 12px 30px rgba(20,14,12,.18),0 2px 6px rgba(20,14,12,.10);border-radius:0;cursor:pointer;transition:left .48s cubic-bezier(.22,.7,.25,1),transform .48s cubic-bezier(.22,.7,.25,1);touch-action:pan-y}
+#etnika-special-sets .ss-card{position:absolute;display:block;top:2%;height:96%;width:var(--ss-card-w);background:transparent;border:0;padding:0;box-shadow:0 12px 30px rgba(20,14,12,.18),0 2px 6px rgba(20,14,12,.10);border-radius:0;cursor:pointer;transition:left .48s cubic-bezier(.22,.7,.25,1),transform .48s cubic-bezier(.22,.7,.25,1),box-shadow .48s ease;touch-action:pan-y}
 #etnika-special-sets .ss-print{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:transparent;border:0;padding:0;box-shadow:none;border-radius:0}
 #etnika-special-sets .ss-card[data-position="2"]{left:calc(31% + var(--ss-fan-shift));transform:rotate(5deg) scale(.91);z-index:1}
 #etnika-special-sets .ss-card[data-position="1"]{left:calc(17% + var(--ss-fan-shift));transform:rotate(2deg) scale(.96);z-index:2}
 #etnika-special-sets .ss-card[data-position="0"]{left:calc(2% + var(--ss-fan-shift));transform:rotate(-2deg);z-index:3;cursor:default}
-@media(hover:hover){#etnika-special-sets .ss-card[data-position="2"]:hover{transform:translateX(7px) rotate(5deg) scale(.91)}#etnika-special-sets .ss-card[data-position="1"]:hover{transform:translateX(7px) rotate(2deg) scale(.96)}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #etnika-special-sets .ss-card[data-position="0"]:hover{transform:translate(-5px,-6px) rotate(-1deg) scale(1.035);box-shadow:0 18px 38px rgba(20,14,12,.21),0 3px 8px rgba(20,14,12,.11)}
+ #etnika-special-sets .ss-card[data-position="1"]:hover{transform:translateX(7px) rotate(2deg) scale(.96)}
+ #etnika-special-sets .ss-card[data-position="2"]:hover{transform:translateX(7px) rotate(5deg) scale(.91)}
+}
 #etnika-special-sets .ss-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:15px;border-bottom:1px solid var(--ss-line)}
 #etnika-special-sets .ss-section-title{font:400 clamp(26px,2.1vw,38px)/1.12 var(--etnika-font-display);color:#141414;margin:0;letter-spacing:-.02em;min-width:0;text-wrap:balance}
 #etnika-special-sets .ss-set-indicator{display:flex;align-items:center;gap:14px;flex-shrink:0}
