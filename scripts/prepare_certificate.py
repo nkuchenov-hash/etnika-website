@@ -9,11 +9,42 @@ from bs4 import BeautifulSoup
 SOURCE = "https://etnika-studio.ru/certificate"
 PREVIEW = "https://nkuchenov-hash.github.io/etnika-website/site/"
 dest = Path(sys.argv[1])
-req = urllib.request.Request(SOURCE, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"})
-with urllib.request.urlopen(req, timeout=45) as response:
-    raw = response.read().decode("utf-8")
-soup = BeautifulSoup(raw, "html.parser")
-assert soup.head and soup.body and soup.select_one("#allrecords"), "Original Tilda document not retrieved"
+# The public origin may serve a CDN/interstitial response to datacenter clients.
+# Accept only the actual original page, never a search snippet or an unrelated homepage.
+soup = None
+for candidate in (SOURCE, SOURCE+"/", SOURCE+"?preview=1", "https://www.etnika-studio.ru/certificate"):
+    for agent in ("Mozilla/5.0 (compatible; EtnikaPhotoAudit/1.0)", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"):
+        try:
+            req = urllib.request.Request(candidate, headers={"User-Agent":agent, "Accept":"text/html,application/xhtml+xml", "Accept-Language":"ru-RU,ru;q=0.9,en;q=0.5"})
+            with urllib.request.urlopen(req, timeout=15) as response:
+                raw = response.read().decode("utf-8","replace")
+                final_url = response.geturl()
+            candidate_soup = BeautifulSoup(raw, "html.parser")
+            title = candidate_soup.title.get_text(strip=True) if candidate_soup.title else ""
+            records = len(candidate_soup.select(".t-rec, .t396"))
+            print(f"Source attempt {final_url}: bytes={len(raw)} records={records} title={title[:120]!r}", flush=True)
+            if candidate_soup.head and candidate_soup.body and records >= 5 and ("сертификат" in candidate_soup.get_text().casefold()):
+                soup = candidate_soup
+                break
+        except Exception as exc:
+            print(f"Source attempt failed {candidate}: {type(exc).__name__}: {exc}", flush=True)
+    if soup is not None:
+        break
+if soup is None:
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(locale="ru-RU", viewport={"width":1536,"height":900})
+            page.goto(SOURCE, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_selector(".t-rec, .t396", timeout=20000)
+            candidate_soup = BeautifulSoup(page.content(), "html.parser")
+            browser.close()
+            if len(candidate_soup.select(".t-rec, .t396")) >= 5:
+                soup = candidate_soup
+    except Exception as exc:
+        print(f"Browser source attempt failed: {type(exc).__name__}: {exc}", flush=True)
+assert soup is not None and soup.head and soup.body, "Original Tilda document not retrieved"
 source_text = " ".join(soup.stripped_strings)
 for phrase in ("3000", "4500", "7000", "сертификат"):
     assert phrase.casefold() in source_text.casefold(), f"Original content missing: {phrase}"
