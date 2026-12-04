@@ -9,6 +9,7 @@ on:
       - 'scripts/verify_live_*.py'
       - 'scripts/validate_*.py'
       - 'scripts/prepare_december_assets.py'
+      - 'scripts/prepare_certificate.py'
       - 'data/**'
       - 'docs/**'
       - 'index.html'
@@ -37,7 +38,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install image preparation dependency
-        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0 beautifulsoup4==4.13.4
 
       - name: Prepare static site
         run: |
@@ -48,7 +49,7 @@ jobs:
           cp site/tariffs-draft.html _site/site/tariffs-draft.html
           cp site/stories-variants.html _site/site/stories-variants.html
           cp site/typography-preview.html _site/site/typography-preview.html
-          cp site/certificate.html _site/site/certificate.html
+          python3 scripts/prepare_certificate.py _site/site/certificate.html
           cp site/etnika-map.css site/etnika-map.js _site/site/
           cp site/prices-v3.css site/prices-v3.js _site/site/
           cp -R site/assets _site/site/
