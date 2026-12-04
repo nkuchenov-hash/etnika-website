@@ -1,0 +1,83 @@
+{
+  "sourceCommit": "26d0d5663340ad495aa8563401e8f44d7a7a9590",
+  "files": [
+    {
+      "file": "CODES/01-header.html",
+      "title": "Шапка и навигация",
+      "characters": 62148
+    },
+    {
+      "file": "CODES/02-hero.html",
+      "title": "Первый экран",
+      "characters": 92157
+    },
+    {
+      "file": "CODES/03-about-why.html",
+      "title": "Фотостудия без фотографа + Почему ЭТНИКА",
+      "characters": 181653
+    },
+    {
+      "file": "CODES/04-space.html",
+      "title": "Пространство ЭТНИКА",
+      "characters": 101757
+    },
+    {
+      "file": "CODES/05-stories.html",
+      "title": "Каждая съёмка — своя история",
+      "characters": 98026
+    },
+    {
+      "file": "CODES/06-process.html",
+      "title": "Как проходит весь процесс",
+      "characters": 122468
+    },
+    {
+      "file": "CODES/07-prices.html",
+      "title": "Цены и выбор формата",
+      "characters": 221262
+    },
+    {
+      "file": "CODES/08-extras.html",
+      "title": "Дополнительные услуги",
+      "characters": 73105
+    },
+    {
+      "file": "CODES/09-tariff-faq.html",
+      "title": "О тарифах",
+      "characters": 70797
+    },
+    {
+      "file": "CODES/10-gift.html",
+      "title": "Подарочные сертификаты",
+      "characters": 78131
+    },
+    {
+      "file": "CODES/11-visit-faq.html",
+      "title": "Перед визитом",
+      "characters": 69763
+    },
+    {
+      "file": "CODES/12-reviews.html",
+      "title": "Отзывы клиентов",
+      "characters": 52598
+    },
+    {
+      "file": "CODES/13-contacts.html",
+      "title": "Контакты и карта",
+      "characters": 123124
+    },
+    {
+      "file": "CODES/14-footer.html",
+      "title": "Подвал",
+      "characters": 43477
+    }
+  ],
+  "changes": [
+    "Vibe local wrapper and scoped stylesheet",
+    "semantic H1 preserves visible text",
+    "static process cards",
+    "static tariff light DOM, same source pricing",
+    "SEO page settings and JSON-LD"
+  ],
+  "status": "candidate; Tilda/browser verification pending"
+}

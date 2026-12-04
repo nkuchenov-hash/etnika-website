@@ -1,0 +1,20 @@
+{
+  "title": "Фотостудия без фотографа в Москве — ЭТНИКА, студия автопортрета",
+  "description": "Студия автопортрета ЭТНИКА в Москве у метро Автозаводская. Самостоятельная фотосессия с зеркалом и пультом, профессиональный свет, цветные фоны. Цены и онлайн-запись.",
+  "canonical": "https://etnika-studio.ru/",
+  "language": "ru",
+  "indexation": {
+    "staging": "noindex,nofollow",
+    "production": "index,follow (default); remove any noindex directives and verify HTTP headers"
+  },
+  "openGraph": {
+    "title": "Фотостудия без фотографа в Москве — ЭТНИКА, студия автопортрета",
+    "description": "Студия автопортрета ЭТНИКА в Москве у метро Автозаводская. Самостоятельная фотосессия с зеркалом и пультом, профессиональный свет, цветные фоны. Цены и онлайн-запись.",
+    "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/hero-carousel/hero-paper-wide.jpg",
+    "type": "website",
+    "url": "https://etnika-studio.ru/",
+    "locale": "ru_RU"
+  },
+  "region": "Москва",
+  "verification": "Preserve existing Yandex Webmaster and Google Search Console verification; never invent tokens"
+}

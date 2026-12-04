@@ -1,0 +1,2452 @@
+<!-- ETNIKA 06 · Как проходит весь процесс · source 26d0d5663340ad495aa8563401e8f44d7a7a9590 · SEO candidate 2026-12-04 -->
+<style>
+
+
+
+@font-face {
+ font-family:'Forum';src:url('https://nkuchenov-hash.github.io/etnika-website/site/assets/fonts/Forum-Regular.ttf') format('truetype');
+ font-style:normal;font-weight:400;font-display:swap;
+}
+@font-face {
+ font-family:'Geologica';src:url('https://nkuchenov-hash.github.io/etnika-website/site/assets/fonts/Geologica-VF.ttf') format('truetype');
+ font-style:normal;font-weight:100 900;font-display:swap;
+}
+@font-face {
+ font-family:'Caveat';src:url('https://nkuchenov-hash.github.io/etnika-website/site/assets/fonts/Caveat-VF.ttf') format('truetype');
+ font-style:normal;font-weight:400 700;font-display:swap;
+}
+
+
+
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+  --black:#090909;--ink:#0a0a0a;--paper:#f5f3f2;--blush:#f5f3f2;--coral:#a9151d;--wine:#981018;--action:#a9151d;--muted:#d8d8d8;
+  /* Same global content guides as HERO / blocks 02–04 */
+  --edge:max(80px,calc((100vw - 1760px)/2));
+  --section-top:clamp(38px,4.8vh,68px);
+  width:100%;margin:0;background:var(--black);color:#fff;font-family:'Geologica',Arial,sans-serif;
+  font-weight:200;overflow:hidden;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive *{box-sizing:border-box}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive :where(p,li,a,button,.epi-kicker,.epi-sub,.epi-desc,.epi-more,.epi-back,.epi-detail-no,.epi-accent,.epi-body,.epi-cta){
+  font-family:'Geologica',Arial,sans-serif !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive :where(.epi-head h2,.epi-num,.epi-title,.epi-detail h3,.epi-section h4){
+  font-family:'Forum',Georgia,serif !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive button,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive a{font:inherit}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{padding:var(--section-top) var(--edge) 58px;text-align:center;background:var(--black)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blush);margin-bottom:20px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{font-family:'Forum',Georgia,serif;font-weight:400;font-size:clamp(52px,5.45vw,108px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin:0;white-space:nowrap}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2 span{
+  color:var(--blush);
+  font-family:'Forum',Georgia,serif !important;
+  font-weight:400 !important;
+  letter-spacing:-.025em;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub{margin:26px auto 0;max-width:650px;color:#bdb7b2;font-size:16px;line-height:1.65}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(430px,29vw,575px) clamp(430px,28vw,555px);gap:1px;background:rgba(255,255,255,.12);margin:0 var(--edge) 92px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card{position:relative;overflow:hidden;background:#141414;isolation:isolate;min-width:0;border:0;padding:0;color:#fff;text-align:left}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:nth-child(-n+3){grid-column:span 2}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:nth-child(n+4){grid-column:span 3}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0;transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .45s ease}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="1"] img{object-position:50% 32%}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="2"] img{object-position:50% 39%}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="3"] img{object-position:50% 46%}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="4"] img{object-position:50% 20%}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="5"] img{object-position:50% 32%}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(9,9,9,.44) 0%,rgba(9,9,9,.10) 34%,rgba(9,9,9,.06) 58%,rgba(9,9,9,.36) 100%);transition:background .35s ease}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-base{position:absolute;inset:0;z-index:2;padding:clamp(28px,2.7vw,50px);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-num{font-family:'Forum',Georgia,serif;color:var(--blush);font-size:clamp(60px,4.4vw,86px);line-height:.78;margin:0 0 16px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-rule{width:1px;height:30px;background:var(--blush);margin:0 0 18px 3px;opacity:.9}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-title{font-family:'Forum',Georgia,serif;font-weight:400;text-transform:uppercase;font-size:clamp(29px,2vw,40px);line-height:.96;max-width:360px;margin:0;text-shadow:0 2px 22px rgba(0,0,0,.45)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-reveal{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:24px clamp(28px,2.7vw,50px) clamp(30px,2.7vw,50px);opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-desc{font-family:'Geologica',Arial,sans-serif;font-size:clamp(16px,1vw,19px);line-height:1.55;max-width:360px;margin:0 0 22px;color:rgba(255,255,255,.92);font-weight:300;text-shadow:0 1px 14px rgba(0,0,0,.48)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more{font-family:'Geologica',Arial,sans-serif;pointer-events:auto;display:inline-flex;width:max-content;align-items:center;gap:38px;padding:14px 18px;border:1px solid rgba(246,169,176,.78);background:rgba(9,9,9,.34);color:#fff;text-transform:uppercase;letter-spacing:.09em;font-size:12px;line-height:1;cursor:pointer;transition:.2s}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more:hover{background:var(--blush);color:var(--ink);border-color:var(--blush)}
+
+@media (hover:hover){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:hover img,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:focus-within img{transform:scale(1.035);filter:saturate(.88) contrast(1.04)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:hover:after,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:focus-within:after{background:linear-gradient(180deg,rgba(9,9,9,.52) 0%,rgba(9,9,9,.16) 34%,rgba(9,9,9,.18) 52%,rgba(9,9,9,.82) 100%)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:hover .epi-reveal,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:focus-within .epi-reveal{opacity:1;transform:none}
+
+}
+@media (hover:none){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:after{background:linear-gradient(180deg,rgba(9,9,9,.48) 0%,rgba(9,9,9,.12) 34%,rgba(9,9,9,.18) 54%,rgba(9,9,9,.82) 100%)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-reveal{opacity:1;transform:none}
+
+}:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-modal{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:24px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-modal.open{display:flex}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-dialog{width:min(1560px,97vw);height:min(900px,94vh);background:var(--paper);color:var(--ink);display:grid;grid-template-columns:58% 42%;position:relative;overflow:hidden}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-close{position:absolute;right:22px;top:18px;z-index:9;border:0;background:transparent;color:var(--ink);font-size:46px;line-height:1;font-weight:200;cursor:pointer;padding:0 8px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery{background:#111;position:relative;display:grid;grid-template-rows:1fr 88px;min-width:0;overflow:hidden}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-main{position:relative;overflow:hidden;background:#111}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-main img{width:100%;height:100%;object-fit:cover;display:block}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-back{font-family:'Geologica',Arial,sans-serif;position:absolute;left:24px;top:24px;z-index:3;border:0;background:rgba(9,9,9,.54);color:#fff;padding:11px 14px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:rgba(245,243,242,.92);color:#111;font-family:Georgia,serif;font-size:24px;cursor:pointer;z-index:3}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-arrow.prev{left:18px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-arrow.next{right:18px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-thumbs{display:flex;gap:7px;padding:9px 12px;background:#0d0d0d;overflow-x:auto}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-thumb{width:104px;min-width:104px;height:68px;border:1px solid transparent;background:#222;padding:0;cursor:pointer;opacity:.56;transition:.2s}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-thumb.active{opacity:1;border-color:var(--blush)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-detail{padding:clamp(58px,5vw,88px) clamp(38px,4.4vw,74px) 38px;overflow:auto;display:flex;flex-direction:column}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-detail-no{font-family:'Geologica',Arial,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-bottom:20px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-detail h3{font-family:'Forum',Georgia,serif;font-weight:400;font-size:clamp(42px,4vw,72px);line-height:.9;text-transform:uppercase;margin:0 0 22px;max-width:640px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-accent{font-family:'Geologica',Arial,sans-serif;font-size:18px;line-height:1.45;font-weight:600;text-transform:uppercase;color:var(--wine);max-width:590px;margin:0 0 30px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-body{font-family:'Geologica',Arial,sans-serif;font-size:17px;line-height:1.72;max-width:640px;margin:0 0 30px;color:#4b4743}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-section{border-top:1px solid rgba(10,10,10,.17);padding-top:22px;margin-top:4px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-section h4{font-family:'Forum',Georgia,serif;font-weight:400;font-size:25px;line-height:1.05;text-transform:uppercase;letter-spacing:0;margin:0 0 14px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-section ol,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-section ul{margin:0;padding-left:21px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-section li{font-family:'Geologica',Arial,sans-serif;font-size:16px;line-height:1.62;margin:7px 0;color:#4b4743}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-cta{margin-top:auto;padding-top:28px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-cta a{font-family:'Geologica',Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:25px;width:100%;padding:17px 19px;background:var(--blush);color:var(--ink);text-decoration:none;text-transform:uppercase;font-size:12px;letter-spacing:.09em;transition:.2s}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-cta a:hover{background:var(--coral)}
+
+
+
+/* ===== GLOBAL PAGE GUIDES — synced with HERO / 02 / 03 / 04 ===== */
+@media (min-width:1920px){:where([data-etnika-vibe="06"]) #etnika-process-interactive{--edge:max(180px,calc((100vw - 2600px)/2));}
+
+}
+@media (max-width:1440px){:where([data-etnika-vibe="06"]) #etnika-process-interactive{--edge:max(40px,calc((100vw - 1320px)/2));}
+
+}
+@media (max-width:1100px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{white-space:normal}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{--edge:30px;}
+
+}
+@media (max-width:700px){:where([data-etnika-vibe="06"]) #etnika-process-interactive{--edge:20px;}
+
+}
+
+@media(max-width:1100px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:min(70vw,650px)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:nth-child(n){grid-column:auto}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:nth-child(5){grid-column:1/-1}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-dialog{grid-template-columns:1fr;height:95vh;overflow:auto}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery{min-height:55vh;grid-template-rows:1fr 78px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-detail{overflow:visible}
+
+}
+@media(max-width:700px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{padding:34px var(--edge) 42px;text-align:left}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{font-size:15vw}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{display:block;margin:0 var(--edge) 60px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card{height:660px;border-bottom:1px solid rgba(255,255,255,.12)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-base{padding:28px 20px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-reveal{padding:24px 20px 30px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-title{font-size:34px;max-width:310px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-num{font-size:70px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-desc{font-size:17px;max-width:330px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-modal{padding:0}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-dialog{width:100%;height:100svh}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery{min-height:47vh}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-detail{padding:50px 20px 28px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-close{color:#fff;position:fixed;right:11px;top:8px;text-shadow:0 1px 8px #000}
+
+}:where([data-etnika-vibe="06"]) #etnika-process-v2 strong,
+:where([data-etnika-vibe="06"]) #etnika-process-v2 b{font-weight:400;}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive :where(p,li,a,button,.epi-kicker,.epi-sub,.epi-desc,.epi-more,.epi-back,.epi-detail-no,.epi-accent,.epi-body,.epi-cta,span:not(.epi-num)){
+  font-family:'Geologica',Arial,sans-serif !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive :where(p,li,.epi-kicker,.epi-sub,.epi-desc,.epi-detail-no,.epi-accent,.epi-body){
+  font-weight:200 !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive :where(.epi-head h2,.epi-num,.epi-title,.epi-detail h3,.epi-section h4){
+  font-family:'Forum',Georgia,serif !important;
+  font-weight:400 !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive *{
+  font-family:'Geologica',Arial,sans-serif;
+  font-weight:200;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive :where(.epi-head h2,.epi-num,.epi-title,.epi-detail h3,.epi-section h4){
+  font-family:'Forum',Georgia,serif !important;
+  font-weight:400 !important;
+}
+
+
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery{
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  display:none;
+  background:#080808;
+  color:#fff;
+  font-family:'Geologica',Arial,sans-serif;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery.is-open{
+  display:block;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery,
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery *{
+  box-sizing:border-box;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  padding:28px 34px 24px;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:18px;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-head{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  align-items:center;
+  gap:24px;
+  min-width:0;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-title{
+  min-width:0;
+  font-family:'Forum',Georgia,serif;
+  font-size:clamp(28px,2.35vw,44px);
+  font-weight:400;
+  line-height:1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-counter{
+  font-size:11px;
+  font-weight:200;
+  letter-spacing:.14em;
+  white-space:nowrap;
+  color:rgba(255,255,255,.72);
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-close{
+  width:42px;
+  height:42px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#fff;
+  cursor:pointer;
+  position:relative;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-close::before,
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-close::after{
+  content:"";
+  position:absolute;
+  left:8px;
+  right:8px;
+  top:20px;
+  height:1px;
+  background:currentColor;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-close::before{transform:rotate(45deg);}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-close::after{transform:rotate(-45deg);}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-stage{
+  position:relative;
+  min-height:0;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:#080808;
+  touch-action:pan-y;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-main{
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:58px;
+  height:58px;
+  border:0;
+  background:rgba(8,8,8,.28);
+  color:#fff;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  backdrop-filter:blur(4px);
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-prev{left:0;}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-next{right:0;}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-nav svg{
+  width:28px;
+  height:14px;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-thumbs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  padding-top:2px;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-thumbs::-webkit-scrollbar{
+  display:none;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-thumb{
+  flex:0 0 76px;
+  height:58px;
+  padding:0;
+  border:1px solid transparent;
+  background:#161616;
+  opacity:.48;
+  cursor:pointer;
+  overflow:hidden;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-thumb.is-active{
+  opacity:1;
+  border-color:rgba(255,255,255,.82);
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-thumb img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  filter:grayscale(100%);
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-thumb.is-active img{
+  filter:none;
+}
+body.etnika-gallery-lock{
+  overflow:hidden !important;
+}
+
+
+@media (max-width:700px){:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-inner{
+    padding:18px 16px 16px;
+    gap:12px;
+  }
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-head{
+    grid-template-columns:minmax(0,1fr) auto auto;
+    gap:12px;
+  }
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-title{
+    font-size:25px;
+  }
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-close{
+    width:34px;
+    height:34px;
+  }
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-close::before,
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-close::after{
+    left:6px;
+    right:6px;
+    top:16px;
+  }
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-nav{
+    width:44px;
+    height:52px;
+  }
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-thumb{
+    flex-basis:60px;
+    height:46px;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:where([data-etnika-vibe="06"]) .ee-shell{
+    width:min(calc(100% - 160px),1560px);
+    margin:0 auto;
+    padding:56px 0;
+    display:grid;
+    grid-template-columns:minmax(460px, 1fr) minmax(340px, 500px);
+    gap:clamp(40px,5vw,96px);
+    align-items:center;
+  }
+:where([data-etnika-vibe="06"]) .ee-copy{
+    min-width:0;
+    max-width:700px;
+  }
+:where([data-etnika-vibe="06"]) .ee-title{
+    margin:0 0 clamp(24px,2.8vh,34px);
+    font-family:"Forum", serif;
+    font-size:clamp(46px,4.5vw,76px);
+    font-weight:400;
+    line-height:.92;
+    letter-spacing:-.035em;
+    text-transform:uppercase;
+  }
+:where([data-etnika-vibe="06"]) .ee-title span{
+    color:var(--red);
+  }
+:where([data-etnika-vibe="06"]) .ee-subtitle{
+    margin:0 0 24px;
+    font-family:"Geologica", Arial, sans-serif;
+    font-size:clamp(18px,1.35vw,24px);
+    line-height:1.35;
+    font-weight:300;
+    color:#4a4542;
+  }
+:where([data-etnika-vibe="06"]) .ee-list{
+    border-top:1px solid var(--line);
+    max-width:620px;
+  }
+:where([data-etnika-vibe="06"]) .ee-item{
+    padding:18px 0 19px;
+    border-bottom:1px solid var(--line);
+  }
+:where([data-etnika-vibe="06"]) .ee-item-title{
+    margin:0 0 8px;
+    font-size:clamp(17px,1.18vw,22px);
+    line-height:1.38;
+    font-weight:300;
+    color:#494340;
+  }
+:where([data-etnika-vibe="06"]) .ee-item-price{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:clamp(18px,1.28vw,24px);
+    line-height:1.18;
+    font-weight:300;
+    letter-spacing:-.01em;
+    color:var(--ink);
+  }
+:where([data-etnika-vibe="06"]) .ee-item-price::before{
+    content:"•";
+    font-size:1em;
+    line-height:1.1;
+    color:#2f2a28;
+    margin-top:.02em;
+  }
+:where([data-etnika-vibe="06"]) .ee-item-price small{
+    font-size:.86em;
+    line-height:1.2;
+    font-weight:300;
+    color:#2f2a28;
+  }
+:where([data-etnika-vibe="06"]) .ee-side{
+    justify-self:end;
+    width:min(100%, 380px);
+  }
+:where([data-etnika-vibe="06"]) .ee-visual{
+    position:relative;
+    width:100%;
+    aspect-ratio: 0.72;
+    background:#ddd7d4;
+    overflow:hidden;
+  }
+:where([data-etnika-vibe="06"]) .ee-visual img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+:where([data-etnika-vibe="06"]) .ee-nav{
+    position:absolute;
+    right:24px;
+    bottom:26px;
+    width:142px;
+    z-index:2;
+  }
+:where([data-etnika-vibe="06"]) .ee-nav-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+  }
+:where([data-etnika-vibe="06"]) .ee-nav-btn{
+    width:28px;
+    height:28px;
+    padding:0;
+    border:0;
+    background:transparent;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"Forum", serif;
+    font-size:26px;
+    line-height:1;
+    cursor:pointer;
+    transition:.18s ease;
+  }
+:where([data-etnika-vibe="06"]) .ee-nav-btn:hover{
+    opacity:.72;
+    transform:translateY(-1px);
+  }
+:where([data-etnika-vibe="06"]) .ee-nav-line{
+    width:100%;
+    height:1px;
+    background:rgba(255,255,255,.74);
+  }
+
+
+
+  @media (max-width:1100px){:where([data-etnika-vibe="06"]) .ee-shell{
+      width:min(calc(100% - 56px),960px);
+      padding:42px 0;
+      grid-template-columns:1fr;
+      gap:34px;
+    }
+:where([data-etnika-vibe="06"]) .ee-copy{
+      max-width:none;
+    }
+:where([data-etnika-vibe="06"]) .ee-side{
+      justify-self:start;
+      width:min(100%, 400px);
+    }
+:where([data-etnika-vibe="06"]) .ee-title{
+      font-size:clamp(44px,8vw,66px);
+    }
+
+  }
+
+  @media (max-width:640px){:where([data-etnika-vibe="06"]) .ee-shell{
+      width:100%;
+      padding:32px 20px;
+    }
+:where([data-etnika-vibe="06"]) .ee-title{
+      font-size:clamp(38px,12vw,54px);
+      margin-bottom:22px;
+    }
+:where([data-etnika-vibe="06"]) .ee-item{
+      padding:16px 0 17px;
+    }
+:where([data-etnika-vibe="06"]) .ee-item-title{
+      font-size:18px;
+    }
+:where([data-etnika-vibe="06"]) .ee-item-price{
+      font-size:21px;
+    }
+:where([data-etnika-vibe="06"]) .ee-side{
+      width:100%;
+    }
+:where([data-etnika-vibe="06"]) .ee-nav{
+      right:18px;
+      bottom:18px;
+      width:124px;
+    }
+:where([data-etnika-vibe="06"]) .ee-nav-top{
+      margin-bottom:12px;
+    }
+:where([data-etnika-vibe="06"]) .ee-nav-btn{
+      width:26px;
+      height:26px;
+      font-size:24px;
+    }
+
+  }
+
+
+
+:where([data-etnika-vibe="06"]) #etnika-extra .ee-photo:not(.is-active) .ee-background-switch{
+  opacity:0;visibility:hidden;pointer-events:none;
+}
+
+
+:where([data-etnika-vibe="06"]) .eg-video,
+:where([data-etnika-vibe="06"]) .eg-video video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+:where([data-etnika-vibe="06"]) .eg-video video{
+  display:block;
+  object-fit:cover;
+  object-position:center center;
+}
+:where([data-etnika-vibe="06"]) .eg-shade{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4,4,4,.92) 0%,
+      rgba(4,4,4,.86) 21%,
+      rgba(4,4,4,.68) 36%,
+      rgba(4,4,4,.34) 51%,
+      rgba(4,4,4,.08) 68%,
+      rgba(4,4,4,0) 82%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.08) 0%,
+      rgba(0,0,0,.03) 55%,
+      rgba(0,0,0,.22) 100%
+    );
+}
+:where([data-etnika-vibe="06"]) .eg-shell{
+  position:relative;
+  z-index:2;
+  height:100%;
+  width:100%;
+  padding:
+    clamp(42px,6vh,74px)
+    clamp(24px,4.2vw,80px)
+    clamp(40px,5.2vh,66px);
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+}
+:where([data-etnika-vibe="06"]) .eg-top{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+:where([data-etnika-vibe="06"]) .eg-kicker{
+  margin:0;
+  font-family:"Geologica",Arial,sans-serif;
+  font-size:11px;
+  line-height:1;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.68);
+}
+:where([data-etnika-vibe="06"]) .eg-top-rule{
+  width:72px;
+  height:1px;
+  background:rgba(255,255,255,.26);
+}
+:where([data-etnika-vibe="06"]) .eg-main{
+  align-self:center;
+  width:min(560px,42vw);
+  padding:12px 0;
+}
+:where([data-etnika-vibe="06"]) .eg-title{
+  margin:0 0 clamp(22px,2.8vh,34px);
+  font-family:"Forum",serif;
+  font-size:clamp(48px,min(5.15vw,8.6vh),92px);
+  line-height:.88;
+  font-weight:400;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+}
+:where([data-etnika-vibe="06"]) .eg-title .accent{
+  display:block;
+  color:var(--white);
+  font-style:normal;
+}
+:where([data-etnika-vibe="06"]) .eg-sub{
+  max-width:490px;
+  margin:0 0 clamp(20px,2.7vh,30px);
+  font-family:"Geologica",Arial,sans-serif;
+  font-size:clamp(15px,min(1.05vw,1.9vh),18px);
+  line-height:1.5;
+  font-weight:300;
+  color:rgba(255,255,255,.88);
+}
+:where([data-etnika-vibe="06"]) .eg-facts{
+  max-width:520px;
+  border-top:1px solid var(--line);
+}
+:where([data-etnika-vibe="06"]) .eg-fact{
+  min-height:clamp(53px,7.1vh,68px);
+  display:grid;
+  grid-template-columns:150px 1fr;
+  align-items:center;
+  gap:22px;
+  border-bottom:1px solid var(--line);
+}
+:where([data-etnika-vibe="06"]) .eg-fact strong{
+  font-family:"Forum",serif;
+  font-size:clamp(30px,4.2vh,40px);
+  line-height:1;
+  font-weight:400;
+  white-space:nowrap;
+}
+:where([data-etnika-vibe="06"]) .eg-fact span{
+  font-family:"Geologica",Arial,sans-serif;
+  font-size:clamp(10px,1.45vh,12px);
+  line-height:1.35;
+  font-weight:400;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.72);
+}
+:where([data-etnika-vibe="06"]) .eg-fact.price strong{
+  color:var(--white);
+}
+:where([data-etnika-vibe="06"]) .eg-footer{
+  display:grid;
+  grid-template-columns:minmax(420px,520px) 1fr;
+  gap:48px;
+  align-items:end;
+}
+:where([data-etnika-vibe="06"]) .eg-footer-left{
+  min-width:0;
+}
+:where([data-etnika-vibe="06"]) .eg-note{
+  max-width:445px;
+  margin:0 0 clamp(12px,1.6vh,17px);
+  font-family:"Geologica",Arial,sans-serif;
+  font-size:clamp(11px,1.45vh,13px);
+  line-height:1.48;
+  font-weight:300;
+  color:rgba(255,255,255,.62);
+}
+:where([data-etnika-vibe="06"]) .eg-cta{
+  width:100%;
+  min-height:clamp(54px,6.8vh,62px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:0 22px;
+  background:var(--red);
+  border:1px solid var(--red);
+  color:#fff;
+  text-decoration:none;
+  font-family:"Geologica",Arial,sans-serif;
+  font-size:12px;
+  line-height:1;
+  font-weight:600;
+  letter-spacing:.10em;
+  text-transform:uppercase;
+  transition:.2s ease;
+}
+:where([data-etnika-vibe="06"]) .eg-cta:hover{
+  background:#fff;
+  border-color:#fff;
+  color:#111;
+}
+:where([data-etnika-vibe="06"]) .eg-arrow{
+  font-family:"Forum",serif;
+  font-size:25px;
+  line-height:1;
+  font-weight:400;
+}
+:where([data-etnika-vibe="06"]) .eg-signoff{
+  justify-self:end;
+  align-self:end;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin:0;
+  padding:0 0 1px;
+  font-family:"Geologica",Arial,sans-serif;
+  font-size:11px;
+  line-height:1;
+  font-weight:400;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.60);
+}
+:where([data-etnika-vibe="06"]) .eg-signoff::before{
+  content:"";
+  width:74px;
+  height:1px;
+  background:rgba(255,255,255,.28);
+}
+
+
+/* HEIGHT TUNING */
+@media (max-height:760px){:where([data-etnika-vibe="06"]) .eg-shell{
+    padding-top:34px;
+    padding-bottom:32px;
+  }
+:where([data-etnika-vibe="06"]) .eg-title{
+    font-size:clamp(44px,min(4.7vw,8vh),78px);
+    margin-bottom:18px;
+  }
+:where([data-etnika-vibe="06"]) .eg-sub{margin-bottom:18px}
+:where([data-etnika-vibe="06"]) .eg-fact{min-height:50px}
+:where([data-etnika-vibe="06"]) .eg-note{margin-bottom:10px}
+:where([data-etnika-vibe="06"]) .eg-cta{min-height:52px}
+
+}
+
+/* TABLET */
+@media (max-width:1000px){:where([data-etnika-vibe="06"]) .eg-main{
+    width:min(570px,62vw);
+  }
+:where([data-etnika-vibe="06"]) .eg-footer{
+    grid-template-columns:minmax(360px,500px) 1fr;
+    gap:28px;
+  }
+:where([data-etnika-vibe="06"]) .eg-shade{
+    background:
+      linear-gradient(
+        90deg,
+        rgba(4,4,4,.90) 0%,
+        rgba(4,4,4,.80) 42%,
+        rgba(4,4,4,.34) 72%,
+        rgba(4,4,4,.08) 100%
+      );
+  }
+
+}
+
+/* MOBILE */
+@media (max-width:680px){:where([data-etnika-vibe="06"]) .eg-shell{
+    padding:22px 20px 18px;
+  }
+:where([data-etnika-vibe="06"]) .eg-shade{
+    background:
+      linear-gradient(90deg,rgba(4,4,4,.80),rgba(4,4,4,.60)),
+      linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.24));
+  }
+:where([data-etnika-vibe="06"]) .eg-main{
+    width:100%;
+  }
+:where([data-etnika-vibe="06"]) .eg-title{
+    font-size:clamp(42px,min(13vw,8.2vh),60px);
+  }
+:where([data-etnika-vibe="06"]) .eg-sub{
+    max-width:390px;
+  }
+:where([data-etnika-vibe="06"]) .eg-fact{
+    grid-template-columns:118px 1fr;
+    gap:14px;
+  }
+:where([data-etnika-vibe="06"]) .eg-footer{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+:where([data-etnika-vibe="06"]) .eg-signoff{
+    justify-self:start;
+    font-size:9px;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root{
+  --et-u-edge:max(80px,calc((100vw - 1760px)/2));
+  --et-u-top:clamp(38px,4.8vh,68px);
+  --et-u-bottom:clamp(28px,3.8vh,52px);
+  --et-u-title:clamp(62px,6.25vw,118px);
+  --et-u-body:clamp(14px,min(1.05vw,2.05vh),18px);
+  --et-u-body-line:1.58;
+}
+html,
+body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden}
+body{font-family:'Geologica',Arial,sans-serif;background:#f3f0eb}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+  --edge:var(--et-u-edge) !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{padding-top:var(--et-u-top) !important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{margin-bottom:var(--et-u-bottom) !important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{
+  font-family:'Forum',Georgia,serif !important;
+  font-size:var(--et-u-title) !important;  font-weight:400 !important;
+  line-height:.78 !important;
+  letter-spacing:-.04em !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-desc,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-body{
+  font-family:'Geologica',Arial,sans-serif !important;
+  font-size:var(--et-u-body) !important;
+  font-weight:100 !important;
+  line-height:var(--et-u-body-line) !important;
+  letter-spacing:-.006em !important;
+}
+
+
+/* 1440/laptop rhythm follows the stories/reference title scale. */
+@media (max-width:1440px){:root{
+    --et-u-edge:max(40px,calc((100vw - 1320px)/2));
+    --et-u-title:clamp(58px,6.2vw,90px);
+  }
+
+}
+
+/* Short desktop: same compact top/bottom rhythm used by the first blocks. */
+@media (max-height:820px) and (min-width:1101px){:root{
+    --et-u-top:24px;
+    --et-u-bottom:22px;
+    --et-u-title:clamp(52px,5.35vw,82px);
+    --et-u-body:clamp(12px,min(.9vw,1.75vh),15px);
+    --et-u-body-line:1.5;
+  }
+
+}
+
+@media (min-width:1920px){:root{
+    --et-u-edge:max(180px,calc((100vw - 2600px)/2));
+    --et-u-body:clamp(17px,.88vw,22px);
+  }
+
+}
+
+/* Tablet: natural block height, same page inset and breathing room. */
+@media (max-width:1100px){:root{
+    --et-u-edge:30px;
+    --et-u-top:48px;
+    --et-u-bottom:60px;
+    --et-u-title:62px;
+    --et-u-body:16px;
+    --et-u-body-line:1.55;
+  }
+
+}
+
+/* Mobile: same 20px edge used by HERO / Block 02, no horizontal clipping. */
+@media (max-width:700px){:root{
+    --et-u-edge:20px;
+    --et-u-top:34px;
+    --et-u-bottom:42px;
+    --et-u-title:clamp(44px,14vw,72px);
+    --et-u-body:15px;
+    --et-u-body-line:1.55;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{padding-bottom:var(--et-u-bottom)!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{margin-left:var(--et-u-edge)!important;margin-right:var(--et-u-edge)!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{
+    max-width:100% !important;
+    overflow-wrap:normal;
+    word-break:normal;
+    white-space:normal !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{
+    font-size:clamp(44px,13vw,68px) !important;
+  }
+
+}
+
+:root{
+  --et-u-top:clamp(52px,5.8vh,76px);
+  --et-u-bottom:clamp(52px,5.8vh,76px);
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-kicker,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-detail-no{
+  display:none !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-rule{
+  display:none !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-num{
+  margin:0 0 18px !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub-hint{
+  display:block;
+  margin-top:8px;
+  color:#f2b8c6;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+  padding-top:var(--et-u-top) !important;
+  padding-bottom:clamp(38px,4.5vh,58px) !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{
+  margin-bottom:var(--et-u-bottom) !important;
+}
+
+
+/* Short laptop: compress whitespace, not body copy. */
+@media (max-height:820px) and (min-width:1101px){:root{
+    --et-u-top:32px;
+    --et-u-bottom:32px;
+    --et-u-body:15.5px;
+    --et-u-body-line:1.48;
+  }
+
+}
+
+/* Tablet/mobile: roomy, single-column layouts; no section counters. */
+@media (max-width:1100px){:root{
+    --et-u-top:48px;
+    --et-u-bottom:56px;
+  }
+
+}
+
+@media (max-width:700px){:root{
+    --et-u-top:42px;
+    --et-u-bottom:48px;
+    --et-u-body:16px;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+    padding-top:var(--et-u-top) !important;
+    padding-bottom:36px !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub-hint{margin-top:10px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-num{margin-bottom:14px !important}
+
+}
+
+
+/* Mobile polish after actual rendered checks. */
+@media (max-width:700px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card{
+    height:clamp(390px,108vw,470px) !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-base{
+    padding:24px 20px !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-reveal{
+    padding:20px 20px 24px !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-desc{
+    font-size:16px !important;
+    line-height:1.48 !important;
+    margin-bottom:16px !important;
+  }
+
+}
+
+
+@media (max-width:700px){:where([data-etnika-vibe="06"]) #etnika-stories .story-card:not(.s1) .story-name{
+    font-size:clamp(19px,5.6vw,23px) !important;
+    line-height:1 !important;
+  }
+
+}
+
+:root{
+  --etnika-section-gap:clamp(64px,7vh,96px);
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+  margin-top:var(--etnika-section-gap) !important;
+}
+
+
+/* На планшете отступ остаётся заметным, но не съедает экран. */
+@media (max-width:1100px){:root{
+    --etnika-section-gap:64px;
+  }
+
+}
+
+/* На телефоне блоки тоже не слипаются. */
+@media (max-width:700px){:root{
+    --etnika-section-gap:44px;
+  }
+
+}
+
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{
+  font-family:'Forum',Georgia,serif !important;
+  font-size:clamp(62px,6.25vw,118px) !important;
+  font-weight:400 !important;
+  line-height:.80 !important;
+  letter-spacing:-.04em !important;
+}
+
+
+/* Keep the same heading size on low laptops. Do not reduce it independently. */
+@media (max-height:820px) and (min-width:1101px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{
+    font-size:clamp(58px,5.7vw,92px) !important;
+    line-height:.80 !important;
+  }
+
+}
+
+/* One exact mobile heading scale as well. */
+@media (max-width:700px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{
+    font-size:clamp(48px,14vw,72px) !important;
+    line-height:.82 !important;
+  }
+
+}
+
+
+
+
+
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+  background:#090909 !important;
+  padding:0 !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+  padding-top:clamp(78px,9vh,112px) !important;
+  padding-bottom:clamp(50px,6vh,74px) !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{
+  margin-top:0 !important;
+  margin-bottom:clamp(78px,9vh,112px) !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-rule{
+  display:none !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-num{
+  margin:0 0 16px !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-title{
+  margin:0 !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub{
+  margin-top:28px !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub-hint{
+  display:block !important;
+  margin-top:10px !important;
+}
+
+
+/* ---------- TABLET ---------- */
+@media (max-width:1100px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+    padding-top:72px !important;
+    padding-bottom:46px !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{
+    margin-bottom:72px !important;
+  }
+
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width:700px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+    padding-top:58px !important;
+    padding-bottom:38px !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{
+    margin-bottom:58px !important;
+  }
+
+}
+
+
+
+:root{
+  --etnika-inner-y:clamp(64px,7vh,84px);
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+  padding-top:var(--etnika-inner-y) !important;
+  padding-bottom:clamp(46px,5vh,62px) !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{
+  margin-bottom:var(--etnika-inner-y) !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+}
+
+
+/* Tablet/mobile: still one shared rhythm everywhere. */
+@media (max-width:1100px){:root{ --etnika-inner-y:60px; }
+
+}
+
+@media (max-width:700px){:root{ --etnika-inner-y:46px; }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+    padding-bottom:38px !important;
+  }
+
+}
+
+:root{
+  --etnika-frame-pad:72px;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+  box-sizing:border-box !important;
+  height:calc(100svh + var(--etnika-frame-pad) + var(--etnika-frame-pad)) !important;
+  min-height:calc(640px + var(--etnika-frame-pad) + var(--etnika-frame-pad)) !important;
+  max-height:none !important;
+  padding-top:var(--etnika-frame-pad) !important;
+  padding-bottom:var(--etnika-frame-pad) !important;
+  margin:0 !important;
+  overflow:hidden !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+  display:grid !important;
+  grid-template-rows:auto minmax(0,1fr) !important;
+  background:#090909 !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+  padding:0 var(--edge) 44px !important;
+  align-self:start;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub{
+  margin-top:28px !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 var(--edge) !important;
+  grid-template-rows:1fr 1fr !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card{
+  min-height:0 !important;
+}
+
+
+/* =========================================================
+   TABLET / MOBILE — natural height. No forced viewport frame.
+   ========================================================= */
+@media (max-width:1100px){:root{
+    --etnika-frame-pad:60px;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+    height:auto !important;
+    min-height:0 !important;
+    padding-top:var(--etnika-frame-pad) !important;
+    padding-bottom:var(--etnika-frame-pad) !important;
+    overflow:visible !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+    display:block !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+    padding:0 var(--edge) 42px !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{
+    height:auto !important;
+  }
+
+}
+
+@media (max-width:700px){:root{
+    --etnika-frame-pad:46px;
+  }
+
+}
+
+
+/* =========================================================
+   PROCESS
+   Heading is its own black intro.
+   The PHOTO GRID itself is a full screen: 100vw × 100svh.
+   ========================================================= */
+@media (min-width:1101px){:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+    display:block !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    padding:0 !important;
+    margin:0 !important;
+    overflow:visible !important;
+    background:#090909 !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+    padding:
+      clamp(88px,9vh,118px)
+      var(--edge)
+      clamp(68px,7.5vh,94px) !important;
+    text-align:center !important;
+    background:#090909 !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub{
+    margin-top:28px !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{
+    width:100% !important;
+    height:100svh !important;
+    min-height:640px !important;
+    margin:0 !important;
+    padding:0 !important;
+    display:grid !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    grid-template-rows:1fr 1fr !important;
+    gap:1px !important;
+    background:rgba(255,255,255,.12) !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card{
+    min-width:0 !important;
+    min-height:0 !important;
+    height:auto !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:nth-child(-n+3){
+    grid-column:span 2 !important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:nth-child(n+4){
+    grid-column:span 3 !important;
+  }
+
+}
+
+/* Mobile/tablet keep their natural-flow layouts. */
+@media (max-width:1100px){:where([data-etnika-vibe="06"]) #etnika-process-interactive{
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+
+}
+
+
+
+
+
+:root{
+  --etnika-section-y:64px;
+  --etnika-section-title:clamp(62px,6.25vw,118px);
+  --etnika-font-display:'Forum',Georgia,serif;
+  --etnika-font-ui:'Geologica',Arial,sans-serif;
+  --etnika-text-size:16px;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{
+  font-family:'Forum',Georgia,serif !important;
+  font-size:var(--etnika-section-title) !important;
+  font-weight:400 !important;
+  line-height:.80 !important;
+  letter-spacing:-.04em !important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{
+  padding-top:var(--etnika-section-y) !important;
+  padding-bottom:var(--etnika-section-y) !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE: same rule, just smaller shared spacing.
+   ========================================================= */
+@media (max-width:1100px){:root{
+    --etnika-section-y:56px;
+  }
+
+}
+
+@media (max-width:700px){:root{
+    --etnika-section-y:44px;
+    --etnika-section-title:clamp(48px,14vw,72px);
+  }
+
+}
+
+html{scroll-behavior:smooth}
+html,
+body{background:#f8f8f7;font-family:'Geologica',Arial,sans-serif}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{--red:#a9151d}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid img,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery img{filter:grayscale(1)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{background:#f8f8f8}
+:where([data-etnika-vibe="06"]) #etnika-prices-clear .t7-plan:not([aria-pressed="true"]){opacity:.66}
+:where([data-etnika-vibe="06"]) #etnika-prices-clear .t7-plan:not([aria-pressed="true"]):hover{opacity:1}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"])>section{scroll-margin-top:12px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root{
+  --etnika-nav-height:60px;
+  --etnika-overline-size:clamp(9px,.62vw,11px);
+  --etnika-overline-weight:200;
+  --etnika-menu-item-gap:clamp(26px,2.2vw,38px);
+  --etnika-photo-section-y:clamp(44px,5.5svh,60px);
+}
+
+@media(max-width:700px){:root{--etnika-overline-size:8px;--etnika-photo-section-y:clamp(32px,5svh,44px);}
+}:where([data-etnika-vibe="06"]) #etnika-brand-flight{
+  position:fixed;top:0;left:0;z-index:10021;pointer-events:none;
+  display:none;white-space:nowrap;color:#fff;
+  font:400 110px/.8 'Forum',Georgia,serif;
+  letter-spacing:-.054em;transform-origin:top left;
+  will-change:transform,opacity;
+}
+html{scroll-padding-top:var(--etnika-nav-height);}
+:where([data-etnika-vibe="06"]) section[id]{scroll-margin-top:var(--etnika-nav-height);}
+
+@media(max-width:1340px){:root{--etnika-menu-item-gap:clamp(18px,1.65vw,24px);}
+
+}
+@media(max-width:1160px){:root{--etnika-nav-height:56px;}
+
+}
+@media(prefers-reduced-motion:reduce){:where([data-etnika-vibe="06"]) #etnika-brand-flight{transition:none!important;}
+
+}
+
+:root{
+  --etnika-overline-size:clamp(9px,.62vw,11px);
+  --etnika-overline-weight:200;
+  --etnika-overline-letter-spacing:.13em;
+  --etnika-overline-line:rgba(10,10,10,.16);
+  --etnika-overline-gap:clamp(12px,1vw,20px);
+  --etnika-overline-divider-height:28px;
+}
+
+@media(max-width:700px){:root{--etnika-overline-size:8px;--etnika-overline-gap:10px}
+
+}
+
+:where([data-etnika-vibe="06"]) #etnika-process-interactive{--blush:#f5f3f2!important;--coral:#a9151d!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-num,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2 span{color:#f5f3f2!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-kicker,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub-hint{color:rgba(255,255,255,.70)!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card{
+ background:linear-gradient(110deg,#101010 0%,#2a2a2a 62%,#121212 100%)!important;
+ --subject-x:65%;--subject-y:50%;--focus-x:55%;--focus-y:42%;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="1"]{--subject-x:59%;--subject-y:49%;--focus-x:53%;--focus-y:40%}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="2"]{--subject-x:63%;--subject-y:46%;--focus-x:57%;--focus-y:41%}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="3"]{--subject-x:50%;--subject-y:50%;--focus-x:50%;--focus-y:50%}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="4"]{--subject-x:54%;--subject-y:48%;--focus-x:45%;--focus-y:34%}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="5"]{--subject-x:50%;--subject-y:50%;--focus-x:50%;--focus-y:50%}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card img,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:hover img,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:focus-within img{
+  object-fit:cover!important;object-position:var(--subject-x) var(--subject-y)!important;
+  filter:grayscale(1) contrast(1.06) brightness(.9)!important;
+  transition:filter .35s ease, transform .6s cubic-bezier(.2,.7,.2,1)!important;
+  transform:scale(1)!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:after,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:hover:after,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:focus-within:after{
+ background:linear-gradient(90deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.22) 48%,rgba(0,0,0,.07) 100%),
+ linear-gradient(0deg,rgba(0,0,0,.77) 0%,transparent 38%,rgba(0,0,0,.12) 100%)!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-num{font-size:clamp(54px,4.4vw,78px)!important;line-height:.86!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-title{font-size:clamp(25px,1.9vw,35px)!important;line-height:1.04!important;max-width:420px!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-reveal,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:hover .epi-reveal,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:focus-within .epi-reveal{
+ opacity:1!important;transform:none!important;pointer-events:auto!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-desc{
+ color:#fff!important;font-size:16px!important;line-height:1.43!important;font-weight:300!important;opacity:1!important;
+ text-shadow:0 2px 16px rgba(0,0,0,.75)!important;margin-bottom:12px!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more{
+ color:#fff!important;background:rgba(0,0,0,.70)!important;border:1px solid rgba(255,255,255,.65)!important;
+ font-size:16px!important;line-height:1.2!important;letter-spacing:0!important;padding:10px 15px!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more:focus-visible{
+ color:#fff!important;background:#a9151d!important;border-color:#a9151d!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-thumb.active{border-color:#a9151d!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub-hint{font-size:16px!important}
+
+@media(min-width:701px){:where([data-etnika-vibe="06"]) #etnika-process-interactive{height:100svh!important;min-height:760px!important;padding:clamp(26px,3.2vh,42px) 0!important;
+ overflow:hidden!important;grid-template-rows:auto minmax(0,1fr)!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{padding:0 var(--edge) clamp(16px,2vh,24px)!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{font-size:clamp(45px,4.8vw,78px)!important;line-height:.95!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub{margin-top:10px!important;line-height:1.45!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-sub-hint{display:none!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{height:100%!important;min-height:0!important;margin:0 var(--edge)!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card{min-height:0!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-base{padding:clamp(18px,1.8vw,29px)!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-reveal{padding:12px clamp(18px,1.8vw,29px) clamp(16px,1.6vw,24px)!important}
+
+}
+@media(max-width:700px){:where([data-etnika-vibe="06"]) #etnika-process-interactive{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+ padding:44px 0!important;display:block!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head{padding:0 20px 28px!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-head h2{white-space:normal!important;font-size:clamp(44px,10vw,68px)!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-grid{display:block!important;height:auto!important;margin:0 20px!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card{height:clamp(430px,113vw,580px)!important;min-height:0!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-title{font-size:clamp(27px,7vw,36px)!important}
+
+}
+
+/* Desktop: restore full colour on hover. Keyboard focus behaves the same. */
+@media (hover:hover) and (pointer:fine){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:hover img,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:focus-within img{
+   filter:grayscale(0) contrast(1.03) brightness(.97)!important;
+   transform:scale(1.045)!important;
+ }
+
+}
+
+
+
+:root{
+  --etnika-section-outer:clamp(72px,9svh,112px);
+  --etnika-content-screen:100svh;
+  --etnika-overline-content-gap:clamp(34px,4svh,52px);
+  --etnika-content-grid-gap:clamp(10px,1.4svh,16px);
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) > section[id] h2.etnika-section-heading{
+  font-family:var(--etnika-font-display,'Forum',Georgia,serif)!important;
+  font-size:var(--etnika-section-title,clamp(62px,6.25vw,118px))!important;
+  font-style:normal!important;font-weight:400!important;
+  line-height:.84!important;letter-spacing:-.04em!important;
+  text-transform:uppercase!important;white-space:normal!important;
+  text-wrap:balance!important;transform:none!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) :is(#etnika-block-02-final,#etnika-process-interactive,
+  #etnika-stories,#etnika-space-photo,#etnika-studio-features,
+  #etnika-faq,#etnika-faq-tariffs){--edge:var(--et-u-edge)!important;}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-head{text-align:left!important;}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid{
+  box-sizing:border-box!important;
+  width:calc(100% - 2 * var(--et-u-edge))!important;
+  margin-left:var(--et-u-edge)!important;
+  margin-right:var(--et-u-edge)!important;
+}
+
+
+@media(min-width:1101px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) > section:is(
+   #etnika-block-02-final,#etnika-space-photo,#etnika-stories,
+   #etnika-process-interactive,#etnika-studio-features,#etnika-faq,
+   #etnika-prices-clear,#etnika-extra,#etnika-faq-tariffs,
+   #etnika-gift,#etnika-reviews,#etnika-contacts-source
+ ){
+   box-sizing:border-box!important;height:auto!important;
+   min-height:calc(var(--etnika-content-screen) + 2 * var(--etnika-section-outer))!important;
+   max-height:none!important;
+   padding-top:var(--etnika-section-outer)!important;
+   padding-bottom:var(--etnika-section-outer)!important;
+   margin:0!important;overflow:visible!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive{
+   height:calc(var(--etnika-content-screen) + 2 * var(--etnika-section-outer))!important;
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:auto minmax(0,1fr)!important;
+   --edge:var(--et-u-edge)!important;overflow:hidden!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-head{
+   padding:0 var(--et-u-edge) clamp(20px,2.8svh,34px)!important;
+   align-self:start!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid{
+   height:100%!important;min-height:0!important;max-height:none!important;
+   display:grid!important;
+   grid-template-rows:repeat(2,minmax(0,1fr))!important;
+ }
+
+ /* Do not compress the text or shrink its images just to add whitespace. */
+}
+
+/* Mobile: preserve complete original content and photographs. The content
+   area is at LEAST a full screen, expanding where five cards or long FAQ
+   entries cannot physically fit a phone screen without hiding text. */
+@media(max-width:1100px){:root{
+   --etnika-section-outer:clamp(36px,6svh,60px);
+   --etnika-overline-content-gap:clamp(26px,4svh,38px);
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) > section:is(
+   #etnika-block-02-final,#etnika-space-photo,#etnika-stories,
+   #etnika-process-interactive,#etnika-studio-features,#etnika-faq,
+   #etnika-prices-clear,#etnika-extra,#etnika-faq-tariffs,
+   #etnika-gift,#etnika-reviews,#etnika-contacts-source
+ ){
+   box-sizing:border-box!important;height:auto!important;
+   min-height:calc(var(--etnika-content-screen) + 2 * var(--etnika-section-outer))!important;
+   max-height:none!important;
+   padding-top:var(--etnika-section-outer)!important;
+   padding-bottom:var(--etnika-section-outer)!important;
+   margin:0!important;overflow:visible!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-head{
+   padding-left:var(--et-u-edge)!important;
+   padding-right:var(--et-u-edge)!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid{
+   width:calc(100% - 2 * var(--et-u-edge))!important;
+   margin-left:var(--et-u-edge)!important;
+   margin-right:var(--et-u-edge)!important;
+ }
+
+}
+
+
+/* Deliberate per-section exceptions: do not reapply global 100svh caps. */
+/* 01 · HOW IT WORKS: centered separate introduction; five photographic cards
+   in a true full-window grid, no horizontal gutters on ordinary desktops. */
+@media(min-width:1101px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) > section#etnika-process-interactive{
+   height:auto!important;min-height:0!important;max-height:none!important;
+   padding:0 0 var(--etnika-section-outer)!important;
+   display:block!important;overflow:visible!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-head{
+   width:100%!important;padding:clamp(80px,10svh,120px) var(--et-u-edge) clamp(48px,7svh,88px)!important;
+   background:#090909!important;text-align:center!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-head h2{
+   text-align:center!important;margin-left:auto!important;margin-right:auto!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-sub{
+   margin:clamp(22px,3svh,36px) auto 0!important;max-width:850px!important;text-align:center!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid{
+   /* Owner: only the five photo cards run edge-to-edge; the heading stays in the text grid. */
+   width:100%!important;max-width:none!important;height:100svh!important;
+   min-height:0!important;max-height:none!important;
+   margin:0!important;padding:0!important;
+   display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+   grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:0!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card{
+   border:0!important;box-shadow:none!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid
+   .epi-card:is(:nth-child(1),:nth-child(4)) :is(.epi-base,.epi-reveal){
+   padding-left:var(--et-u-edge)!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid
+   .epi-card:is(:nth-child(3),:nth-child(5)) :is(.epi-base,.epi-reveal){
+   padding-right:var(--et-u-edge)!important;
+ }
+
+}
+@media(max-width:1100px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid{
+   width:100%!important;margin:0!important;padding:0!important;gap:0!important;
+ }
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid :is(.epi-base,.epi-reveal){
+   padding-left:var(--et-u-edge)!important;
+   padding-right:var(--et-u-edge)!important;
+ }
+
+}:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-title{
+ text-wrap:balance!important;hyphens:none!important;
+ word-break:normal!important;overflow-wrap:normal!important;
+}
+
+/* Desktop cards keep the pre-regression hover interaction. */
+@media(hover:hover) and (pointer:fine){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-reveal,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card .epi-reveal{
+   opacity:0!important;visibility:hidden!important;
+   transform:translateY(16px)!important;
+   pointer-events:none!important;
+   transition:opacity .26s ease, transform .26s ease,visibility .26s!important;
+ }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:hover .epi-reveal,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:focus-within .epi-reveal{
+   opacity:1!important;visibility:visible!important;transform:none!important;
+   pointer-events:auto!important;
+ }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-desc{
+   opacity:1!important;
+ }
+
+}
+@media(hover:none),(pointer:coarse){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card .epi-reveal{
+   opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important;
+ }
+
+}:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:hover .epi-more,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:focus-within .epi-more{
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ background:transparent!important;border:1px solid rgba(255,255,255,.85)!important;color:#fff!important;
+ text-shadow:none!important;pointer-events:auto!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more:focus-visible{
+ background:transparent!important;border-color:#fff!important;color:#fff!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive :is(.epi-back,.epi-arrow){
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.85)!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-cta a{
+ opacity:1!important;background:#a9151d!important;color:#fff!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-cta a:hover{background:#781016!important;}
+
+
+:root{--etnika-overline-guide:clamp(58px,6vw,135px);}
+
+
+
+
+
+/* Photo caption frame is centered within the taller photo. The upper
+   annotations and lower caption/arrows have exactly the SAME outside inset.
+   Keeps the photo oversized without drifting typography to its upper half. */
+@media(min-width:1101px){
+  /* The existing ::after provides a mild top/bottom photo-only gradient.
+     Do not cover the text UI or alter the source photograph pixels. */
+}
+
+
+
+
+/* ETNIKA / Why: real one-viewport layout, 11 November 2026.
+   Root cause of the previous regression was a growing right-hand flex column
+   inside an auto-height section. That pushed the photo's bottom BELOW the
+   viewport. The entire desktop section now has an explicit viewport-sized
+   track, and ALL six interactive rows share the remaining track height.
+   Nothing is hidden or scrolls separately. */
+@media (min-width:1101px) {:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-studio-features .b05-item:hover:not(.is-active){
+    background:#f4f4f4!important;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="3"] img{
+  transform:scale(1.19)!important;
+  transform-origin:50% 50%!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="5"] img{
+  /* Slightly larger face than the previous composition while keeping the laptop visible. */
+  object-position:0% 50%!important;
+  transform:scale(1.24)!important;
+  transform-origin:15% 50%!important;
+}
+
+@media(hover:hover) and (pointer:fine) {:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="3"]:hover img,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="3"]:focus-within img{
+    transform:scale(1.235)!important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="5"]:hover img,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card[data-step="5"]:focus-within img{
+    transform:scale(1.285)!important;
+  }
+
+}
+
+
+
+
+:root{
+  --etnika-editorial-heading-gap:calc(
+    var(--etnika-overline-content-gap,clamp(34px,4svh,52px)) +
+    var(--etnika-content-grid-gap,clamp(10px,1.4svh,16px))
+  );
+}
+
+
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card{ cursor:pointer!important; }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card-open{
+  position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;
+  cursor:pointer;color:transparent;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card-open:focus-visible{
+  outline:2px solid #fff;outline-offset:-5px;
+}
+
+@media(hover:hover) and (pointer:fine) {:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more{
+    transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .22s ease!important;
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:hover .epi-more:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-card:focus-within .epi-more:hover{
+    background:rgba(255,255,255,.08)!important;
+    border-color:#fff!important;
+    transform:translateY(-2px);
+  }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more:hover span{transform:translateX(4px);}
+
+}:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more span{display:inline-block;transition:transform .22s ease;}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more:focus-visible{
+  outline:2px solid #fff!important;outline-offset:3px!important;
+  border-color:#fff!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-back{
+  border:0!important;background:transparent!important;color:#fff!important;
+  font-size:16px!important;font-weight:300!important;letter-spacing:0!important;
+  padding:10px 0!important;text-transform:none!important;
+  transition:opacity .22s ease, transform .22s ease!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-back:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-back:focus-visible{
+  background:transparent!important;border:0!important;
+  opacity:.7!important;transform:translateX(-3px);
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery-nav{
+  position:absolute;z-index:4;bottom:clamp(18px,2.2vw,32px);
+  left:clamp(20px,3vw,48px);width:148px;max-width:calc(100% - 40px);
+  display:flex;align-items:center;justify-content:space-between;gap:0;
+  padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.65);
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery-nav .epi-arrow{
+  position:static!important;top:auto!important;left:auto!important;right:auto!important;
+  display:grid!important;place-items:center!important;
+  width:44px!important;height:32px!important;min-width:44px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#fff!important;
+  transform:none!important;opacity:1!important;cursor:pointer;
+  transition:transform .2s ease, opacity .2s ease!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery-nav .epi-arrow svg{
+  display:block;width:25px;height:12px;overflow:visible;pointer-events:none;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery-nav .epi-arrow.prev:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery-nav .epi-arrow.prev:focus-visible{
+  opacity:.65!important;transform:translateX(-3px)!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery-nav .epi-arrow.next:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery-nav .epi-arrow.next:focus-visible{
+  opacity:.65!important;transform:translateX(3px)!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-detail .epi-body,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-detail .epi-section li{
+  font-family:'Geologica',Arial,sans-serif!important;
+  font-size:17px!important;font-weight:200!important;line-height:1.65!important;
+  letter-spacing:-.006em!important;color:#4b4743!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-cta a{
+  font-family:'Geologica',Arial,sans-serif!important;
+  font-size:clamp(16px,1.1vw,18px)!important;
+  line-height:1.25!important;font-weight:300!important;
+  letter-spacing:0!important;transition:background-color .2s ease,transform .2s ease!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-cta a:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-cta a:focus-visible{
+  background:#781016!important;transform:translateY(-2px);
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-cta a span{display:inline-block;transition:transform .2s ease;}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-cta a:hover span{transform:translate(2px,-2px);}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-thumb{
+  transition:opacity .2s ease,border-color .2s ease,transform .2s ease!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-thumb:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-thumb:focus-visible{
+  opacity:1!important;border-color:#fff!important;transform:translateY(-2px);
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-thumb:focus-visible,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery-nav .epi-arrow:focus-visible,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-back:focus-visible,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-close:focus-visible{
+  outline:2px solid #a9151d!important;outline-offset:3px!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-close{
+  transition:color .22s ease,transform .22s ease,opacity .22s ease!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-close:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-close:focus-visible{
+  color:#a9151d!important;transform:rotate(90deg) scale(1.08)!important;opacity:1!important;
+}
+
+@media(hover:none){:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-more:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-gallery-nav .epi-arrow:hover,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .epi-back:hover{transform:none!important;}
+
+}
+@media(prefers-reduced-motion:reduce){:where([data-etnika-vibe="06"]) #etnika-process-interactive :is(.epi-more,.epi-more span,.epi-back,.epi-gallery-nav .epi-arrow,.epi-close,.epi-cta a,.epi-cta a span,.epi-thumb){
+    transition:none!important;
+  }
+
+}
+
+
+
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-prices-clear.ev3 .ev3-modes button:not([aria-pressed="true"]):hover{
+  color:var(--ev3-red,#a9151d)!important;
+  background:transparent!important;
+  border-bottom-color:#d9b9b8!important;
+}
+
+
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery img.gallery-main{object-fit:contain!important;}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-stage{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-stories-gallery .gallery-main{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+
+
+
+
+
+
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photos{grid-column:2;grid-row:1 / 3;display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(12px,1.5vw,25px);align-items:start;align-self:start;padding-top:clamp(15px,2vw,40px)}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo{margin:0;min-width:0;overflow:hidden}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo img{display:block;width:100%;height:auto;object-fit:contain}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo.photo-2{margin-top:clamp(36px,7vw,115px)}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo.photo-3{margin:0 0 0 14%;align-self:start}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo.photo-4{margin-top:clamp(-65px,-4vw,-12px)}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-note{grid-column:1/-1;font-size:var(--etnika-body-size,18px);line-height:1.4;color:#625d59;margin:0;text-align:right}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-why-title{font-family:Forum,Georgia,serif!important;font-size:clamp(40px,3.8vw,65px)!important;line-height:1!important;margin:0 0 22px!important;font-weight:400!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-why-title span{color:#a9151d}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-metrics strong{display:block;font-family:Forum,Georgia,serif;font-size:clamp(25px,2.8vw,45px);font-weight:400;line-height:1}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-metrics span{display:block;font-size:var(--etnika-body-size,18px);line-height:1.4;margin-top:7px;color:#625d59}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-benefits details{border-top:1px solid #dedad6}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-benefits details:last-child{border-bottom:1px solid #dedad6}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-benefits summary{display:grid;grid-template-columns:24px minmax(0,1fr) 22px;align-items:center;gap:10px;cursor:pointer;min-height:54px;font-size:var(--etnika-body-size,18px);font-weight:400;line-height:1.3;list-style:none}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-benefits summary::-webkit-details-marker{display:none}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-benefit-number{font-size:11px;color:#8c7e7b}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-benefit-plus{font-size:22px;color:#a9151d;text-align:right}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-benefit-plus::before{content:"+"}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) details[open] .etnika-benefit-plus::before{content:"−"}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-benefits details p{font-size:var(--etnika-body-size,18px);line-height:1.6;margin:0 0 18px 34px;color:#4d4947}
+
+@media(max-width:900px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photos{grid-column:1;grid-row:2;padding-top:0}
+
+}
+
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) > section#etnika-process-interactive{
+ display:block!important;height:auto!important;min-height:0!important;max-height:none!important;
+ padding:clamp(60px,7vw,112px) 0!important;background:#fff!important;color:#171514!important;
+ overflow:visible!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-head{
+ padding:0 var(--et-u-edge,5vw) clamp(30px,4vw,54px)!important;background:transparent!important;
+ text-align:left!important;width:100%!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-head h2{
+ text-align:left!important;white-space:normal!important;margin:0!important;color:#171514!important;
+ line-height:1!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-head h2 span{color:#a9151d!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-sub{
+ margin:20px 0 0!important;text-align:left!important;color:#514c49!important;
+ max-width:700px!important;font-size:var(--etnika-body-size,18px)!important;line-height:1.55!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid{
+ box-sizing:border-box!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0 var(--et-u-edge,5vw)!important;padding:0!important;background:transparent!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-template-rows:none!important;grid-auto-rows:auto!important;
+ gap:clamp(14px,1.6vw,26px)!important;align-items:start!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card:nth-child(n){
+ grid-column:auto!important;grid-row:auto!important;position:relative!important;display:flex!important;
+ flex-direction:column!important;height:auto!important;min-height:0!important;max-height:none!important;
+ background:transparent!important;color:#191717!important;padding:0!important;overflow:visible!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card img{
+ position:static!important;display:block!important;width:100%!important;height:auto!important;
+ aspect-ratio:3/4!important;object-fit:contain!important;object-position:center!important;
+ background:#efedeb!important;transform:none!important;filter:none!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card:after{display:none!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card:nth-child(n) .epi-base{
+ position:static!important;inset:auto!important;display:block!important;padding:17px 0 0!important;
+ pointer-events:auto!important;color:#191717!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card .epi-num{
+ font-family:Forum,Georgia,serif!important;font-size:26px!important;line-height:1!important;
+ color:#a9151d!important;margin:0 0 12px!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card .epi-rule{display:none!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card .epi-title{
+ font-family:Forum,Georgia,serif!important;font-size:clamp(23px,2.05vw,35px)!important;
+ line-height:1.03!important;color:#191717!important;text-transform:none!important;
+ text-shadow:none!important;max-width:none!important;margin:0!important;overflow-wrap:normal!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card:nth-child(n) .epi-reveal{
+ position:static!important;inset:auto!important;padding:12px 0 0!important;
+ opacity:1!important;visibility:visible!important;transform:none!important;
+ pointer-events:auto!important;display:block!important;background:none!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card .epi-desc{
+ font-size:var(--etnika-body-size,18px)!important;line-height:var(--etnika-body-line-height)!important;font-weight:var(--etnika-body-weight)!important;
+ text-shadow:none!important;color:#514c49!important;margin:0 0 14px!important;max-width:none!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card .epi-more{
+ position:relative!important;display:inline-flex!important;gap:14px!important;
+ padding:8px 0!important;min-height:36px!important;font-size:var(--etnika-body-size,18px)!important;
+ color:#a9151d!important;border:0!important;background:none!important;
+ text-transform:none!important;letter-spacing:0!important;z-index:5!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card .epi-more:hover{text-decoration:underline}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card .epi-card-open{
+ position:absolute!important;inset:0 0 auto 0!important;width:100%!important;height:auto!important;
+ aspect-ratio:3/4!important;z-index:4!important;cursor:pointer!important;
+}
+
+@media(max-width:1100px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photos{grid-column:1!important;grid-row:2!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:36px!important}
+
+}
+@media(max-width:700px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 16px!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card .epi-title{font-size:24px!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid .epi-card .epi-desc{font-size:var(--etnika-body-size,18px)!important}
+
+}
+@media(max-width:360px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .epi-grid{grid-template-columns:1fr!important}
+
+}
+
+:where([data-etnika-vibe="06"]) #etnika-hero.etnika-carousel:not(.is-red) .ec-love{filter:none!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photos{
+ grid-column:2!important;grid-row:1/4!important;display:grid!important;
+ grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)!important;
+ gap:clamp(16px,2.5vw,44px)!important;padding-top:0!important;
+ align-items:start!important;align-self:start!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo-column{display:flex;flex-direction:column;min-width:0;gap:clamp(28px,4.6vw,84px)}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo-column:nth-child(2){padding-top:clamp(85px,12vw,220px)}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo{margin:0!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo img{width:100%!important;height:auto!important;display:block!important;object-fit:contain!important;transform:none!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo.photo-3{width:83%;align-self:end}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo.photo-4{width:100%}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo.photo-5{width:93%;align-self:start}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo.photo-6{width:87%;align-self:end}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-why-title{
+ font-size:clamp(38px,3.6vw,62px)!important;line-height:1.04!important;margin-bottom:clamp(28px,3vw,45px)!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-metrics{gap:20px;margin-bottom:36px}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-benefits summary{font-size:var(--etnika-body-size,18px);min-height:60px}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-secondary{
+ grid-column:1!important;grid-row:3!important;display:grid;
+ grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+ gap:clamp(18px,3vw,52px);align-items:start;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-secondary .photo-7{padding-top:clamp(24px,5vw,92px)}
+
+@media(max-width:1100px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photos{grid-column:1!important;grid-row:2!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-secondary{grid-column:1!important;grid-row:4!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo-column:nth-child(2){padding-top:clamp(45px,10vw,110px)}
+
+}
+@media(max-width:700px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo-column{gap:24px}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-metrics{gap:10px}
+
+}
+
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photos{grid-row:1/3!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo-column{gap:clamp(22px,3vw,54px)!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo.photo-7{width:84%;align-self:end}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photo.photo-8{width:100%;align-self:start}
+
+
+@media(max-width:1100px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) .etnika-editorial-photos{grid-row:2!important}
+
+}
+
+
+
+:where([data-etnika-vibe="06"]) #etnika-site-header[data-hero="true"]:not(.is-open){
+ background:transparent!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-shadow:none!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-site-header[data-tone="light"]:not(.is-open){
+ --esh-ink:#171514;--esh-muted:rgba(23,21,20,.72);
+ --esh-nav-text:#171514;
+}
+:where([data-etnika-vibe="06"]) #etnika-site-header .esh__mobile > a:not(.esh__mobile-book){
+ color:var(--esh-nav-text)!important;
+ opacity:.78!important;
+ font-weight:200!important;
+ transition:opacity .2s ease;
+}
+:where([data-etnika-vibe="06"]) #etnika-site-header[data-tone="light"]:not(.is-open) .esh__social-link img{filter:brightness(0)!important}
+:where([data-etnika-vibe="06"]) #etnika-site-header .esh__mobile > a:not(.esh__mobile-book):is(:hover,:focus-visible){
+ color:var(--esh-nav-text)!important;
+ opacity:1!important;
+}
+:where([data-etnika-vibe="06"]) #etnika-site-header[data-hero="false"]:not(.is-open){
+ background:#fff!important;box-shadow:0 1px 0 rgba(23,21,20,.10)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ --esh-ink:#171514;--esh-muted:rgba(23,21,20,.72);
+ --esh-nav-text:#171514;
+}
+:where([data-etnika-vibe="06"]) #etnika-site-header[data-hero="false"]:not(.is-open) .esh__social-link img{filter:brightness(0)!important}
+
+@media(prefers-reduced-motion:reduce){:where([data-etnika-vibe="06"]) #etnika-site-header .esh__mobile > a:not(.esh__mobile-book){transition:none!important}
+
+}
+
+
+
+:root{
+  --etnika-body-font:'Geologica',Arial,sans-serif;
+  --etnika-body-size:16px;
+  --etnika-body-weight:100;
+  --etnika-body-line-height:1.55;
+  --etnika-body-letter-spacing:-.006em;
+
+  /* Backward-compatible aliases: existing blocks use both systems. */
+  --et-u-body:var(--etnika-body-size);
+  --et-u-body-line:var(--etnika-body-line-height);
+  --etnika-text-size:var(--etnika-body-size);
+}
+
+
+/* Owner-approved desktop body text: 18px at every desktop width. Mobile sizing is unchanged. */
+@media (min-width:761px) {:root{ --etnika-body-size:18px; }
+
+}:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) :is(
+  #etnika-block-02-final .etnika-b02__description,
+  #etnika-process-interactive .epi-sub,
+  #etnika-process-interactive .epi-desc,
+  #etnika-process-interactive .epi-body,
+  #etnika-process-interactive .epi-detail .epi-section li,
+  #etnika-faq .faq-answer p,
+  #etnika-space-photo .spf-intro,
+  #etnika-space-photo .spf-label-sub,
+  #etnika-studio-features .b05-intro,
+  #etnika-studio-features .b05-caption-text,
+  #etnika-studio-features .b05-item-text,
+  #etnika-studio-features .etnika-editorial-benefits details p,
+  #etnika-prices-clear .pc-people,
+  #etnika-prices-clear .pc-features li,
+  #etnika-prices-clear .pc-photo-caption span,
+  #etnika-prices-clear.ev3 .ev3-plan-meta,
+  #etnika-prices-clear.ev3 .ev3-sheet-sub,
+  #etnika-prices-clear.ev3 .ev3-sheet-description,
+  #etnika-prices-clear.ev3 .ev3-feature-list li,
+  #etnika-extra .ee-subtitle,
+  #etnika-extra .ee-item-title,
+  #etnika-faq-tariffs .faq-answer p,
+  #etnika-gift .eg-sub,
+  #etnika-gift .eg-note,
+  #etnika-contacts-source .location-copy p,
+  #etnika-reviews .urw-text,
+  #etnika-reviews .urw-response-text
+){
+  font-family:var(--etnika-body-font)!important;
+  font-size:var(--etnika-body-size)!important;
+  font-weight:var(--etnika-body-weight)!important;
+  line-height:var(--etnika-body-line-height)!important;
+  letter-spacing:var(--etnika-body-letter-spacing)!important;
+}
+
+
+
+
+
+
+
+
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) > section#etnika-process-interactive{padding:var(--etnika-section-outer) 0 calc(var(--etnika-section-outer) * .5)!important;background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-shell{margin:0 var(--et-u-edge);min-width:0}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-kicker{display:flex;align-items:center;gap:16px;margin:0 0 var(--etnika-editorial-heading-gap)!important;font:200 var(--etnika-overline-size,11px)/1.4 Geologica,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-kicker i{height:1px;flex:1;background:#c9c4bf}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-kicker span:last-child{color:#a9151d}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(10px,1vw,18px)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-step{display:contents}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo{grid-column:var(--step);grid-row:1;position:relative;display:block;isolation:isolate;width:100%;aspect-ratio:3/4.6;padding:0;border:0;border-radius:0;background:#b1b1b1;overflow:hidden;cursor:pointer}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 70%;border-radius:0;transform:none;filter:none}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo .p27-mono{z-index:1;opacity:1;transition:opacity 420ms cubic-bezier(.22,.65,.35,1)}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-photo .p27-mono{filter:url(#etnika-process-monochrome)!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo.is-active .p27-mono{opacity:0}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo:focus-visible,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-title:focus-visible{outline:2px solid #a9151d;outline-offset:3px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-heading{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr);align-items:end;gap:clamp(20px,3vw,44px);padding:32px 0 30px}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-heading h2{font:400 var(--etnika-section-title)/.8 Forum,Georgia,serif!important;letter-spacing:-.04em!important;text-transform:uppercase!important;color:#191717!important;margin:0!important;white-space:normal!important;text-align:left!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-heading h2 span{color:#a9151d}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-sub,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-desc{font:100 var(--etnika-body-size,18px)/1.55 Geologica,Arial,sans-serif!important;letter-spacing:-.006em;margin:0!important;color:#292625}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-copy{grid-column:var(--step);grid-row:3;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;border-top:1px solid #d6d0cd;padding:16px 0 0;min-width:0}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-num{font:400 clamp(25px,2vw,34px)/1 Forum,Georgia,serif;color:#a9151d}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-copy h3{margin:0 0 8px;line-height:1.12}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-title{background:none;border:0;padding:0;color:#191717;font:400 clamp(23px,1.7vw,32px)/1.12 Forum,Georgia,serif;text-align:left;cursor:pointer}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-title:hover{color:#a9151d;text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:1300px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-copy{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+@media(max-width:820px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-grid{display:flex;flex-direction:column;gap:24px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-heading{order:-1;display:block;padding:0 0 8px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-sub{margin-top:20px!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:center}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-copy{grid-column:auto;grid-row:auto}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-copy{border:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo .p27-mono{transition:none}
+}:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--p27-gap);grid-column:1/-1;grid-row:1;width:min(100%,calc(var(--p27-photo-h,340px) * 2.97 + 4 * var(--p27-gap)));justify-self:center;align-self:start;min-width:0}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-grid{--p27-gap:clamp(10px,1vw,18px);column-gap:var(--p27-gap)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-strip .p27-photo{grid-column:auto;grid-row:auto;aspect-ratio:430/724}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo img{object-fit:contain;object-position:center}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-heading{padding:clamp(16px,2.4svh,32px) 0 clamp(16px,2.2svh,30px)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-copy{grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:8px;padding-top:12px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-copy>div{display:contents}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-copy h3{margin:0;align-self:center;min-width:0}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-desc{grid-column:1/-1}
+
+@media(min-width:1101px) and (max-height:900px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 26px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-heading h2 br{display:none}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-sub{max-width:350px}
+
+}
+@media(max-width:1100px){:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 18px;align-items:center}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-strip,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-step{display:contents}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-heading{grid-column:1/-1;grid-row:1;display:block;padding:0 0 8px}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-sub{margin-top:20px!important}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-strip .p27-photo{grid-column:1;grid-row:var(--step)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-copy{grid-column:2;grid-row:var(--step);border:0;padding:0;grid-template-columns:minmax(0,1fr);gap:6px}
+
+}:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-heading{
+ grid-column:1/-1;grid-row:1;display:block;padding:0 0 clamp(20px,3svh,32px);width:100%;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-heading h2,
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-heading h2 span{
+ font-family:var(--etnika-font-display,Forum,Georgia,serif)!important;
+ font-size:var(--etnika-section-title)!important;font-weight:400!important;font-style:normal!important;
+ line-height:.84!important;letter-spacing:-.04em!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-heading h2 span{color:#a9151d!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-heading .p27-sub{margin:16px 0 0!important;max-width:none;text-align:left!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-num{font:400 clamp(25px,2vw,34px)/1 Forum,Georgia,serif!important;color:#a9151d!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-title{font:400 clamp(23px,1.7vw,32px)/1.12 Forum,Georgia,serif!important;color:#191717!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-title:hover{color:#a9151d!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-copy h3{margin:0;align-self:baseline}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-copy{align-self:start;align-items:baseline}
+
+@media(min-width:1101px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-heading h2 br{display:none}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-grid{
+  width:100%;max-width:none;margin-inline:0;
+ }
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-strip{grid-row:1;width:100%;justify-self:stretch}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-copy{grid-row:2;grid-template-rows:auto 1fr;padding-top:clamp(24px,2.8svh,32px)}
+
+}
+@media(max-width:1100px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-copy{grid-template-columns:auto minmax(0,1fr)}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-heading{padding-bottom:0}
+
+}:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-copy h3,
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-num{line-height:1.12!important}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-desc{text-wrap:pretty;overflow-wrap:normal;word-break:normal;hyphens:manual}
+
+@media(min-width:1101px){:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-copy{column-gap:12px}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-title{white-space:nowrap}
+
+}
+/* V36: paired photo/caption interaction, stable editorial geometry. */
+@media(min-width:1101px) and (any-pointer:fine),(min-width:1101px) and (pointer:none){:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo img{transform:scale(var(--p27-zoom,1));transform-origin:50% 50%;transition:transform 420ms cubic-bezier(.22,.65,.35,1)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo .p27-mono{opacity:var(--p27-mono-opacity,1);transition:opacity 420ms cubic-bezier(.22,.65,.35,1),transform 420ms cubic-bezier(.22,.65,.35,1)}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-process-interactive .p27-desc{opacity:var(--p27-desc-opacity,0)!important;transform:translateY(var(--p27-desc-offset,8px));transition:opacity 280ms ease,transform 320ms cubic-bezier(.22,.65,.35,1)}
+:where([data-etnika-vibe="06"]) #etnika-process-interactive :is(.p27-photo,.p27-step).is-active{--p27-zoom:1.045;--p27-mono-opacity:0;--p27-desc-opacity:1;--p27-desc-offset:0px}
+
+}
+@media(prefers-reduced-motion:reduce){:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo img,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-photo .p27-mono,
+:where([data-etnika-vibe="06"]) #etnika-process-interactive .p27-desc{transition:none!important;transform:none!important}
+
+}
+
+
+
+
+
+:where([data-etnika-vibe="06"]) #etnika-hero[data-static] .ec-slide:not(.is-current){display:none!important}
+
+
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-space-photo .spf-prev:not(:disabled):hover{transform:translateX(-3px)}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="06"]) #etnika-space-photo .spf-next:not(:disabled):hover{transform:translateX(3px)}
+
+
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:12px;background:#171717;color:#fff;border:0;width:min(94vw,1100px);max-width:94vw;max-height:94dvh;overflow:auto;z-index:2147483647}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog::backdrop{background:rgba(0,0,0,.84)}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog .erpd-head{display:flex;justify-content:space-between;align-items:center;padding:0 6px 10px;gap:12px;font:400 var(--etnika-body-size,18px) Geologica,Arial,sans-serif}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog button{width:44px;height:44px;border:1px solid #888;background:transparent;color:#fff;font-size:23px;cursor:pointer}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog button[hidden]{display:none}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog .erpd-stage{display:flex;justify-content:center;align-items:center;gap:8px;min-width:0}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog img{display:block;max-width:calc(100% - 104px);max-height:76dvh;min-width:0;object-fit:contain}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog .erpd-stage button{flex:none}
+
+@media(max-width:600px){:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog{padding:8px}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog .erpd-stage{position:relative;display:block}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog img{max-width:100%;margin:auto}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog .erpd-stage button{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55)}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog .erpd-prev{left:0}
+:where([data-etnika-vibe="06"]) #etnika-review-photo-dialog .erpd-next{right:0}
+}
+
+
+
+[data-etnika-vibe="06"]{width:100%;max-width:none;min-width:0;margin:0;padding:0;box-sizing:border-box;display:block;font-family:Geologica,Arial,sans-serif}
+</style>
+<div data-etnika-vibe="06" data-etnika-vibe-flow="06">
+<section id="etnika-process-interactive" aria-label="Как проходит весь процесс">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;pointer-events:none"><defs><filter id="etnika-process-monochrome" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".55 .35 .10 0 0  .55 .35 .10 0 0  .55 .35 .10 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .13 .43 .60 .71 .81 .89 .95 1"/><feFuncG type="table" tableValues="0 .13 .43 .60 .71 .81 .89 .95 1"/><feFuncB type="table" tableValues="0 .13 .43 .60 .71 .81 .89 .95 1"/></feComponentTransfer></filter></defs></svg>
+  <div class="p27-shell"><div class="p27-kicker"><span>ЭТНИКА</span><i></i><span>Искусство быть собой</span></div><div class="p27-heading"><h2 class="etnika-section-heading">Как проходит<br> <span>весь процесс</span></h2></div><div class="p27-grid"><div class="p27-strip"><button class="p27-photo" type="button" aria-label="Знакомство: выбрать этап" aria-pressed="false" style="--step:1" data-step="1"><img class="p27-color" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/01-znakomstvo-red.webp" alt="Знакомство" loading="lazy" decoding="async"><img class="p27-mono" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/01-znakomstvo-red.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></button><button class="p27-photo" type="button" aria-label="Первый кадр: выбрать этап" aria-pressed="false" style="--step:2" data-step="2"><img class="p27-color" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/02-pervyi-kadr-red.webp" alt="Первый кадр" loading="lazy" decoding="async"><img class="p27-mono" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/02-pervyi-kadr-red.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></button><button class="p27-photo" type="button" aria-label="Выбор: выбрать этап" aria-pressed="false" style="--step:3" data-step="3"><img class="p27-color" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/03-vybor-red.webp" alt="Выбор" loading="lazy" decoding="async"><img class="p27-mono" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/03-vybor-red.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></button><button class="p27-photo" type="button" aria-label="Съёмка: выбрать этап" aria-pressed="false" style="--step:4" data-step="4"><img class="p27-color" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/04-semka-red.webp" alt="Съёмка" loading="lazy" decoding="async"><img class="p27-mono" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/04-semka-red.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></button><button class="p27-photo" type="button" aria-label="Результат: выбрать этап" aria-pressed="false" style="--step:5" data-step="5"><img class="p27-color" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/05-rezultat-red.webp" alt="Результат" loading="lazy" decoding="async"><img class="p27-mono" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/05-rezultat-red.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></button></div><article class="p27-step" style="--step:1" data-step="1"><div class="p27-copy"><span class="p27-num">01</span><div><h3><button class="p27-title" type="button" aria-label="Подробнее: Знакомство">Знакомство</button></h3><p class="p27-desc">Администратор встречает вас и знакомит со студией.</p></div></div></article><article class="p27-step" style="--step:2" data-step="2"><div class="p27-copy"><span class="p27-num">02</span><div><h3><button class="p27-title" type="button" aria-label="Подробнее: Первый кадр">Первый кадр</button></h3><p class="p27-desc">Перед вами зеркало, пульт и камера за зеркалом — нажмите на пульт и увидите получившийся снимок на экране.</p></div></div></article><article class="p27-step" style="--step:3" data-step="3"><div class="p27-copy"><span class="p27-num">03</span><div><h3><button class="p27-title" type="button" aria-label="Подробнее: Выбор">Выбор</button></h3><p class="p27-desc">Вы можете выбрать белый или цветной фон, пользоваться реквизитом, гардеробом или схемами света, цветные или чёрно‑белые снимки.</p></div></div></article><article class="p27-step" style="--step:4" data-step="4"><div class="p27-copy"><span class="p27-num">04</span><div><h3><button class="p27-title" type="button" aria-label="Подробнее: Съёмка">Съёмка</button></h3><p class="p27-desc">Меняйте позы, пробуйте ракурсы, экспериментируйте с образами — количество кадров не ограничено.</p></div></div></article><article class="p27-step" style="--step:5" data-step="5"><div class="p27-copy"><span class="p27-num">05</span><div><h3><button class="p27-title" type="button" aria-label="Подробнее: Результат">Результат</button></h3><p class="p27-desc">Обработанные фотографии придут вам в течение 24 часов.</p></div></div></article></div></div>
+
+  <div class="epi-modal" aria-hidden="true">
+    <div class="epi-dialog" role="dialog" aria-modal="true" aria-label="Подробнее о процессе">
+      <button class="epi-close" type="button" aria-label="Закрыть">×</button>
+      <div class="epi-gallery">
+        <div class="epi-main">
+          <button class="epi-back" type="button">← Назад</button>
+          <img alt="">
+          <div class="epi-gallery-nav" aria-label="Навигация по фотографиям">
+            <button class="epi-arrow prev" type="button" aria-label="Предыдущее фото">
+              <svg viewBox="0 0 28 12" fill="none" aria-hidden="true"><path d="M27 6H2M7 1 2 6l5 5" stroke="currentColor" stroke-width="1"/></svg>
+            </button>
+            <button class="epi-arrow next" type="button" aria-label="Следующее фото">
+              <svg viewBox="0 0 28 12" fill="none" aria-hidden="true"><path d="M1 6h25M21 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="epi-thumbs"></div>
+      </div>
+      <div class="epi-detail">
+        <div class="epi-detail-no"></div>
+        <h3></h3>
+        <div class="epi-accent"></div>
+        <p class="epi-body"></p>
+        <div class="epi-sections"></div>
+        <div class="epi-cta"><a href="https://n1268189.yclients.com/" target="_blank" rel="noopener">Посмотреть свободные окна <span>↗</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(()=>{
+  const root=document.getElementById('etnika-process-interactive');
+  if(!root) return;
+  const ASSETS={"s1":"https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/01-znakomstvo-red.webp","original_s1":"https://static.tildacdn.com/tild6264-3664-4062-b261-326438376434/fa239ddc-2f27-4d8a-a.png","s2":"https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/02-pervyi-kadr-red.webp","original_s2":"https://static.tildacdn.com/tild3864-3765-4565-b063-636338613134/24ef8b6a-1b82-4dde-8.png","s3":"https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/03-vybor-red.webp","original_s3":"https://static.tildacdn.com/tild3265-3062-4138-b738-316666313932/fb7da258-6f7c-4582-b.png","s4":"https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/04-semka-red.webp","original_s4":"https://static.tildacdn.com/tild6262-6239-4231-b361-643136363234/e7aff60e-c85b-4ddb-9.png","s5":"https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261127/05-rezultat-red.webp","original_s5":"https://static.tildacdn.com/tild3636-3761-4338-a635-323335633566/c85b790c-33af-48a9-9.png","studio":"https://nkuchenov-hash.github.io/etnika-website/site/assets/process-20261112/step-03-studio-red-matched.webp","original_studio":"https://static.tildacdn.com/tild3265-3062-4138-b738-316666313932/fb7da258-6f7c-4582-b.png"};
+  const STEPS=[{"id":1,"title":"Знакомство","desc":"Администратор встречает вас и знакомит со студией.","detailTitle":"Знакомство","accent":"Всё начинается с вашего визита","body":"Администратор встречает вас, показывает пространство, оборудование и объясняет, как всё работает.","sections":[["Перед съёмкой",["Можно подготовить несколько образов.","Гайд по позированию — в подарок."]]],"gallery":["s1","studio"]},{"id":2,"title":"Первый кадр","desc":"Перед вами зеркало, пульт и камера за зеркалом — нажмите на пульт и увидите получившийся снимок на экране.","detailTitle":"Первый кадр","accent":"Вы сами управляете камерой","body":"Перед вами зеркало, камера за зеркалом и пульт. Нажмите на кнопку и увидите снимок на мониторе.","sections":[["Как это работает",["Посмотрите в зеркало.","Нажмите на пульт.","Посмотрите результат на мониторе."]]],"gallery":["s2","s4"]},{"id":3,"title":"Выбор","desc":"Вы можете выбрать белый или цветной фон, пользоваться реквизитом, гардеробом или схемами света, цветные или чёрно-белые снимки.","detailTitle":"Выбор","accent":"Создайте своё настроение","body":"Выбирайте белый или цветной фон, световые схемы, реквизит и образы.","sections":[["В вашем распоряжении",["Зеркало, гримёрная зона и ширма.","Отпариватель для одежды.","Набор реквизита."]]],"gallery":["s3","studio"]},{"id":4,"title":"Съёмка","desc":"Меняйте позы, пробуйте ракурсы, экспериментируйте с образами — количество кадров не ограничено.","detailTitle":"Съёмка","accent":"Только вы, зеркало, камера и пульт","body":"Меняйте позы, пробуйте новые ракурсы и образы. Вы сами выбираете момент каждого кадра.","sections":[["Во время съёмки",["Количество кадров не ограничено.","Цветные и чёрно-белые фотографии за один сет."]]],"gallery":["s4","s2"]},{"id":5,"title":"Результат","desc":"Обработанные фотографии придут вам в течение 24 часов.","detailTitle":"Результат","accent":"Готовые кадры — онлайн в течение 24 часов","body":"Цветокоррекция входит в съёмку. Готовые фотографии передаются онлайн.","sections":[["Что вы получаете",["Неограниченное количество фотографий.","Цветокоррекция готовых кадров.","JPEG-файлы с разрешением от 3000 px.","Исходники по запросу."]]],"gallery":["s5","s4"]}];
+  const grid=root.querySelector('.p27-grid');
+  const strip=grid.querySelector('.p27-strip');
+  const modal=root.querySelector('.epi-modal');
+  const mainImg=root.querySelector('.epi-main img');
+  const thumbs=root.querySelector('.epi-thumbs');
+  const detailNo=root.querySelector('.epi-detail-no');
+  const detailTitle=root.querySelector('.epi-detail h3');
+  const detailAccent=root.querySelector('.epi-accent');
+  const detailBody=root.querySelector('.epi-body');
+  const sections=root.querySelector('.epi-sections');
+  let currentStep=null,currentGallery=[],galleryIndex=0,lastFocus=null;
+
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  // Apply Russian nonbreaking typography at render time; keep approved source copy unchanged.
+  const keepPrepositions=s=>String(s)
+    .replace(/(^|[\s«„(])([авикосуя]|не|ни|на|по|за|от|до|из|во|со|об|без|для|под|над|при|про|через|или|либо|но|да|что|как|чтобы|если)\x20+(?=\S)/giu,
+      (_,leading,word)=>leading+word+'\u00a0')
+    .replace(/(^|[\s«„(])(в\u00a0течение|во\u00a0время|в\u00a0том числе)\x20+(?=\S)/giu,'$1$2\u00a0')
+    .replace(/(\S)\x20+—\x20+/gu,'$1\u00a0— ')
+    .replace(/(\d)\x20+(?=час(?:а|ов)?\b|час(?:а|ов)?[.,!?;:]|час(?:а|ов)?$|px\b|мин(?:ут[аы]?)?(?=[\s.,!?;:]|$)|%)/giu,'$1\u00a0')
+    .replace(/(\d)\x20+(?=час(?:а|ов)?(?:[\s.,!?;:]|$))/giu,'$1\u00a0')
+    .replace(/чёрно-бел/giu,m=>m.replace('-','\u2011'));
+  // A single selection owns both the image and its caption. Hover previews
+  // are temporary; a click pins the pair until a different step is entered.
+  let activeId=null,pinned=false,activeSource=null;
+  const hoverMedia=window.matchMedia('(any-pointer:fine), (pointer:none)');
+  function renderSelection(){
+    grid.querySelectorAll('.p27-photo,.p27-step').forEach(el=>{
+      const active=el.dataset.step===activeId;
+      el.classList.toggle('is-active',active);
+      if(el.classList.contains('p27-photo'))el.setAttribute('aria-pressed',String(active));
+    });
+  }
+  function preview(id,source){
+    if(activeId!==id)pinned=false;
+    activeId=id;activeSource=source;renderSelection();
+  }
+  function leave(id,source,next){
+    if(activeId!==id||pinned||activeSource!==source)return;
+    const target=next&&next.closest?next.closest('.p27-photo,.p27-step'):null;
+    if(target&&target.dataset.step===id)return;
+    activeId=null;activeSource=null;renderSelection();
+  }
+  function select(id){
+    activeId=id;pinned=true;activeSource='click';renderSelection();
+  }
+  STEPS.forEach(step=>{
+    const card=grid.querySelector('.p27-step[data-step="'+step.id+'"]');
+    const photo=strip.querySelector('.p27-photo[data-step="'+step.id+'"]');
+    const id=String(step.id),copy=card.querySelector('.p27-copy');
+    photo.addEventListener('click',()=>select(id));
+    [photo,copy].forEach(el=>{
+      el.addEventListener('pointerenter',e=>{if(hoverMedia.matches&&e.pointerType!=='touch')preview(id,'pointer')});
+      el.addEventListener('pointerleave',e=>{if(hoverMedia.matches&&e.pointerType!=='touch')leave(id,'pointer',e.relatedTarget)});
+      el.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))preview(id,'focus')});
+      el.addEventListener('focusout',e=>leave(id,'focus',e.relatedTarget));
+    });
+    const title=card.querySelector('.p27-title');title.addEventListener('click',()=>openStep(step,title));
+    photo.style.setProperty('--step',step.id);photo.dataset.step=String(step.id);card.dataset.step=String(step.id);
+
+  });
+
+  function renderGallery(){
+    mainImg.src=ASSETS[currentGallery[galleryIndex]];
+    mainImg.alt=currentStep.detailTitle;
+    thumbs.innerHTML='';
+    currentGallery.forEach((key,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='epi-thumb'+(i===galleryIndex?' active':'');
+      const img=document.createElement('img');img.src=ASSETS[key];img.alt='';b.appendChild(img);
+      b.addEventListener('click',()=>{galleryIndex=i;renderGallery()});thumbs.appendChild(b);
+    });
+  }
+  function openStep(step,focusEl){
+    currentStep=step; currentGallery=step.gallery.slice(); galleryIndex=0; lastFocus=focusEl;
+    detailNo.textContent=String(step.id).padStart(2,'0')+' / 05';
+    detailTitle.textContent=keepPrepositions(step.detailTitle);
+    detailAccent.textContent=keepPrepositions(step.accent);
+    detailBody.textContent=keepPrepositions(step.body);
+    sections.innerHTML='';
+    step.sections.forEach(([title,items],idx)=>{
+      const sec=document.createElement('div');sec.className='epi-section';
+      const tag=(step.id===2 && idx===0)?'ol':'ul';
+      sec.innerHTML=`<h4>${esc(keepPrepositions(title))}</h4><${tag}>${items.map(x=>`<li>${esc(keepPrepositions(x))}</li>`).join('')}</${tag}>`;
+      sections.appendChild(sec);
+    });
+    renderGallery();
+    modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow='hidden';
+    root.querySelector('.epi-close').focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';
+    if(lastFocus) lastFocus.focus();
+  }
+  function shift(d){galleryIndex=(galleryIndex+d+currentGallery.length)%currentGallery.length;renderGallery()}
+  root.querySelector('.epi-close').addEventListener('click',closeModal);
+  root.querySelector('.epi-back').addEventListener('click',closeModal);
+  root.querySelector('.epi-arrow.prev').addEventListener('click',()=>shift(-1));
+  root.querySelector('.epi-arrow.next').addEventListener('click',()=>shift(1));
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeModal();if(e.key==='ArrowLeft')shift(-1);if(e.key==='ArrowRight')shift(1)});
+})();
+</script>
+
+
+</div>
+
