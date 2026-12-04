@@ -9,7 +9,7 @@ REPORT.mkdir(parents=True, exist_ok=True)
 results = []
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
-    for width,height in [(390,844),(1536,900),(2560,1440)]:
+    for width,height in [(390,844),(768,1024),(1024,768),(1536,900),(1920,1080),(2560,1440)]:
         page = browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1, is_mobile=width<761, has_touch=width<761)
         issues = []
         try:
@@ -28,6 +28,7 @@ with sync_playwright() as p:
             geometry=page.evaluate("""() => ({
               overflow:document.documentElement.scrollWidth-innerWidth,
               copy:[...document.querySelectorAll('.hero-copy p,.studio-explanation p,.contact-copy p,.types-grid article>p')].map(e=>({text:e.textContent.slice(0,40),size:getComputedStyle(e).fontSize,weight:getComputedStyle(e).fontWeight,font:getComputedStyle(e).fontFamily})),
+              galleryLayout:(()=>{const copy=document.querySelector('#certificate-gallery .gallery-copy'),view=document.querySelector('#certificate-gallery .gallery-view'),h=copy.querySelector('h2'),track=view.querySelector('.gallery-track'),c=copy.getBoundingClientRect(),v=view.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(h);const rects=[...range.getClientRects()];return {textOverflow:Math.max(0,...rects.map(r=>Math.max(r.right-c.right,c.left-r.left))),textOverPhoto:rects.some(r=>r.right>v.left+1&&r.left<v.right-1&&r.bottom>v.top+1&&r.top<v.bottom-1),scrollbar:getComputedStyle(track).scrollbarWidth,photoHeight:track.querySelector('button').getBoundingClientRect().height,photoWidth:track.querySelector('button').getBoundingClientRect().width};})(),
               heroLines:document.querySelectorAll('#certificate-hero .cert-overline').length,
               headerLinks:[...document.querySelectorAll('#etnika-site-header .esh__inner a')].filter(e=>e.getBoundingClientRect().width>0).map(e=>({label:e.textContent.trim()||e.getAttribute('aria-label'),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right})),
               badAnchors:[...document.querySelectorAll('a[href^="#"]')].map(e=>e.getAttribute('href')).filter(h=>h.length>1&&!document.getElementById(h.slice(1))),
@@ -37,6 +38,9 @@ with sync_playwright() as p:
               fonts:[document.fonts.check('400 40px Forum'),document.fonts.check('100 18px Geologica')]
             })""")
             if geometry["overflow"]>2: issues.append({"horizontal_overflow":geometry["overflow"]})
+            gallery=geometry["galleryLayout"]
+            if gallery["textOverflow"]>1 or gallery["textOverPhoto"]: issues.append({"gallery_title_overlap":gallery})
+            if gallery["scrollbar"]!="none": issues.append("Native gallery scrollbar visible")
             if geometry["heroLines"]: issues.append("Unexpected hero overline")
             if geometry["badAnchors"]: issues.append({"bad_anchors":geometry["badAnchors"]})
             if geometry["photos"]!=27 or geometry["designs"]!=3 or geometry["purchase"]!=6: issues.append("Gallery/design/purchase count mismatch")
