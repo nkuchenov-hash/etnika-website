@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261204-special-sets-compact-heading-v7">
+<meta name="etnika-build" content="20261204-special-sets-section-heading-v8">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15710,8 +15710,9 @@ host.dataset.initialized='true';})();
 #etnika-special-sets .ss-card[data-position="0"]{left:calc(2% + var(--ss-fan-shift));transform:rotate(-2deg);z-index:3;cursor:default}
 @media(hover:hover){#etnika-special-sets .ss-card[data-position="2"]:hover{transform:translateX(7px) rotate(5deg) scale(.91)}#etnika-special-sets .ss-card[data-position="1"]:hover{transform:translateX(7px) rotate(2deg) scale(.96)}}
 #etnika-special-sets .ss-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:15px;border-bottom:1px solid var(--ss-line)}
-#etnika-special-sets .ss-set-indicator{display:flex;align-items:baseline;gap:14px}
-#etnika-special-sets .ss-count{font-variant-numeric:tabular-nums;color:var(--red)}
+#etnika-special-sets .ss-section-title{font:400 clamp(26px,2.1vw,38px)/1.12 var(--etnika-font-display);color:#141414;margin:0;letter-spacing:-.02em;min-width:0;text-wrap:balance}
+#etnika-special-sets .ss-set-indicator{display:flex;align-items:center;gap:14px;flex-shrink:0}
+#etnika-special-sets .ss-count{font-variant-numeric:tabular-nums;color:var(--red);white-space:nowrap}
 #etnika-special-sets .ss-arrows{display:flex;gap:10px}
 #etnika-special-sets .ss-controls button{display:grid;place-items:center;width:50px;height:50px;min-width:44px;min-height:44px;border:1px solid rgba(20,20,20,.32);border-radius:50%;background:transparent;color:#141414;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 #etnika-special-sets .ss-controls button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
@@ -15731,19 +15732,22 @@ host.dataset.initialized='true';})();
  #etnika-special-sets .ss-layout{grid-template-columns:1fr;gap:20px}
  #etnika-special-sets .ss-gallery{grid-row:1}
  #etnika-special-sets .ss-stack{--ss-stack-h:min(clamp(300px,53svh,520px),96cqw);--ss-fan-shift:0px}
+ #etnika-special-sets .ss-controls{flex-wrap:wrap;gap:12px}
+ #etnika-special-sets .ss-section-title{flex:1 0 100%}
+ #etnika-special-sets .ss-set-indicator{justify-content:space-between;width:100%}
  #etnika-special-sets .ss-controls button{width:44px;height:44px}
  #etnika-special-sets .ss-title{font-size:var(--etnika-section-title);line-height:.95}
  #etnika-special-sets .ss-copy,#etnika-special-sets .ss-story{gap:20px}
 }
 @media(prefers-reduced-motion:reduce){#etnika-special-sets .ss-card,#etnika-special-sets .ss-dot::before,#etnika-special-sets .ss-controls button{transition:none}}
 </style>
-<section id="etnika-special-sets" aria-label="Специальные сеты">
+<section id="etnika-special-sets" aria-labelledby="etnika-special-sets-heading">
  <div class="ss-top etnika-editorial-top"><span>ЭТНИКА</span><i></i><span>Специальные сеты</span><i></i><span>Для особых задач</span><i></i></div>
  <div class="ss-layout">
   <div class="ss-copy">
-   <div class="ss-controls" role="group" aria-label="Переключение специальных сетов"><div class="ss-set-indicator"><span>Сет</span><span class="ss-count" aria-live="polite">01 / 07</span></div><div class="ss-arrows"><button type="button" class="ss-prev" aria-label="Предыдущий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="ss-next" aria-label="Следующий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+   <div class="ss-controls"><h2 class="ss-section-title" id="etnika-special-sets-heading">Специальные сеты</h2><div class="ss-set-indicator" role="group" aria-label="Переключение специальных сетов"><span class="ss-count" aria-live="polite">01 / 07</span><div class="ss-arrows"><button type="button" class="ss-prev" aria-label="Предыдущий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="ss-next" aria-label="Следующий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div>
    <div class="ss-story">
-   <h2 class="ss-title">Portfolio</h2>
+   <h3 class="ss-title">Portfolio</h3>
    <p class="ss-caption">Модельное и актёрское портфолио</p>
    <ul class="ss-features"><li>Белый фон</li><li>Цветокоррекция nude</li><li>ИИ-ретушь 3 фотографий</li><li>Гайд с модельными и актёрскими позами</li></ul>
    </div>
@@ -15796,7 +15800,7 @@ host.dataset.initialized='true';})();
   });
  }
  stableSlot('.ss-story',(node,set)=>{
-  const title=document.createElement('h2'),caption=document.createElement('p'),features=document.createElement('ul');
+  const title=document.createElement('h3'),caption=document.createElement('p'),features=document.createElement('ul');
   title.className='ss-title';title.textContent=set.short;
   caption.className='ss-caption';caption.textContent=set.caption;
   features.className='ss-features';features.replaceChildren(...set.highlights.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
