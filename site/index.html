@@ -15963,6 +15963,30 @@ host.dataset.initialized='true';})();
 </script>
 
 
+<style id="etnika-gift-actions-20261204">
+
+/* ETNIKA · certificate purchase and details, 2026-12-04.
+   Preserve the existing video, typography, footer and main CTA styling. */
+:is(#etnika-review-flow,[data-etnika-vibe-flow="10"]) > section#etnika-gift .eg-footer-left .eg-actions{
+  display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  align-items:stretch;gap:12px;width:100%;min-width:0;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="10"]) > section#etnika-gift .eg-actions .eg-cta{
+  min-width:0!important;width:100%!important;
+  padding-inline:clamp(12px,1.15vw,22px)!important;gap:10px!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="10"]) > section#etnika-gift .eg-actions .eg-cta > span:first-child{white-space:normal;overflow-wrap:normal;}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="10"]) > section#etnika-gift .eg-actions .eg-cta-secondary{
+  background:transparent!important;border:1px solid rgba(255,255,255,.8)!important;color:#fff!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="10"]) > section#etnika-gift .eg-actions .eg-cta-secondary:is(:hover,:focus-visible){
+  background:#fff!important;border-color:#fff!important;color:#111!important;
+}
+:is(#etnika-review-flow,[data-etnika-vibe-flow="10"]) > section#etnika-gift .eg-actions .eg-cta:focus-visible{outline:2px solid #fff;outline-offset:4px;}
+@media(max-width:700px){
+  :is(#etnika-review-flow,[data-etnika-vibe-flow="10"]) > section#etnika-gift .eg-footer-left .eg-actions{grid-template-columns:minmax(0,1fr);gap:10px;}
+}
+</style>
 <section id="etnika-gift">
 
   <div class="eg-video">
@@ -16014,13 +16038,19 @@ host.dataset.initialized='true';})();
           При заказе оставьте ваши данные — и мы вышлем электронную версию сертификата.
         </p>
 
-        <a class="eg-cta"
-           href="https://o7254.yclients.com/certificates"
-           target="_blank"
-           rel="noopener">
-          <span>Выбрать сертификат</span>
-          <span class="eg-arrow">↗</span>
-        </a>
+        <div class="eg-actions">
+          <a class="eg-cta"
+             href="https://o7254.yclients.com/certificates"
+             target="_blank"
+             rel="noopener">
+            <span>Купить сертификат</span>
+            <span class="eg-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="eg-cta eg-cta-secondary" href="https://etnika-studio.ru/certificate">
+            <span>Подробнее</span>
+            <span class="eg-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
       <p class="eg-signoff">Подарите больше, чем фотосессию. Подарите восхищение собой</p>
@@ -16181,7 +16211,7 @@ host.dataset.initialized='true';})();
         <h2>РАЗДЕЛЫ САЙТА</h2>
         <a href="#etnika-block-02-final">Об услуге</a>
         <a href="#etnika-prices-clear">Цены</a>
-        <a href="#etnika-gift">Подарочный сертификат</a>
+        <a href="https://etnika-studio.ru/certificate">Подарочный сертификат</a>
         <a href="#etnika-space-photo">О студии</a>
         <a href="#etnika-reviews">Отзывы</a>
         <a href="https://etnika-studio.ru/blog" target="_blank" rel="noopener noreferrer">Блог</a>
