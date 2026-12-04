@@ -68,11 +68,30 @@ print('TOTAL', sum(x['original_bytes'] for x in report), '->', sum(x['display_by
 from materialize_studio_sources import materialize
 materialize(target)
 
-# Social cover: exact approved red HERO photograph and repository fonts.
-# No generated scene, no change to the original HERO assets.
-from PIL import ImageDraw, ImageFont
-cover = ImageOps.fit(Image.open(source / 'assets/hero-carousel/hero-paper-wide.jpg').convert('RGB'),
-                     (1200, 630), method=Image.Resampling.LANCZOS, centering=(0.5, 1.0))
+# Social cover: reproduce the HERO's right-column composition using exact source
+# pixels and the original brand artwork. No new scene or modification to HERO.
+from PIL import ImageDraw, ImageFont, ImageChops
+W, H = 1200, 630
+photo = Image.open(source / 'assets/hero-carousel/hero-paper-wide.jpg').convert('RGB')
+# The HERO samples the empty left third as backdrop, with the original
+# centered portrait shifted into the right column and feathered at its edges.
+# Maintain the same floor horizon on both layers to avoid a visible seam.
+scaled_h = 790
+scaled_w = round(photo.width * scaled_h / photo.height)
+offset_y = -165
+offset_x = 895 - scaled_w // 2
+portrait = photo.resize((scaled_w, scaled_h), Image.Resampling.LANCZOS)
+empty = photo.crop((0, 0, photo.width // 3, photo.height))
+empty = empty.resize((W, scaled_h), Image.Resampling.LANCZOS)
+cover = Image.new('RGB', (W, H))
+cover.paste(empty, (0, offset_y))
+# Feather only the empty paper outside the subject, not the subject itself.
+mask_line = Image.new('L', (scaled_w, 1))
+mask_line.putdata([round(255 * min(1, max(0, i/(scaled_w*.27)), max(0, (scaled_w-1-i)/(scaled_w*.12)))) for i in range(scaled_w)])
+mask = mask_line.resize((scaled_w, scaled_h))
+cover.paste(portrait, (offset_x, offset_y), mask)
+# Fill the final five pixels from the same floor rather than introducing a bar.
+cover.paste(cover.crop((0, 624, W, 625)).resize((W, 5)), (0, 625))
 draw = ImageDraw.Draw(cover)
 font_dir = source / 'assets/fonts'
 forum = font_dir / 'Forum-Regular.ttf'
@@ -90,21 +109,25 @@ def fit_cover_text(text, path, size, limit, weight=None):
         f = cover_font(path, size, weight)
     return f
 white = (255,255,255)
-x = 60
-draw.text((x, 150), 'СТУДИЯ АВТОПОРТРЕТА', font=cover_font(geo, 20, 400), fill=white, anchor='lt')
-brand = fit_cover_text('ЭТНИКА', forum, 110, 365)
-draw.text((x, 190), 'ЭТНИКА', font=brand, fill=white, anchor='lt')
+x = 70
+# Clear two-column hierarchy. No extra location/kicker competing with the logo.
+brand = fit_cover_text('ЭТНИКА', forum, 145, 460)
+brand_y = 193
+draw.text((x, brand_y), 'ЭТНИКА', font=brand, fill=white, anchor='lt')
 heart = Image.open(source / 'assets/hero-carousel/love-heart-reference.png').convert('RGBA')
-heart.thumbnail((70, 77), Image.Resampling.LANCZOS)
+heart.thumbnail((90, 100), Image.Resampling.LANCZOS)
 white_heart = Image.new('RGBA', heart.size, (255,255,255,0))
 white_heart.putalpha(heart.getchannel('A'))
-cover.paste(white_heart, (int(x+draw.textlength('ЭТНИКА',font=brand)+14),190), white_heart)
-headline = fit_cover_text('Профессиональные снимки', forum, 40, 440)
-draw.text((x, 300), 'Профессиональные снимки', font=headline, fill=white, anchor='lt')
-draw.text((x, 346), 'без фотографа', font=headline, fill=white, anchor='lt')
-draw.text((x, 418), 'Москва · Автозаводская', font=cover_font(geo, 20, 400), fill=white, anchor='lt')
+heart_x = int(x+draw.textlength('ЭТНИКА',font=brand)+14)
+cover.paste(white_heart, (heart_x, brand_y-3), white_heart)
+headline = fit_cover_text('Профессиональные снимки', forum, 43, 560)
+draw.text((x, 344), 'Профессиональные снимки', font=headline, fill=white, anchor='lt')
+draw.text((x, 395), 'без фотографа', font=headline, fill=white, anchor='lt')
+assert heart_x + heart.width < 650
 out = target / 'assets/hero-carousel/etnika-social-cover.jpg'
-cover.save(out, 'JPEG', quality=94, subsampling=0, optimize=True)
+cover.save(out, 'JPEG', quality=95, subsampling=0, optimize=True)
+# Versioned filename also bypasses stale social/browser caches.
+cover.save(out.with_name('etnika-social-cover-v2.jpg'), 'JPEG', quality=95, subsampling=0, optimize=True)
 with Image.open(out) as check:
-    assert check.size == (1200,630)
-print('ETNIKA social cover:', out, flush=True)
+    assert check.size == (W,H)
+print('ETNIKA social cover v2:', out, flush=True)
