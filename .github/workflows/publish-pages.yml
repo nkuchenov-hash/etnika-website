@@ -49,7 +49,15 @@ jobs:
           cp site/tariffs-draft.html _site/site/tariffs-draft.html
           cp site/stories-variants.html _site/site/stories-variants.html
           cp site/typography-preview.html _site/site/typography-preview.html
-          python3 scripts/prepare_certificate.py _site/site/certificate.html
+          if ! python3 scripts/prepare_certificate.py _site/site/certificate.html; then
+            echo '::warning::Original certificate HTML not available by HTTP; trying Chromium'
+            if python3 -m pip install --disable-pip-version-check playwright==1.51.0 && python3 -m playwright install chromium && python3 scripts/prepare_certificate.py _site/site/certificate.html; then
+              echo 'Original certificate prepared using browser fallback'
+            else
+              echo '::warning::Certificate redesign unavailable; publishing the previous preview with an explicit warning, not blocking the main website'
+              python3 -c 'from pathlib import Path; p=Path("site/certificate.html"); s=p.read_text(encoding="utf-8"); s=s.replace("<main>", "<main><aside role=\"status\" style=\"padding:16px 24px;background:#fff;color:#a9151d;font-size:18px\">Предыдущий черновик. Новая версия на основе оригинальной страницы ещё не опубликована.</aside>", 1); Path("_site/site/certificate.html").write_text(s,encoding="utf-8")'
+            fi
+          fi
           cp site/etnika-map.css site/etnika-map.js _site/site/
           cp site/prices-v3.css site/prices-v3.js _site/site/
           cp -R site/assets _site/site/
