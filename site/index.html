@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261204-no-extra-services-v2">
+<meta name="etnika-build" content="20261204-special-sets-borderless-v3">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15717,10 +15717,10 @@ host.dataset.initialized='true';})();
 #etnika-special-sets .ss-book:hover{background:#761017}
 #etnika-special-sets .ss-gallery{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;align-items:center}
 #etnika-special-sets .ss-stack{display:block;position:relative;isolation:isolate;width:100%;height:clamp(380px,61svh,780px);border:0;background:transparent;padding:0;cursor:pointer;touch-action:pan-y}
-#etnika-special-sets .ss-print{position:absolute;top:3%;height:94%;width:61%;object-fit:contain;object-position:center;background:#faf9f7;border:5px solid #fff;box-shadow:0 10px 22px #0002;transition:transform .35s ease}
-#etnika-special-sets .ss-print:nth-child(1){left:30%;transform:rotate(8deg) scale(.91);z-index:1}
-#etnika-special-sets .ss-print:nth-child(2){left:19%;transform:rotate(3deg) scale(.96);z-index:2}
-#etnika-special-sets .ss-print:nth-child(3){left:6%;transform:rotate(-3deg);z-index:3}
+#etnika-special-sets .ss-print{position:absolute;display:block;top:3%;height:94%;width:auto;max-width:61%;aspect-ratio:2/3;object-fit:cover;object-position:center;background:transparent;border:0;padding:0;box-shadow:none;border-radius:0;transition:transform .35s ease}
+#etnika-special-sets .ss-print:nth-child(1){left:35%;transform:rotate(5deg) scale(.91);z-index:1}
+#etnika-special-sets .ss-print:nth-child(2){left:21%;transform:rotate(2deg) scale(.96);z-index:2}
+#etnika-special-sets .ss-print:nth-child(3){left:6%;transform:rotate(-2deg);z-index:3}
 #etnika-special-sets .ss-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #etnika-special-sets .ss-controls button{font:inherit;font-weight:400;display:grid;place-items:center;min-height:44px;min-width:48px;background:none;border:1px solid var(--ss-line);color:#141414;cursor:pointer}
 #etnika-special-sets .ss-controls button:hover{border-color:var(--red);color:var(--red)}
