@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261204-special-sets-front-hover-v9">
+<meta name="etnika-build" content="20261204-special-sets-launch-two-v10">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15754,7 +15754,7 @@ host.dataset.initialized='true';})();
  <div class="ss-top etnika-editorial-top"><span>ЭТНИКА</span><i></i><span>Специальные сеты</span><i></i><span>Для особых задач</span><i></i></div>
  <div class="ss-layout">
   <div class="ss-copy">
-   <div class="ss-controls"><h2 class="ss-section-title" id="etnika-special-sets-heading">Специальные сеты</h2><div class="ss-set-indicator" role="group" aria-label="Переключение специальных сетов"><span class="ss-count" aria-live="polite">01 / 07</span><div class="ss-arrows"><button type="button" class="ss-prev" aria-label="Предыдущий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="ss-next" aria-label="Следующий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div>
+   <div class="ss-controls"><h2 class="ss-section-title" id="etnika-special-sets-heading">Специальные сеты</h2><div class="ss-set-indicator" role="group" aria-label="Переключение специальных сетов"><span class="ss-count" aria-live="polite">01 / 02</span><div class="ss-arrows"><button type="button" class="ss-prev" aria-label="Предыдущий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="ss-next" aria-label="Следующий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div>
    <div class="ss-story">
    <h3 class="ss-title">Portfolio</h3>
    <p class="ss-caption">Модельное и актёрское портфолио</p>
@@ -15762,7 +15762,7 @@ host.dataset.initialized='true';})();
    </div>
    <div class="ss-meta"><span class="ss-time">30 минут</span><span class="ss-people">до 1 человека</span></div>
    <div class="ss-prices"><div class="ss-price"><span>Будни</span><strong class="ss-weekday">3 500 ₽</strong></div><div class="ss-price"><span>Выходные</span><strong class="ss-weekend">4 200 ₽</strong></div></div>
-   <a class="ss-book" href="#etnika-prices-clear">Выбрать этот сет <span aria-hidden="true">↗</span></a>
+   <a class="ss-book" href="https://n1268189.yclients.com/">Выбрать этот сет <span aria-hidden="true">↗</span></a>
   </div>
   <div class="ss-gallery" role="group" aria-label="Фотографии выбранного сета">
    <div class="ss-stack" role="group" aria-label="Выберите фотографию">
@@ -15782,9 +15782,14 @@ host.dataset.initialized='true';})();
 (function(){
  const section=document.getElementById('etnika-special-sets'),host=document.getElementById('etnika-tariff-host');
  if(!section||!host||!Array.isArray(host.etnikaSpecialSets))return;
- const sets=host.etnikaSpecialSets;
+ // Publication allowlist: append an approved set name here to launch it.
+ const enabledSetNames=['Portfolio','Party Day'];
+ const allSets=host.etnikaSpecialSets;
+ const activeIndices=enabledSetNames.map(name=>allSets.findIndex(set=>set.short===name)).filter(i=>i>=0);
+ const sets=activeIndices.map(i=>allSets[i]);
+ if(!sets.length)return;
  const p='assets/portfolio/goals-20261127/',q='assets/portfolio/goals-20261201/',e='assets/extra/',c='assets/curated/';
- const photos=[
+ const allPhotos=[
  [p+'portfolio.jpg',c+'look-editorial-alt.jpg',e+'tariff-white-approved.webp'],
  [q+'business.jpg',c+'look-editorial-alt.jpg',p+'portfolio.jpg'],
  [p+'art.jpg',e+'tariff-white-approved.webp',q+'individual.jpg'],
@@ -15793,6 +15798,7 @@ host.dataset.initialized='true';})();
  [p+'birthday.jpg',p+'friends.jpg',q+'date.jpg'],
  [q+'marketplace.jpg',q+'business.jpg',e+'tariff-white-approved.webp']
  ];
+ const photos=activeIndices.map(i=>allPhotos[i]);
  let selected=0,photo=0;
  const find=x=>section.querySelector(x),cards=Array.from(section.querySelectorAll('.ss-card')),dots=Array.from(section.querySelectorAll('.ss-dot'));
  const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
@@ -15839,7 +15845,6 @@ host.dataset.initialized='true';})();
  let touchStart=null;
  find('.ss-stack').addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY}},{passive:true});
  find('.ss-stack').addEventListener('touchend',e=>{if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){const n=photos[selected].length;photo=(photo+(dx<0?1:-1)+n)%n;renderPhotos();if(e.cancelable)e.preventDefault()}},{passive:false});
- find('.ss-book').addEventListener('click',()=>{const root=host.shadowRoot;if(!root)return;root.querySelector('[data-format="set"]')?.click();root.querySelector('[data-set-choice="'+selected+'"]')?.click()});
  render();
 })();
 </script>
