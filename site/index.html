@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261204-special-sets-stable-v6">
+<meta name="etnika-build" content="20261204-special-sets-compact-heading-v7">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15683,6 +15683,8 @@ host.dataset.initialized='true';})();
 #etnika-special-sets .ss-slot>*{grid-area:1/1;min-width:0}
 #etnika-special-sets .ss-slot>[data-ss-sizing]{visibility:hidden;pointer-events:none;user-select:none}
 #etnika-special-sets .ss-slot>[data-ss-current]{align-self:start}
+#etnika-special-sets .ss-story{display:grid;gap:clamp(20px,2.7svh,34px);align-content:start;min-width:0}
+#etnika-special-sets .ss-story-slot>[data-ss-current]{align-self:center}
 #etnika-special-sets .ss-title{font:400 var(--etnika-section-title)/.91 var(--etnika-font-display);letter-spacing:-.04em;margin:0;overflow-wrap:normal;text-wrap:balance}
 #etnika-special-sets .ss-caption,#etnika-special-sets .ss-features,#etnika-special-sets .ss-meta,#etnika-special-sets .ss-prices,#etnika-special-sets .ss-controls,#etnika-special-sets .ss-book{
  font-family:var(--etnika-body-font,'Geologica',Arial,sans-serif);
@@ -15731,7 +15733,7 @@ host.dataset.initialized='true';})();
  #etnika-special-sets .ss-stack{--ss-stack-h:min(clamp(300px,53svh,520px),96cqw);--ss-fan-shift:0px}
  #etnika-special-sets .ss-controls button{width:44px;height:44px}
  #etnika-special-sets .ss-title{font-size:var(--etnika-section-title);line-height:.95}
- #etnika-special-sets .ss-copy{gap:20px}
+ #etnika-special-sets .ss-copy,#etnika-special-sets .ss-story{gap:20px}
 }
 @media(prefers-reduced-motion:reduce){#etnika-special-sets .ss-card,#etnika-special-sets .ss-dot::before,#etnika-special-sets .ss-controls button{transition:none}}
 </style>
@@ -15740,9 +15742,11 @@ host.dataset.initialized='true';})();
  <div class="ss-layout">
   <div class="ss-copy">
    <div class="ss-controls" role="group" aria-label="Переключение специальных сетов"><div class="ss-set-indicator"><span>Сет</span><span class="ss-count" aria-live="polite">01 / 07</span></div><div class="ss-arrows"><button type="button" class="ss-prev" aria-label="Предыдущий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="ss-next" aria-label="Следующий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+   <div class="ss-story">
    <h2 class="ss-title">Portfolio</h2>
    <p class="ss-caption">Модельное и актёрское портфолио</p>
    <ul class="ss-features"><li>Белый фон</li><li>Цветокоррекция nude</li><li>ИИ-ретушь 3 фотографий</li><li>Гайд с модельными и актёрскими позами</li></ul>
+   </div>
    <div class="ss-meta"><span class="ss-time">30 минут</span><span class="ss-people">до 1 человека</span></div>
    <div class="ss-prices"><div class="ss-price"><span>Будни</span><strong class="ss-weekday">3 500 ₽</strong></div><div class="ss-price"><span>Выходные</span><strong class="ss-weekend">4 200 ₽</strong></div></div>
    <a class="ss-book" href="#etnika-prices-clear">Выбрать этот сет <span aria-hidden="true">↗</span></a>
@@ -15791,9 +15795,14 @@ host.dataset.initialized='true';})();
    fill(sizing,set);slot.append(sizing);
   });
  }
- stableSlot('.ss-title',(node,set)=>{node.textContent=set.short});
- stableSlot('.ss-caption',(node,set)=>{node.textContent=set.caption});
- stableSlot('.ss-features',(node,set)=>{node.replaceChildren(...set.highlights.map(text=>{const li=document.createElement('li');li.textContent=text;return li}))});
+ stableSlot('.ss-story',(node,set)=>{
+  const title=document.createElement('h2'),caption=document.createElement('p'),features=document.createElement('ul');
+  title.className='ss-title';title.textContent=set.short;
+  caption.className='ss-caption';caption.textContent=set.caption;
+  features.className='ss-features';features.replaceChildren(...set.highlights.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
+  node.append(title,caption,features);
+ });
+ find('.ss-story').parentElement.classList.add('ss-story-slot');
  stableSlot('.ss-meta',(node,set)=>{const time=document.createElement('span'),people=document.createElement('span');time.textContent=set.mins+' минут';people.textContent=set.people;node.append(time,people)});
  function renderPhotos(){
   const group=photos[selected];
