@@ -54,10 +54,10 @@ jobs:
           assert pathlib.Path('site/index.html').is_file(), 'Site source missing'
           from html.parser import HTMLParser
           site_paths=list(pathlib.Path('site').glob('*.html'))
-          assert {p.name for p in site_paths}=={'index.html','tariffs-draft.html','stories-variants.html','typography-preview.html'}, 'Unexpected public site entry point'
+          assert {p.name for p in site_paths}=={'index.html','tariffs-draft.html','stories-variants.html','typography-preview.html','certificate.html'}, 'Unexpected public site entry point'
           for path in site_paths:
             if path.name!='index.html':
-              assert 'noindex,nofollow' in path.read_text(encoding='utf-8'), 'Review draft must not be indexed: '+path.name
+              assert 'noindex,nofollow' in path.read_text(encoding='utf-8').replace(' ',''), 'Review draft must not be indexed: '+path.name
           canonical=pathlib.Path('site/index.html').read_text(encoding='utf-8')
           assert canonical.count('id="etnika-hero"')==1, 'Canonical site must have one HERO'
           assert 'id="etnika-extra"' not in canonical, 'Removed extra services must not return'

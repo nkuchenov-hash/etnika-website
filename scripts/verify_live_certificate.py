@@ -85,8 +85,8 @@ with sync_playwright() as p:
             # Compare the shared sections to the current homepage at the same viewport.
             def shared_geometry(tab):
                 return tab.evaluate("""() => {
-                    const selectors=['#etnika-contacts-source','.location-map','.location-copy','.location-copy h2','.location-copy .address','.location-copy p.etnika-route','.contact-grid','.location-copy .btn','#etnika-reviews','.etnika-reviews-overline','.etnika-reviews-heading'];
-                    return Object.fromEntries(selectors.map(s=>{const e=document.querySelector(s),c=getComputedStyle(e),r=e.getBoundingClientRect();return [s,{width:r.width,fontSize:c.fontSize,fontFamily:c.fontFamily,lineHeight:c.lineHeight,paddingTop:c.paddingTop,paddingBottom:c.paddingBottom,background:c.backgroundColor}]}))
+                    const selectors=['#etnika-contacts-source','.location-map','.location-copy','#etnika-contacts-source h2','.location-copy .address','.location-copy p.etnika-route','.contact-grid','.location-copy .btn','#etnika-reviews','.etnika-reviews-overline','.etnika-reviews-heading'];
+                    return Object.fromEntries(selectors.map(s=>{const e=document.querySelector(s);if(!e)throw new Error('Missing shared component: '+s);const c=getComputedStyle(e),r=e.getBoundingClientRect();return [s,{width:r.width,fontSize:c.fontSize,fontFamily:c.fontFamily,lineHeight:c.lineHeight,paddingTop:c.paddingTop,paddingBottom:c.paddingBottom,background:c.backgroundColor}]}))
                 }""")
             home=browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1,is_mobile=width<761,has_touch=width<761)
             try:

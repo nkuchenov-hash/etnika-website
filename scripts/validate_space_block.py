@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site/index.html'
 OUT = ROOT / 'reports'
-ALLOWED = {'assets/studio/december-hall-mirror.jpg', 'assets/studio/december-hall-lounge.jpg'}
+EXPECTED = [('Зал 46 м²', 2), ('Лаунж-зона', 4), ('Реквизит', 8), ('Оборудование', 2)]
 
 def static_checks():
     html = SITE.read_text(encoding='utf-8')
@@ -18,15 +18,18 @@ def static_checks():
     data = re.search(r'var sections=(\[.*?\]);', html[match.end():], re.S)
     assert data, 'Missing gallery data'
     groups = json.loads(data.group(1))
-    assert [g['name'] for g in groups] == ['Зал 46 м²','Профессиональный свет','Лаунж-зона','Реквизит','Зеркало 2×2 м']
-    assert section.count('class="spf-tab') == 5
+    assert [(g['name'], len(g['photos'])) for g in groups] == EXPECTED
+    assert [p['image'] for p in groups[-1]['photos']] == ['assets/studio/december-mirror-beige.png','assets/studio/mirror-studio.webp']
+    assert [p['position'] for p in groups[-1]['photos']] == ['50% 25%','50% 30%']
+    assert groups[-2]['photos'][-1]['image'] == 'assets/studio/wardrobe-rental.webp'
+    assert section.count('class="spf-tab') == 4
     assert section.count('class="spf-main-img') == 0 and section.count('class="spf-img spf-main-img"') == 1
     assert 'class="spf-side"' not in section
     assert section.count('<svg viewBox="0 0 28 12"') == 2
     for g in groups:
         assert g['photos']
         for p in g['photos']:
-            assert p['image'] in ALLOWED and (ROOT/'site'/p['image']).is_file(), p
+            assert p['image'].startswith('assets/studio/') and (ROOT/'site'/p['image']).is_file(), p
             assert p['title'] and p['sub'], p
             if 'crop' in p:
                 x,y,w,h = p['crop']
@@ -68,7 +71,7 @@ def render_checks(groups):
                         const inside=(a,z)=>a.left>=z.left-1&&a.right<=z.right+1&&a.top>=z.top-1&&a.bottom<=z.bottom+1;
                         return {overlay:inside(m,f)&&inside(c,f)&&inside(n,f)&&inside(t,f)&&inside(d,f),
                         noCollision:c.bottom<=m.top+1, navBelow:nav.top>=f.bottom-1&&nav.bottom<=sbox.bottom+1,
-                        noOverflow:s.scrollWidth<=s.clientWidth+1, ratio:i.width/i.height,
+                        noOverflow:s.scrollWidth<=s.clientWidth+1, fullFrame:inside(i,f)&&inside(f,i), fit:getComputedStyle(q('.spf-main-img')).objectFit,
                         gradient:getComputedStyle(q('.spf-photo-frame'),'::after').backgroundImage,
                         shadow:getComputedStyle(q('.spf-label-title')).textShadow,
                         font:getComputedStyle(q('.spf-label-title')).fontFamily,
@@ -79,7 +82,7 @@ def render_checks(groups):
                     assert result['overlay'], (width,height,g['name'],result)
                     assert result['noCollision'], (width,height,g['name'],result)
                     assert result['navBelow'] and result['noOverflow'], (width,height,g['name'],result)
-                    assert abs(result['ratio']-16/9)<0.02, (width,height,g['name'],result)
+                    assert result['fullFrame'] and result['fit']=='cover', (width,height,g['name'],result)
                     assert 'linear-gradient' in result['gradient'] and result['shadow']=='none',result
                     assert 'Forum' in result['font'] and result['arrowBackground']=='rgba(0, 0, 0, 0)' and result['arrowLine']=='1px',result
                 if len(g['photos'])>1:
@@ -89,11 +92,11 @@ def render_checks(groups):
                     assert q('.spf-counter').inner_text()==f'{len(g["photos"]):02d} / {len(g["photos"]):02d}'
             q('.spf-tab').first.click()
             section.screenshot(path=str(OUT/f'etnika-space-{width}x{height}.png'))
-            print(f'PASS {width}x{height}: 5 categories, all views, overlays and navigation',flush=True)
+            print(f'PASS {width}x{height}: 4 categories, all views, overlays and navigation',flush=True)
             page.close()
         browser.close()
 
 if __name__=='__main__':
     groups=static_checks()
-    print('PASS: new source frames only; 5 categories; 8 distinct views; verified crop bounds',flush=True)
+    print('PASS: 4 categories; 16 distinct photos; verified assets and equipment positions',flush=True)
     if '--render' in sys.argv: render_checks(groups)
