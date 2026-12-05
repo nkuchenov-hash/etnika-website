@@ -49,6 +49,10 @@ jobs:
           cp site/stories-variants.html _site/site/stories-variants.html
           cp site/typography-preview.html _site/site/typography-preview.html
           cp site/certificate.html _site/site/certificate.html
+          mkdir -p _site/site/previews
+          cp site/previews/special-sets.html _site/site/previews/special-sets.html
+          test -s _site/site/previews/special-sets.html
+          grep -q 'noindex,nofollow' _site/site/previews/special-sets.html
           grep -q 'Tilda page 72443527' _site/site/certificate.html
           cp site/etnika-map.css site/etnika-map.js _site/site/
           cp site/prices-v3.css site/prices-v3.js _site/site/
