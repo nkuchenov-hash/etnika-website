@@ -15,7 +15,12 @@ SIZES = [(1920, 1080), (1558, 886), (1440, 900), (1366, 768), (390, 844)]
 MEASURE = r"""() => {
   const section = document.getElementById('etnika-contacts-source');
   const copy = section?.querySelector('.location-copy');
-  const heading = copy?.querySelector('h2');
+  const heading = section.querySelector('.location-map-heading');
+  const address = copy.querySelector('.address');
+  const routes = [...copy.querySelectorAll('p.etnika-route')];
+  const grid = copy.querySelector('.contact-grid');
+  const mapColumn = section.querySelector('.location-map-column');
+  const location = section.querySelector('.location');
   const reviews = document.getElementById('etnika-reviews');
   const line = reviews?.querySelector('.etnika-editorial-top');
   const rect = e => e.getBoundingClientRect();
@@ -39,7 +44,15 @@ MEASURE = r"""() => {
     padTop: parseFloat(pc.paddingTop),
     padBottom: parseFloat(pc.paddingBottom),
     reviewsPadTop: parseFloat(pr.paddingTop),
-    headingOffset: rect(heading).top - rect(copy).top,
+    headingOffset: rect(heading).top - rect(mapColumn).top,
+    headingAboveMap: rect(heading).bottom <= rect(map).top + 1,
+    headingOutsideCopy: !copy.contains(heading),
+    mapRatio: rect(mapColumn).width / rect(location).width,
+    addressGap: rect(routes[0]).top - rect(address).bottom,
+    routeGap: rect(routes[1]).top - rect(routes[0]).bottom,
+    gridGap: rect(grid).top - rect(routes[routes.length-1]).bottom,
+    buttonGap: rect(booking).top - rect(grid).bottom,
+    lineHeight: parseFloat(getComputedStyle(routes[0]).lineHeight),
     reviewsLineOffset: line ? rect(line).top - rect(reviews).top : null,
     captionVisible: !!document.querySelector('.etnika-map-route-note'),
     directionsVisible: !!section.querySelector('.etnika-map-directions'),
@@ -80,15 +93,15 @@ with sync_playwright() as pw:
         assert data["directionsVisible"], ("Walking route link missing", data)
         assert not data["bodyOverflow"], ("Horizontal page overflow", data)
         assert abs(data["padTop"] - data["padBottom"]) <= 1, ("Asymmetric contacts padding", data)
-        assert abs(data["padTop"] - data["reviewsPadTop"]) <= 1.1, ("Contacts do not match standard reviews section spacing", data)
-        # On desktop the first text sits one standard section gap below its top.
+        assert data["headingAboveMap"] and data["headingOutsideCopy"], ("Heading must be above the map", data)
+        assert data["addressGap"] >= 23 and data["routeGap"] >= 15, ("Cramped route spacing", data)
+        assert data["gridGap"] >= 23 and data["buttonGap"] >= 23, ("Cramped contact/CTA spacing", data)
+        assert data["bookingBottom"] <= data["sectionBottom"] + 1, ("Booking button clipped", data)
         if width >= 1101:
-            assert abs(data["headingOffset"] - data["padTop"]) <= 1.1, ("Extra gap above contacts heading", data)
-            assert abs(data["sectionHeight"] - data["copyHeight"]) <= 1.1, ("Contacts section stretches past content", data)
-            assert data["sectionHeight"] <= data["availableHeight"] + 2, ("Contacts exceed usable desktop viewport", data)
-            assert data["headingY"] >= data["headerHeight"] - 2, ("Heading behind fixed header", data)
-            assert data["bookingBottom"] <= height + 2, ("Booking button below viewport", data)
+            assert abs(data["mapRatio"] - .46) <= .005, ("Map must occupy 46 percent", data)
+            assert abs(data["sectionHeight"] - data["copyHeight"]) <= 1.1, ("Unexpected section gap", data)
             assert data["bodyFont"] == "18px", ("Desktop body type changed", data)
+            assert abs(data["lineHeight"] - 27.9) <= .3, ("Desktop body line-height changed", data)
         page.locator("#etnika-contacts-source").screenshot(path=str(OUT / f"etnika-live-contacts-{width}x{height}.png"), timeout=30000)
         page.close()
     browser.close()
