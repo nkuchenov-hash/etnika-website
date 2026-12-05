@@ -25,16 +25,13 @@ jobs:
                   page.goto(Path('site/index.html').resolve().as_uri(),wait_until='domcontentloaded')
                   page.evaluate('document.fonts.ready')
                   s=page.locator('#etnika-space-photo')
-                  for n in range(5):
+                  assert s.locator('.spf-tab').count()==4
+                  for n in range(4):
                       s.locator('.spf-tab').nth(n).click()
                       s.locator('.spf-main-img').evaluate('e=>e.decode()')
-                      if n == 1:
-                          images=s.locator('.spf-equipment-collage img')
-                          assert images.count()==3
-                          for image in images.all():
-                              image.evaluate('e=>e.decode()')
-                              assert image.evaluate("e=>getComputedStyle(e).objectFit")=='contain'
+                      if n == 3:
                           assert 'Vogue' in s.locator('.spf-main-sub').inner_text()
+                          assert s.locator('.spf-main-img').evaluate("e=>getComputedStyle(e).objectPosition")=='50% 25%'
                       page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
                       result=s.evaluate("""s=>{
                         const q=x=>s.querySelector(x),b=e=>e.getBoundingClientRect();

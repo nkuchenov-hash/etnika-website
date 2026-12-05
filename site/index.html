@@ -14596,7 +14596,6 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
       <div class="spf-main" tabindex="0" aria-label="Фотографии пространства студии">
         <div class="spf-photo-frame">
           <img class="spf-img spf-main-img" src="assets/studio/december-beige-visualization.jpg" alt="Бежевый фон студии ЭТНИКА" loading="lazy" decoding="async">
-          <div class="spf-equipment-collage" hidden aria-label="Фотографии профессионального оборудования"></div>
           <div class="spf-counter" aria-live="polite">01 / 02</div>
           <div class="spf-meta">
             <div class="spf-label">
@@ -14611,10 +14610,9 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
 
     <div class="spf-nav">
       <button class="spf-tab is-active" type="button" data-index="0">Зал 46 м²</button>
-      <button class="spf-tab" type="button" data-index="1">Оборудование</button>
-      <button class="spf-tab" type="button" data-index="2">Лаунж-зона</button>
-      <button class="spf-tab" type="button" data-index="3">Реквизит</button>
-      <button class="spf-tab" type="button" data-index="4">Зеркало 2×2 м</button>
+      <button class="spf-tab" type="button" data-index="1">Лаунж-зона</button>
+      <button class="spf-tab" type="button" data-index="2">Реквизит</button>
+      <button class="spf-tab" type="button" data-index="3">Оборудование</button>
     </div>
     </div>
 
@@ -14630,7 +14628,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
   var title=block.querySelector('.spf-main-title'), sub=block.querySelector('.spf-main-sub');
   var count=block.querySelector('.spf-counter'), prev=block.querySelector('.spf-prev'), next=block.querySelector('.spf-next');
   var tabs=Array.from(block.querySelectorAll('.spf-tab'));
-  // Reference-matched December frames and existing equipment images. Collage preserves original proportions.
+  // Four categories; the existing mirror photographs also illustrate the studio lighting.
   var sections=[
   {
     "name": "Зал 46 м²",
@@ -14644,31 +14642,6 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
         "title": "46 м² в вашем распоряжении",
         "sub": "Весь зал только для вас на время съёмки. Без фотографа и посторонних. Достаточно пространства для индивидуальных, парных и групповых портретов.",
         "image": "assets/studio/december-hall-mirror.jpg"
-      }
-    ]
-  },
-  {
-    "name": "Профессиональный свет",
-    "photos": [
-      {
-        "title": "Свет от фотографа Vogue",
-        "sub": "Свет в студии настроен фотографом, снимающим для Vogue. Вам не нужно разбираться в настройках — просто выбирайте образ, позируйте и снимайте.",
-        "image": "assets/studio/light-close.webp"
-      },
-      {
-        "title": "Выразительный свет для портретов",
-        "sub": "Освещение уже настроено для съёмки: сосредоточьтесь на себе, а не на технике.",
-        "image": "assets/studio/archive-light-12-0805026.jpg"
-      },
-      {
-        "title": "Просмотр кадров в реальном времени",
-        "sub": "Большой монитор рядом со съёмочной зоной позволяет сразу оценить получившийся кадр и скорректировать позу.",
-        "image": "assets/studio/studio-red.webp"
-      },
-      {
-        "title": "Свет для съёмки в полный рост",
-        "sub": "Снимайте крупные портреты и кадры в полный рост, меняйте фоны и экспериментируйте с образом.",
-        "image": "assets/studio/archive-red-accent.jpg"
       }
     ]
   },
@@ -14749,79 +14722,38 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     ]
   },
   {
-    "name": "Зеркало 2×2 м",
+    "name": "Оборудование",
     "photos": [
       {
-        "title": "Зеркало 2×2 м",
-        "sub": "Видите себя в полный рост непосредственно во время съёмки. Контролируете позу, мимику и положение тела до нажатия на пульт.",
-        "image": "assets/studio/december-mirror-beige.png"
+        "title": "Свет от фотографа Vogue",
+        "sub": "Свет в студии настроен фотографом, снимающим для Vogue. Вам не нужно разбираться в настройках — просто выбирайте образ, позируйте и снимайте.",
+        "image": "assets/studio/december-mirror-beige.png",
+        "position": "50% 25%"
       },
       {
         "title": "Контроль позы без фотографа",
         "sub": "Зеркало помогает самостоятельно выбрать положение тела и ракурс до съёмки.",
-        "image": "assets/studio/mirror-studio.webp"
+        "image": "assets/studio/mirror-studio.webp",
+        "position": "50% 30%"
       }
     ]
   }
 ];
-  var sectionIndex=0, photoIndex=0, renderVersion=0;
-  var portraitLayout=window.matchMedia('(max-width:700px)');
-  function currentPhotos(){
-    var photos=sections[sectionIndex].photos;
-    if(sectionIndex!==1||portraitLayout.matches)return photos;
-    // Two full portrait originals form one editorial spread on wide screens.
-    return [Object.assign({},photos[0],{collage:[photos[0].image,photos[1].image]})].concat(photos.slice(2));
-  }
+  var sectionIndex=0, photoIndex=0;
   function fit(){
-    var p=currentPhotos()[photoIndex];
-    if(!p)return;
+    var p=sections[sectionIndex].photos[photoIndex];
     img.style.setProperty('--spf-img-w','100%');
     img.style.setProperty('--spf-img-h','100%');
     img.style.setProperty('--spf-img-x','0px');
     img.style.setProperty('--spf-img-y','0px');
-    img.style.setProperty('object-fit',sectionIndex===1?'contain':'cover','important');
-    img.style.setProperty('object-position',sectionIndex===1?'center':(p.position||'center'),'important');
-  }
-  function imageReady(el){
-    if(el.complete&&el.naturalWidth)return Promise.resolve(el);
-    return new Promise(function(resolve,reject){
-      el.addEventListener('load',function(){resolve(el);},{once:true});
-      el.addEventListener('error',reject,{once:true});
-    });
+    img.style.setProperty('object-fit','cover','important');
+    img.style.setProperty('object-position',p.position||'center','important');
   }
   function render(){
-    var photos=currentPhotos(),p=photos[photoIndex],version=++renderVersion;
-    if(!p)return;
-    var isLight=sectionIndex===1,collage=frame.querySelector('.spf-equipment-collage');
-    var equipment=Array.isArray(p.collage);
-    view.classList.toggle('has-light-gallery',isLight);
-    frame.classList.toggle('is-equipment',equipment);
-    frame.classList.toggle('is-light-gallery',isLight);
-    collage.hidden=!equipment;
-    collage.replaceChildren();
+    var photos=sections[sectionIndex].photos,p=photos[photoIndex];
     fit();
-    if(equipment){
-      p.collage.forEach(function(src,i){
-        var el=document.createElement('img');
-        el.src=src;el.alt=['Импульсные источники света и софтбокс','Профессиональная световая схема'][i];el.decoding='async';collage.appendChild(el);
-      });
-    }
     if(img.getAttribute('src')!==p.image)img.src=p.image;
     img.alt=p.title+' — студия ЭТНИКА';
-    if(isLight){
-      var originals=equipment?Array.from(collage.children):[img];
-      // The stage follows the originals' combined aspect ratio. No edge is
-      // cropped, no image is stretched, and no unused side fields are needed.
-      var setRatio=function(){
-        if(version!==renderVersion||originals.some(function(el){return !el.naturalWidth||!el.naturalHeight;}))return;
-        var ratios=originals.map(function(el){return el.naturalWidth/el.naturalHeight;});
-        frame.style.setProperty('--spf-natural-ratio',String(ratios.reduce(function(sum,r){return sum+r;},0)));
-        if(equipment)originals.forEach(function(el,i){el.style.setProperty('--spf-tile-ratio',String(ratios[i]));});
-      };
-      frame.style.setProperty('--spf-natural-ratio',equipment?'1.5':'1.7777778');
-      setRatio();
-      Promise.all(originals.map(imageReady)).then(setRatio).catch(function(){});
-    }
     title.textContent=p.title;sub.textContent=p.sub;
     count.textContent=String(photoIndex+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
     prev.disabled=next.disabled=photos.length<2;
@@ -14840,15 +14772,14 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     alignView();
     requestAnimationFrame(alignView);
   }
-  function step(delta){var total=currentPhotos().length;photoIndex=(photoIndex+delta+total)%total;render();afterInteraction();}
+  function step(delta){var total=sections[sectionIndex].photos.length;photoIndex=(photoIndex+delta+total)%total;render();afterInteraction();}
   tabs.forEach(function(tab){tab.addEventListener('click',function(){sectionIndex=Number(tab.dataset.index);photoIndex=0;render();afterInteraction();});});
   prev.addEventListener('click',function(){step(-1);});
   next.addEventListener('click',function(){step(1);});
   block.querySelector('.spf-main').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}});
   var touchX=null,touchY=null;
-  frame.addEventListener('touchstart',function(e){if(e.target.closest('.spf-equipment-collage')&&window.innerWidth<=700){touchX=touchY=null;return;}if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;}},{passive:true});
+  frame.addEventListener('touchstart',function(e){if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;}},{passive:true});
   frame.addEventListener('touchend',function(e){if(touchX===null||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=touchY=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);},{passive:true});
-  portraitLayout.addEventListener('change',function(){if(sectionIndex===1){photoIndex=0;render();}});
   render();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(frame);
   else window.addEventListener('resize',fit,{passive:true});
@@ -17126,74 +17057,11 @@ host.dataset.initialized='true';})();
 })();
 </script>
 
-<style id="etnika-space-equipment-collage-20261204">
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage[hidden]{display:none!important}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-main-img{visibility:hidden!important}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:minmax(0,1fr);gap:0;overflow:hidden}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img{display:block;width:100%;height:100%;min-height:0;min-width:0;max-width:none;max-height:none;object-fit:cover!important;object-position:center;transform:none!important}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(1){object-position:50% 50%}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(2){object-position:50% 50%}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment::after{background:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 16%),linear-gradient(to top,rgba(0,0,0,.97),rgba(0,0,0,.91) 15%,rgba(0,0,0,.70) 26%,rgba(0,0,0,.25) 39%,transparent 55%);mask-image:none}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-meta{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.8)}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-label-sub{color:#fff!important}
-@media(max-width:700px){
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment::after{background:linear-gradient(to top,rgba(0,0,0,.97),rgba(0,0,0,.87) 25%,rgba(0,0,0,.40) 43%,transparent 66%)}
-}
-</style>
-<style id="etnika-space-light-editorial-20261205">
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery::after{
- background:linear-gradient(to bottom,rgba(0,0,0,.24),transparent 12%),linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.42) 14%,transparent 34%);
- mask-image:none;
-}
-@media(max-width:700px){
- #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery::after{
- background:linear-gradient(to bottom,rgba(0,0,0,.24),transparent 12%),linear-gradient(to top,rgba(0,0,0,.84),rgba(0,0,0,.52) 22%,transparent 48%);
- }
-}
-</style>
-<style id="etnika-space-light-original-spread-20261205">
-/* Full-width photographic spread: stage follows the originals, not vice versa. */
-#etnika-review-flow #etnika-space-photo .spf-view.has-light-gallery{
- height:auto!important;grid-template-rows:auto auto!important;
-}
-#etnika-review-flow #etnika-space-photo .spf-view.has-light-gallery .spf-gallery{
- height:auto!important;container-type:normal!important;
-}
-#etnika-review-flow #etnika-space-photo .spf-view.has-light-gallery .spf-main{
- height:auto!important;display:block!important;
-}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery{
- display:block!important;width:100%!important;height:auto!important;aspect-ratio:var(--spf-natural-ratio,1.7777778);
- background:#e9e7e2!important;overflow:hidden!important;
-}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-main-img{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- object-fit:contain!important;object-position:center!important;
-}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-equipment-collage{
- display:flex;position:absolute;inset:0;gap:0;overflow:hidden;
-}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-equipment-collage[hidden]{display:none!important}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-equipment-collage img{
- flex:var(--spf-tile-ratio,.75) 1 0%;width:0;height:100%;
- object-fit:contain!important;object-position:center!important;
-}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery::after{
- background:linear-gradient(to top,rgba(0,0,0,.76),rgba(0,0,0,.31) 16%,transparent 34%)!important;
-}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-meta{
- position:absolute!important;inset:auto 0 0!important;
-}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-counter{
- background:rgba(0,0,0,.55);padding:5px 8px!important;
-}
-@media(max-width:700px){
- #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery::after{
- background:linear-gradient(to top,rgba(0,0,0,.84),rgba(0,0,0,.42) 25%,transparent 65%)!important;
- }
-}
+
+
+
+<style id="etnika-space-four-tabs-20261205">
+#etnika-review-flow #etnika-space-photo .spf-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 </style>
 </body>
 </html>
