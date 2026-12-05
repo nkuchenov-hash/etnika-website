@@ -14755,32 +14755,38 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
       {
         "title": "Дизайнерская мебель",
         "sub": "Кресла, стулья и табуреты разной высоты позволяют разнообразить позы и композиции.",
-        "image": "assets/etnika-studio.jpg"
+        "image": "assets/studio/props-furniture-new.webp",
+        "position": "50% 65%"
       },
       {
         "title": "Реквизит включён",
         "sub": "Предметы мебели и аксессуары из основного набора студии доступны без дополнительной платы.",
-        "image": "assets/studio/lounge-seats.webp"
+        "image": "assets/studio/props-included-new.webp",
+        "position": "70% 50%"
       },
       {
         "title": "Разные варианты посадки",
         "sub": "Выбирайте кресла и стулья для портретов сидя, парных кадров и съёмки в полный рост.",
-        "image": "assets/studio/lounge-chairs.webp"
+        "image": "assets/studio/props-seating-new.webp",
+        "position": "50% 58%"
       },
       {
         "title": "Аксессуары для портретов",
         "sub": "В студии более 20 предметов реквизита и аксессуаров, которыми можно дополнить кадр.",
-        "image": "assets/studio/props-shelf.webp"
+        "image": "assets/studio/props-accessories-new.webp",
+        "position": "65% 42%"
       },
       {
         "title": "Детали для тематической съёмки",
         "sub": "Журналы и кинохлопушка помогают разнообразить композицию и создать тематические кадры.",
-        "image": "assets/studio/props-details.webp"
+        "image": "assets/studio/props-themed-new.webp",
+        "position": "50% 100%"
       },
       {
         "title": "Реквизит для позирования",
         "sub": "Книги и журналы можно использовать в кадре, чтобы разнообразить положение рук и позы.",
-        "image": "assets/studio/props-books.webp"
+        "image": "assets/studio/props-reading-new.webp",
+        "position": "50% 66%"
       }
     ]
   },
@@ -14808,7 +14814,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     img.style.setProperty('--spf-img-x','0px');
     img.style.setProperty('--spf-img-y','0px');
     img.style.setProperty('object-fit','cover','important');
-    img.style.setProperty('object-position','center','important');
+    img.style.setProperty('object-position',sections[sectionIndex].photos[photoIndex].position||'center','important');
   }
   function render(){
     var group=sections[sectionIndex],p=group.photos[photoIndex];
