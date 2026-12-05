@@ -14651,13 +14651,14 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     "name": "Профессиональный свет",
     "photos": [
       {
-        "title": "Свет от фотографа VOGUE",
-        "sub": "Профессиональная световая схема, два импульсных источника по 600 Дж, профессиональная камера и большой монитор предпросмотра. Всё оборудование настроено для качественной портретной съёмки.",
-        "image": "assets/studio/archive-light-12-0805026.jpg",
-        "collage": [
-          "assets/studio/archive-light-12-0805026.jpg",
-          "assets/studio/light-close.webp"
-        ]
+        "title": "Свет от фотографа Vogue",
+        "sub": "Свет в студии настроен фотографом, снимающим для Vogue. Вам не нужно разбираться в настройках — просто выбирайте образ, позируйте и снимайте.",
+        "image": "assets/studio/light-close.webp"
+      },
+      {
+        "title": "Выразительный свет для портретов",
+        "sub": "Освещение уже настроено для съёмки: сосредоточьтесь на себе, а не на технике.",
+        "image": "assets/studio/archive-light-12-0805026.jpg"
       },
       {
         "title": "Просмотр кадров в реальном времени",
@@ -14666,7 +14667,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
       },
       {
         "title": "Свет для съёмки в полный рост",
-        "sub": "Профессиональные импульсные источники света и сменные фоны позволяют снимать портреты и ростовые кадры.",
+        "sub": "Снимайте крупные портреты и кадры в полный рост, меняйте фоны и экспериментируйте с образом.",
         "image": "assets/studio/archive-red-accent.jpg"
       }
     ]
@@ -14779,6 +14780,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     var collage=frame.querySelector('.spf-equipment-collage');
     var equipment=Array.isArray(p.collage);
     frame.classList.toggle('is-equipment',equipment);
+    frame.classList.toggle('is-light-gallery',sectionIndex===1);
     collage.hidden=!equipment;
     if(equipment){
       if(!collage.childElementCount) p.collage.forEach(function(src,i){
@@ -17105,6 +17107,17 @@ host.dataset.initialized='true';})();
 #etnika-review-flow #etnika-space-photo .spf-equipment-collage{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
 #etnika-review-flow #etnika-space-photo .spf-equipment-collage img{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start}
 #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment::after{background:linear-gradient(to top,rgba(0,0,0,.97),rgba(0,0,0,.87) 25%,rgba(0,0,0,.40) 43%,transparent 66%)}
+}
+</style>
+<style id="etnika-space-light-editorial-20261205">
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery::after{
+ background:linear-gradient(to bottom,rgba(0,0,0,.24),transparent 12%),linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.42) 14%,transparent 34%);
+ mask-image:none;
+}
+@media(max-width:700px){
+ #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery::after{
+ background:linear-gradient(to bottom,rgba(0,0,0,.24),transparent 12%),linear-gradient(to top,rgba(0,0,0,.84),rgba(0,0,0,.52) 22%,transparent 48%);
+ }
 }
 </style>
 </body>
