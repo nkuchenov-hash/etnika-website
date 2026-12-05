@@ -129,19 +129,19 @@
   <div class="ss-copy">
    <div class="ss-controls"><h2 class="ss-section-title" id="etnika-special-sets-heading">Специальные сеты</h2><div class="ss-set-indicator" role="group" aria-label="Переключение специальных сетов"><span class="ss-count" aria-live="polite">01 / 02</span><div class="ss-arrows"><button type="button" class="ss-prev" aria-label="Предыдущий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="ss-next" aria-label="Следующий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div>
    <div class="ss-story">
-   <h3 class="ss-title">Portfolio</h3>
-   <p class="ss-caption">Модельное и актёрское портфолио</p>
-   <ul class="ss-features"><li>Белый фон</li><li>Цветокоррекция nude</li><li>ИИ-ретушь 3 фотографий</li><li>Гайд с модельными и актёрскими позами</li></ul>
+   <h3 class="ss-title">Party Day</h3>
+   <p class="ss-caption">Съёмка и праздник</p>
+   <ul class="ss-features"><li>Праздничное оформление и реквизит</li><li>Лаунж-зона для компании</li><li>Сюрприз и подарок</li><li>ИИ-ретушь 20 фотографий</li></ul>
    </div>
-   <div class="ss-meta"><span class="ss-time">30 минут</span><span class="ss-people">до 1 человека</span></div>
-   <div class="ss-prices"><div class="ss-price"><span>Будни</span><strong class="ss-weekday">3 500 ₽</strong></div><div class="ss-price"><span>Выходные</span><strong class="ss-weekend">4 200 ₽</strong></div></div>
+   <div class="ss-meta"><span class="ss-time">120 минут</span><span class="ss-people">до 8 человек</span></div>
+   <div class="ss-prices"><div class="ss-price"><span>Будни</span><strong class="ss-weekday">18 000 ₽</strong></div><div class="ss-price"><span>Выходные</span><strong class="ss-weekend">20 000 ₽</strong></div></div>
    <a class="ss-book" href="https://n1268189.yclients.com/">Выбрать этот сет <span aria-hidden="true">↗</span></a>
   </div>
   <div class="ss-gallery" role="group" aria-label="Фотографии выбранного сета">
    <div class="ss-stack" role="group" aria-label="Выберите фотографию">
-    <button class="ss-card" type="button" data-photo="0" data-position="0" aria-label="Фотография 1" aria-pressed="true"><img class="ss-print" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/portfolio.jpg" alt="Пример съёмки — Portfolio, кадр 1" loading="lazy" decoding="async"></button>
-    <button class="ss-card" type="button" data-photo="1" data-position="1" aria-label="Фотография 2" aria-pressed="false"><img class="ss-print" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/look-editorial-alt.jpg" alt="Пример съёмки — Portfolio, кадр 2" loading="lazy" decoding="async"></button>
-    <button class="ss-card" type="button" data-photo="2" data-position="2" aria-label="Фотография 3" aria-pressed="false"><img class="ss-print" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/tariff-white-approved.webp" alt="Пример съёмки — Portfolio, кадр 3" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="0" data-position="0" aria-label="Фотография 1" aria-pressed="true"><img class="ss-print" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/birthday.jpg" alt="Пример съёмки — Party Day, кадр 1" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="1" data-position="1" aria-label="Фотография 2" aria-pressed="false"><img class="ss-print" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-friends.jpg" alt="Пример съёмки — Party Day, кадр 2" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="2" data-position="2" aria-label="Фотография 3" aria-pressed="false"><img class="ss-print" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/friends-together.jpg" alt="Пример съёмки — Party Day, кадр 3" loading="lazy" decoding="async"></button>
    </div>
    <div class="ss-photo-nav" role="group" aria-label="Выбор фотографии">
     <button class="ss-dot" type="button" data-photo="0" aria-label="Показать фотографию 1" aria-pressed="true"></button>
@@ -155,8 +155,8 @@
 (function(){
  const section=document.getElementById('etnika-special-sets');
  if(!section)return;
- const sets=[{"short":"Portfolio","caption":"Модельное и актёрское портфолио","highlights":["Белый фон","Цветокоррекция nude","ИИ-ретушь 3 фотографий","Гайд с модельными и актёрскими позами"],"mins":30,"people":"до 1 человека","weekday":3500,"weekend":4200},{"short":"Party Day","caption":"Съёмка и праздник","highlights":["Праздничное оформление и реквизит","Лаунж-зона для компании","Сюрприз и подарок","ИИ-ретушь 20 фотографий"],"mins":120,"people":"до 8 человек","weekday":18000,"weekend":20000}];
- const photos=[["https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/portfolio.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/look-editorial-alt.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/tariff-white-approved.webp"],["https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/birthday.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/friends.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/date.jpg"]];
+ const sets=[{"short":"Party Day","caption":"Съёмка и праздник","highlights":["Праздничное оформление и реквизит","Лаунж-зона для компании","Сюрприз и подарок","ИИ-ретушь 20 фотографий"],"mins":120,"people":"до 8 человек","weekday":18000,"weekend":20000},{"short":"Portfolio","caption":"Модельное и актёрское портфолио","highlights":["Белый фон","Цветокоррекция nude","ИИ-ретушь 3 фотографий","Гайд с модельными и актёрскими позами"],"mins":30,"people":"до 1 человека","weekday":3500,"weekend":4200}];
+ const photos=[["https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/birthday.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-friends.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/friends-together.jpg"],["https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/portfolio.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/look-editorial-alt.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/tariff-white-approved.webp"]];
  let selected=0,photo=0;
  const find=x=>section.querySelector(x),cards=Array.from(section.querySelectorAll('.ss-card')),dots=Array.from(section.querySelectorAll('.ss-dot'));
  const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';

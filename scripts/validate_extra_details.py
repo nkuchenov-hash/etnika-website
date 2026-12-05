@@ -36,7 +36,7 @@ try:
                     return [rect(s),[s.offsetHeight],...selectors.map(q=>rect(s.querySelector(q)))];
                 }""")
             initial = geometry()
-            for index, expected in enumerate(("Portfolio","Party Day")):
+            for index, expected in enumerate(("Party Day","Portfolio")):
                 assert gallery.locator(".ss-count").inner_text() == f"{index+1:02d} / 02"
                 assert gallery.locator(".ss-story[data-ss-current] .ss-title").inner_text() == expected
                 assert gallery.locator(".ss-book").get_attribute("href") == "https://n1268189.yclients.com/"
