@@ -14764,35 +14764,67 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     ]
   }
 ];
-  var sectionIndex=0, photoIndex=0;
+  var sectionIndex=0, photoIndex=0, renderVersion=0;
+  var portraitLayout=window.matchMedia('(max-width:700px)');
+  function currentPhotos(){
+    var photos=sections[sectionIndex].photos;
+    if(sectionIndex!==1||portraitLayout.matches)return photos;
+    // Two full portrait originals form one editorial spread on wide screens.
+    return [Object.assign({},photos[0],{collage:[photos[0].image,photos[1].image]})].concat(photos.slice(2));
+  }
   function fit(){
-    // Equipment must show the entire original photograph; never crop it.
+    var p=currentPhotos()[photoIndex];
+    if(!p)return;
     img.style.setProperty('--spf-img-w','100%');
     img.style.setProperty('--spf-img-h','100%');
     img.style.setProperty('--spf-img-x','0px');
     img.style.setProperty('--spf-img-y','0px');
     img.style.setProperty('object-fit',sectionIndex===1?'contain':'cover','important');
-    img.style.setProperty('object-position',sectionIndex===1?'center':(sections[sectionIndex].photos[photoIndex].position||'center'),'important');
+    img.style.setProperty('object-position',sectionIndex===1?'center':(p.position||'center'),'important');
+  }
+  function imageReady(el){
+    if(el.complete&&el.naturalWidth)return Promise.resolve(el);
+    return new Promise(function(resolve,reject){
+      el.addEventListener('load',function(){resolve(el);},{once:true});
+      el.addEventListener('error',reject,{once:true});
+    });
   }
   function render(){
-    var group=sections[sectionIndex],p=group.photos[photoIndex];
-    fit();
-    var collage=frame.querySelector('.spf-equipment-collage');
+    var photos=currentPhotos(),p=photos[photoIndex],version=++renderVersion;
+    if(!p)return;
+    var isLight=sectionIndex===1,collage=frame.querySelector('.spf-equipment-collage');
     var equipment=Array.isArray(p.collage);
+    view.classList.toggle('has-light-gallery',isLight);
     frame.classList.toggle('is-equipment',equipment);
-    frame.classList.toggle('is-light-gallery',sectionIndex===1);
+    frame.classList.toggle('is-light-gallery',isLight);
     collage.hidden=!equipment;
+    collage.replaceChildren();
+    fit();
     if(equipment){
-      if(!collage.childElementCount) p.collage.forEach(function(src,i){
+      p.collage.forEach(function(src,i){
         var el=document.createElement('img');
-        el.src=src;el.alt=['Профессиональная световая схема','Импульсные источники света и софтбокс'][i];el.decoding='async';collage.appendChild(el);
+        el.src=src;el.alt=['Импульсные источники света и софтбокс','Профессиональная световая схема'][i];el.decoding='async';collage.appendChild(el);
       });
     }
     if(img.getAttribute('src')!==p.image)img.src=p.image;
     img.alt=p.title+' — студия ЭТНИКА';
+    if(isLight){
+      var originals=equipment?Array.from(collage.children):[img];
+      // The stage follows the originals' combined aspect ratio. No edge is
+      // cropped, no image is stretched, and no unused side fields are needed.
+      var setRatio=function(){
+        if(version!==renderVersion||originals.some(function(el){return !el.naturalWidth||!el.naturalHeight;}))return;
+        var ratios=originals.map(function(el){return el.naturalWidth/el.naturalHeight;});
+        frame.style.setProperty('--spf-natural-ratio',String(ratios.reduce(function(sum,r){return sum+r;},0)));
+        if(equipment)originals.forEach(function(el,i){el.style.setProperty('--spf-tile-ratio',String(ratios[i]));});
+      };
+      frame.style.setProperty('--spf-natural-ratio',equipment?'1.5':'1.7777778');
+      setRatio();
+      Promise.all(originals.map(imageReady)).then(setRatio).catch(function(){});
+    }
     title.textContent=p.title;sub.textContent=p.sub;
-    count.textContent=String(photoIndex+1).padStart(2,'0')+' / '+String(group.photos.length).padStart(2,'0');
-    prev.disabled=next.disabled=group.photos.length<2;
+    count.textContent=String(photoIndex+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
+    prev.disabled=next.disabled=photos.length<2;
     tabs.forEach(function(tab,i){tab.classList.toggle('is-active',i===sectionIndex);tab.setAttribute('aria-pressed',String(i===sectionIndex));});
   }
   // A focused bottom tab can cause the browser to scroll the page by only part
@@ -14808,7 +14840,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     alignView();
     requestAnimationFrame(alignView);
   }
-  function step(delta){var total=sections[sectionIndex].photos.length;photoIndex=(photoIndex+delta+total)%total;render();afterInteraction();}
+  function step(delta){var total=currentPhotos().length;photoIndex=(photoIndex+delta+total)%total;render();afterInteraction();}
   tabs.forEach(function(tab){tab.addEventListener('click',function(){sectionIndex=Number(tab.dataset.index);photoIndex=0;render();afterInteraction();});});
   prev.addEventListener('click',function(){step(-1);});
   next.addEventListener('click',function(){step(1);});
@@ -14816,6 +14848,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
   var touchX=null,touchY=null;
   frame.addEventListener('touchstart',function(e){if(e.target.closest('.spf-equipment-collage')&&window.innerWidth<=700){touchX=touchY=null;return;}if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;}},{passive:true});
   frame.addEventListener('touchend',function(e){if(touchX===null||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=touchY=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);},{passive:true});
+  portraitLayout.addEventListener('change',function(){if(sectionIndex===1){photoIndex=0;render();}});
   render();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(frame);
   else window.addEventListener('resize',fit,{passive:true});
@@ -17120,28 +17153,46 @@ host.dataset.initialized='true';})();
  }
 }
 </style>
-<style id="etnika-space-light-no-crop-20261205">
-/* The viewport-height gallery stays unchanged. Equipment uses a full original
-   frame and a separate caption row, never a cropped or darkened photograph. */
+<style id="etnika-space-light-original-spread-20261205">
+/* Full-width photographic spread: stage follows the originals, not vice versa. */
+#etnika-review-flow #etnika-space-photo .spf-view.has-light-gallery{
+ height:auto!important;grid-template-rows:auto auto!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-view.has-light-gallery .spf-gallery{
+ height:auto!important;container-type:normal!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-view.has-light-gallery .spf-main{
+ height:auto!important;display:block!important;
+}
 #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery{
- display:grid!important;grid-template-rows:minmax(0,1fr) auto;gap:0;
- background:#080809!important;overflow:hidden!important;
+ display:block!important;width:100%!important;height:auto!important;aspect-ratio:var(--spf-natural-ratio,1.7777778);
+ background:#e9e7e2!important;overflow:hidden!important;
 }
 #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-main-img{
- position:relative!important;grid-row:1;grid-column:1;inset:auto!important;
- width:100%!important;height:100%!important;min-height:0!important;
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
  object-fit:contain!important;object-position:center!important;
 }
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery::after{display:none!important}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-equipment-collage{
+ display:flex;position:absolute;inset:0;gap:0;overflow:hidden;
+}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-equipment-collage[hidden]{display:none!important}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-equipment-collage img{
+ flex:var(--spf-tile-ratio,.75) 1 0%;width:0;height:100%;
+ object-fit:contain!important;object-position:center!important;
+}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery::after{
+ background:linear-gradient(to top,rgba(0,0,0,.76),rgba(0,0,0,.31) 16%,transparent 34%)!important;
+}
 #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-meta{
- position:relative!important;grid-row:2;grid-column:1;inset:auto!important;
- padding:clamp(12px,1.3vw,22px) 0!important;background:#080809;
+ position:absolute!important;inset:auto 0 0!important;
 }
 #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-counter{
- background:rgba(0,0,0,.68);padding:5px 8px!important;
+ background:rgba(0,0,0,.55);padding:5px 8px!important;
 }
 @media(max-width:700px){
- #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery .spf-meta{padding:10px 0!important}
+ #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-light-gallery::after{
+ background:linear-gradient(to top,rgba(0,0,0,.84),rgba(0,0,0,.42) 25%,transparent 65%)!important;
+ }
 }
 </style>
 </body>
