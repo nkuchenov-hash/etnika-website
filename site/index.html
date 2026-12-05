@@ -14696,22 +14696,21 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
       {
         "title": "Свет от фотографа VOGUE",
         "sub": "Профессиональная световая схема, два импульсных источника по 600 Дж, профессиональная камера и большой монитор предпросмотра. Всё оборудование настроено для качественной портретной съёмки.",
-        "image": "assets/studio/light-set.webp",
+        "image": "assets/studio/archive-light-12-0805026.jpg",
         "collage": [
-          "assets/studio/light-set.webp",
-          "assets/studio/light-close.webp",
-          "assets/studio/light-wide.webp"
+          "assets/studio/archive-light-12-0805026.jpg",
+          "assets/studio/studio-white.webp"
         ]
       },
       {
         "title": "Просмотр кадров в реальном времени",
         "sub": "Большой монитор рядом со съёмочной зоной позволяет сразу оценить получившийся кадр и скорректировать позу.",
-        "image": "assets/studio/studio-white.webp"
+        "image": "assets/studio/studio-red.webp"
       },
       {
         "title": "Свет для съёмки в полный рост",
         "sub": "Профессиональные импульсные источники света и сменные фоны позволяют снимать портреты и ростовые кадры.",
-        "image": "assets/studio/studio-red.webp"
+        "image": "assets/studio/archive-red-accent.jpg"
       }
     ]
   },
@@ -14801,7 +14800,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
     if(equipment){
       if(!collage.childElementCount) p.collage.forEach(function(src,i){
         var el=document.createElement('img');
-        el.src=src;el.alt=['Студийная схема света','Световое оборудование крупным планом','Световые стойки и фоны'][i];el.decoding='async';collage.appendChild(el);
+        el.src=src;el.alt=['Профессиональная световая схема','Съёмка с монитором предпросмотра'][i];el.decoding='async';collage.appendChild(el);
       });
     }
     if(img.getAttribute('src')!==p.image)img.src=p.image;
@@ -17110,20 +17109,17 @@ host.dataset.initialized='true';})();
 <style id="etnika-space-equipment-collage-20261204">
 #etnika-review-flow #etnika-space-photo .spf-equipment-collage[hidden]{display:none!important}
 #etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-main-img{visibility:hidden!important}
-/* All three originals are 3:4 portraits. Keep portrait-shaped panels instead
-   of cutting two of the lighting setups into landscape fragments. */
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,30fr) minmax(0,30fr);grid-template-rows:minmax(0,1fr);gap:0;overflow:hidden}
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:minmax(0,1fr);gap:0;overflow:hidden}
 #etnika-review-flow #etnika-space-photo .spf-equipment-collage img{display:block;width:100%;height:100%;min-height:0;min-width:0;max-width:none;max-height:none;object-fit:cover!important;object-position:center;transform:none!important}
 #etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(1){object-position:50% 50%}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(2){object-position:64% 50%}
-#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(3){object-position:51% 50%}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment::after{background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 15%,transparent 42%);mask-image:linear-gradient(to right,#000 0%,#000 40%,transparent 72%)}
+#etnika-review-flow #etnika-space-photo .spf-equipment-collage img:nth-child(2){object-position:50% 50%}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment::after{background:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 16%),linear-gradient(to top,rgba(0,0,0,.97),rgba(0,0,0,.91) 15%,rgba(0,0,0,.70) 26%,rgba(0,0,0,.25) 39%,transparent 55%);mask-image:none}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-meta{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment .spf-label-sub{color:#fff!important}
 @media(max-width:700px){
-/* A narrow viewport cannot display three vertical photographs side by side
-   without losing the fixtures. Show one full-width original at a time. */
 #etnika-review-flow #etnika-space-photo .spf-equipment-collage{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
 #etnika-review-flow #etnika-space-photo .spf-equipment-collage img{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start}
-#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment::after{mask-image:none;background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.5) 25%,transparent 54%)}
+#etnika-review-flow #etnika-space-photo .spf-photo-frame.is-equipment::after{background:linear-gradient(to top,rgba(0,0,0,.97),rgba(0,0,0,.87) 25%,rgba(0,0,0,.40) 43%,transparent 66%)}
 }
 </style>
 </body>
