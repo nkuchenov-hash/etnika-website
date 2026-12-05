@@ -17,7 +17,7 @@ with sync_playwright() as p:
         issues = []
         try:
             page.goto(URL, wait_until="domcontentloaded",timeout=60000)
-            page.wait_for_selector("meta[name=etnika-certificate-build][content='20261204-v10-hero-studio']",state="attached")
+            page.wait_for_selector("meta[name=etnika-certificate-build][content='20261204-v11-editorial']",state="attached")
             page.evaluate("document.fonts.ready")
             sections = page.locator("main > section")
             if sections.count()!=7: issues.append(f"Unexpected section count: {sections.count()}")
@@ -35,7 +35,7 @@ with sync_playwright() as p:
               framing:[...document.querySelectorAll('#studio .studio-tile img,#certificate-gallery .gallery-track img,#certificate-plans .plan-photo>img:first-child')].filter(i=>getComputedStyle(i).objectFit!=='cover').map(i=>({src:i.src,fit:getComputedStyle(i).objectFit})),
               heroPhoto:(()=>{const i=document.querySelector('#certificate-hero .hero-girl'),p=document.querySelector('#certificate-hero .hero-portrait'),r=i.getBoundingClientRect(),box=p.getBoundingClientRect();return {height:r.height,available:innerHeight-document.querySelector('#etnika-site-header').getBoundingClientRect().height,fit:getComputedStyle(i).objectFit,filter:getComputedStyle(i).filter,sameBackground:getComputedStyle(p).backgroundColor==='rgba(0, 0, 0, 0)'||getComputedStyle(p).backgroundColor===getComputedStyle(document.getElementById('certificate-hero')).backgroundColor}})(),
               choice:{overlines:document.querySelectorAll('#price .cert-overline').length,steps:document.querySelectorAll('#price .step-head').length,topSections:document.querySelectorAll('main > #certificate-plans, main > #certificate-types').length},
-              sharedComponents:{reviews:!!document.querySelector('#etnika-reviews .etnika-reviews-mount'),reviewDialog:!!document.getElementById('etnika-review-photo-dialog'),map:!!document.getElementById('etnika-contacts-map-live'),route:!!document.querySelector('#etnika-contacts-source .etnika-map-directions')},
+              sharedComponents:{reviews:!!document.querySelector('#etnika-reviews .etnika-reviews-mount,#etnika-reviews .urw,#etnika-reviews [data-reviews-project]'),reviewDialog:!!document.getElementById('etnika-review-photo-dialog'),map:!!document.getElementById('etnika-contacts-map-live'),route:!!document.querySelector('#etnika-contacts-source .etnika-map-directions')},
               includedFraming:[...document.querySelectorAll('#certificate-included .included-grid figure img')].map(i=>{const r=i.getBoundingClientRect();return {src:i.src,fit:getComputedStyle(i).objectFit,width:r.width,height:r.height}}),
               heroLines:document.querySelectorAll('#certificate-hero .cert-overline').length,
               headerLinks:[...document.querySelectorAll('#etnika-site-header .esh__inner a')].filter(e=>e.getBoundingClientRect().width>0).map(e=>({label:e.textContent.trim()||e.getAttribute('aria-label'),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right})),
@@ -53,7 +53,11 @@ with sync_playwright() as p:
             hero=geometry["heroPhoto"]
             if hero["fit"]!="contain" or hero["filter"]=="none" or not hero["sameBackground"] or (width>760 and hero["height"]<hero["available"]*.97): issues.append({"hero_photo_composition":hero})
             if geometry["choice"]!={"overlines":1,"steps":3,"topSections":0}: issues.append({"choice_structure":geometry["choice"]})
-            if not all(geometry["sharedComponents"].values()): issues.append({"missing_homepage_components":geometry["sharedComponents"]})
+            if not all(v for k,v in geometry["sharedComponents"].items() if k!="reviews"): issues.append({"missing_homepage_components":geometry["sharedComponents"]})
+            try:
+                page.wait_for_selector("#etnika-reviews .urw,#etnika-reviews [data-reviews-project]",state="attached",timeout=12000)
+            except Exception:
+                issues.append("Reviews widget not confirmed")
             if len(geometry["includedFraming"])!=6 or any(p["fit"]!=("contain" if j==0 else "cover") or p["width"]<=0 or p["height"]<=0 for j,p in enumerate(geometry["includedFraming"])): issues.append({"benefits_photo_framing":geometry["includedFraming"]})
             if len(geometry["includedFraming"])==6 and any(max(p[k] for p in geometry["includedFraming"])-min(p[k] for p in geometry["includedFraming"])>2 for k in ("width","height")): issues.append({"unequal_benefits_cells":geometry["includedFraming"]})
             if geometry["heroLines"]: issues.append("Unexpected hero overline")
@@ -108,7 +112,7 @@ with sync_playwright() as p:
                 page.wait_for_function("""() => ['ready','fallback'].includes(document.querySelector('#etnika-contacts-source .location-map').dataset.mapState)""",timeout=22000)
             except Exception:
                 issues.append("Contact map did not finish initialization")
-            map_state=page.evaluate("""() => {const root=document.getElementById('etnika-contacts-map-live'),shell=root.closest('.location-map');return {state:shell.dataset.mapState||'unknown',canvas:root.querySelectorAll('canvas').length,markers:root.querySelectorAll('.etnika-map-studio,.etnika-map-exit,.etnika-map-station').length}}""")
+            map_state=page.evaluate("""() => {const root=document.getElementById('etnika-contacts-map-live'),shell=root.closest('.location-map');return {state:shell.dataset.mapState||'unknown',canvas:(function count(node){let n=0;for(const e of node.querySelectorAll('*')){if(e.matches('canvas')&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0)n++;if(e.shadowRoot)n+=count(e.shadowRoot)}return n})(root),markers:root.querySelectorAll('.etnika-map-studio,.etnika-map-exit,.etnika-map-station').length}}""")
             if map_state["state"]!="ready" or map_state["canvas"]<1 or map_state["markers"]<3: issues.append({"interactive_map_not_confirmed":map_state})
             geometry["map"]=map_state
             for section in sections.all():
