@@ -135,7 +135,7 @@
    </div>
    <div class="ss-meta"><span class="ss-time">120 минут</span><span class="ss-people">до 8 человек</span></div>
    <div class="ss-prices"><div class="ss-price"><span>Будни</span><strong class="ss-weekday">18 000 ₽</strong></div><div class="ss-price"><span>Выходные</span><strong class="ss-weekend">20 000 ₽</strong></div></div>
-   <a class="ss-book" href="https://n1268189.yclients.com/">Выбрать этот сет <span aria-hidden="true">↗</span></a>
+   <a class="ss-book" href="https://n1268189.yclients.ru/">Выбрать этот сет <span aria-hidden="true">↗</span></a>
   </div>
   <div class="ss-gallery" role="group" aria-label="Фотографии выбранного сета">
    <div class="ss-stack" role="group" aria-label="Выберите фотографию">
