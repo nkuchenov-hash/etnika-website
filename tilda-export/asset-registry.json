@@ -54,7 +54,6 @@
         "assets/studio/props-books.webp",
         "assets/studio/props-details.webp",
         "assets/studio/props-new.png",
-        "assets/studio/mirror-studio.webp",
         "assets/studio/mirror-light.png"
       ],
       "external": []
@@ -1046,12 +1045,6 @@
       "sourceSha": "c4459532f7891f282c3f1df748e082db561d28cd",
       "size": 905215,
       "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/mirror-light.png"
-    },
-    {
-      "path": "site/assets/studio/mirror-studio.webp",
-      "sourceSha": "061159cf1ac01e2be91ffec951ecd09f70910d21",
-      "size": 232894,
-      "url": "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/mirror-studio.webp"
     },
     {
       "path": "site/assets/studio/props-books.webp",
