@@ -20,6 +20,32 @@ jobs:
           Path('reports').mkdir(exist_ok=True)
           with sync_playwright() as p:
               browser=p.chromium.launch()
+              # Regression: autoplay must not disappear during future layout refactors.
+              page=browser.new_page(viewport={'width':1440,'height':900})
+              page.clock.install()
+              page.goto(Path('site/index.html').resolve().as_uri(),wait_until='domcontentloaded')
+              s=page.locator('#etnika-space-photo')
+              s.scroll_into_view_if_needed()
+              page.mouse.move(0,0)
+              page.clock.run_for(200)
+              counter=s.locator('.spf-counter')
+              assert counter.inner_text()=='01 / 02'
+              scroll=page.evaluate('scrollY')
+              page.clock.fast_forward(10000)
+              assert counter.inner_text()=='02 / 02','Studio autoplay missing'
+              assert abs(page.evaluate('scrollY')-scroll)<=1,'Autoplay moved page'
+              s.locator('.spf-main-img').hover()
+              page.clock.fast_forward(11000)
+              assert counter.inner_text()=='02 / 02','Autoplay failed to pause on hover'
+              page.mouse.move(0,0)
+              page.clock.fast_forward(10000)
+              assert counter.inner_text()=='01 / 02','Autoplay did not resume'
+              page.evaluate('window.scrollTo(0,0)')
+              page.clock.run_for(200)
+              page.clock.fast_forward(11000)
+              assert counter.inner_text()=='01 / 02','Offscreen autoplay must pause'
+              page.close()
+              print('PASS studio autoplay, pause, resume, no page scroll',flush=True)
               for w,h in [(1920,1080),(1662,896),(1366,768),(1280,600),(390,844),(375,667)]:
                   page=browser.new_page(viewport={'width':w,'height':h})
                   page.goto(Path('site/index.html').resolve().as_uri(),wait_until='domcontentloaded')
