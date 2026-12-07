@@ -19,7 +19,7 @@
     {
       "file": "CODES/04-space.html",
       "title": "Пространство ЭТНИКА",
-      "characters": 104197
+      "characters": 104156
     },
     {
       "file": "CODES/05-stories.html",
@@ -81,7 +81,8 @@
     "Block 08 replaced with current special sets; YCLIENTS URLs use .ru",
     "Block 13 restored to original Vibe composition, retaining .ru booking",
     "Remove permanently banned mirror photo",
-    "Restore 10-second studio gallery autoplay with pause and no page scroll"
+    "Restore 10-second studio gallery autoplay with pause and no page scroll",
+    "Autoplay advances categories every 10 seconds, arrows advance photos within category"
   ],
   "status": "candidate; Tilda/browser verification pending"
 }
