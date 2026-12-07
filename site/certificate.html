@@ -15031,6 +15031,95 @@ body.certificate-page #price :is(.plan-title,.type-image h3){white-space:normal;
 }
 </style><style id="etnika-certificate-owner-corrections-20261207">
 body.certificate-page #price .cert-choice-heading>.accent{display:block}
+</style><style id="etnika-certificate-contacts-vibe13-20261207">
+/* ETNIKA contact layout, 2026-12-04: 46/54 desktop columns, generous rhythm and canonical type.
+   Content may grow below one viewport; neither headline nor body is shrunk. */
+body.certificate-page #etnika-review-flow > #etnika-contacts-source {
+  --contact-cover:0px!important;
+  --bottom-cover:0px!important;
+  --etnika-section-title:clamp(62px,6.25vw,118px);
+  width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  box-sizing:border-box!important;overflow:visible!important;
+  background:#090909;
+}
+body.certificate-page #etnika-review-flow > #etnika-contacts-source .location{
+  width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;gap:0!important;
+  height:auto!important;max-height:none!important;
+  align-items:stretch!important;
+}
+body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-copy h2.etnika-section-heading{
+  font-family:Forum,Georgia,serif!important;
+  font-size:var(--etnika-section-title)!important;
+  font-weight:400!important;line-height:.80!important;letter-spacing:-.04em!important;
+  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
+  transform:none!important;max-width:100%!important;
+}
+body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-map{
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0!important;align-self:stretch!important;
+}
+body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-map::after{
+  display:none!important;content:none!important;
+}
+body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-map .etnika-map-live{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+}
+body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-map iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+}
+body.certificate-page #etnika-review-flow > #etnika-contacts-source .etnika-map-directions{bottom:18px!important;}
+@media(min-width:1101px){
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source .location{
+    display:grid!important;
+    grid-template-columns:minmax(0,46fr) minmax(0,54fr)!important;
+    min-height:calc(100svh - var(--etnika-nav-height,60px))!important;
+  }
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-map{
+    height:auto!important;min-height:0!important;
+  }
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-copy{
+    box-sizing:border-box!important;min-width:0!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    padding:clamp(48px,6svh,80px) clamp(36px,3.8vw,72px)!important;
+    justify-content:center!important;overflow:visible!important;
+  }
+}
+@media(min-width:1101px){
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-copy h2.etnika-section-heading{
+    margin:0 0 clamp(28px,3.3svh,42px)!important;
+  }
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-copy .address{
+    margin:0 0 clamp(26px,3svh,38px)!important;
+  }
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-copy p.etnika-route+p.etnika-route{
+    margin-top:clamp(18px,2.1svh,28px)!important;
+  }
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source .contact-grid{
+    margin:clamp(28px,3.2svh,42px) 0 clamp(28px,3.2svh,42px)!important;
+  }
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source .contact-grid div{
+    padding-top:clamp(12px,1.5svh,18px)!important;
+    padding-bottom:clamp(12px,1.5svh,18px)!important;
+  }
+}
+@media(min-width:761px){
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source .location-copy p.etnika-route{
+    font-family:Geologica,Arial,sans-serif!important;font-weight:100!important;
+    font-size:var(--etnika-body-size,18px)!important;line-height:1.55!important;
+  }
+}
+@media(max-width:1100px){
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source .location{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-height:0!important;
+  }
+}
+@media(max-width:700px){
+  body.certificate-page #etnika-review-flow > #etnika-contacts-source{--etnika-section-title:clamp(48px,14vw,72px);}
+}
+
 </style></head><body class="certificate-page"><header id="etnika-site-header" class="esh" data-hero="false">
   <div class="esh__inner">
     <div class="esh__identity">
@@ -15085,11 +15174,9 @@ body.certificate-page #price .cert-choice-heading>.accent{display:block}
     <div class="etnika-reviews-mount" data-reviews-project="etnika"></div>
   </div>
 </section>
-<section id="etnika-contacts-source" aria-labelledby="etnika-contacts-heading">
+<section id="etnika-contacts-source" aria-label="Контакты ЭТНИКА">
   <div class="location">
 
-    <div class="location-map-column">
-      <h2 class="location-map-heading" id="etnika-contacts-heading">К нам легко добраться</h2>
     <div class="location-map">
       <div class="map-fallback"><span>Ленинская Слобода, 26А</span><a href="https://yandex.ru/maps/?text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B4%D0%B0%2026%D0%90" target="_blank" rel="noopener">Открыть карту ↗</a></div>
       <iframe
@@ -15107,9 +15194,9 @@ body.certificate-page #price .cert-choice-heading>.accent{display:block}
       <noscript><iframe title="ЭТНИКА на карте" src="https://yandex.ru/map-widget/v1/?text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B4%D0%B0%2026%D0%90%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&z=16" loading="lazy"></iframe></noscript>
 
     </div>
-    </div>
 
     <div class="location-copy">
+      <h2 class="etnika-section-heading">К нам легко добраться</h2>
 
       <div class="address">
         Москва, ул. Ленинская Слобода, 26А<br>

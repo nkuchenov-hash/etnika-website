@@ -98,7 +98,7 @@ with sync_playwright() as p:
             # Compare the shared sections to the current homepage at the same viewport.
             def shared_geometry(tab):
                 return tab.evaluate("""() => {
-                    const selectors=['#etnika-contacts-source','.location-map','.location-copy','#etnika-contacts-source .location-map-heading','.location-copy .address','.location-copy p.etnika-route','.contact-grid','.location-copy .btn','#etnika-reviews','.etnika-reviews-overline','.etnika-reviews-heading'];
+                    const selectors=['#etnika-reviews','.etnika-reviews-overline','.etnika-reviews-heading'];
                     return Object.fromEntries(selectors.map(s=>{const e=document.querySelector(s);if(!e)throw new Error('Missing shared component: '+s);const c=getComputedStyle(e),r=e.getBoundingClientRect();return [s,{width:r.width,fontSize:c.fontSize,fontFamily:c.fontFamily,lineHeight:c.lineHeight,paddingTop:c.paddingTop,paddingBottom:c.paddingBottom,background:c.backgroundColor}]}))
                 }""")
             home=browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1,is_mobile=width<761,has_touch=width<761)
@@ -128,6 +128,9 @@ with sync_playwright() as p:
             map_state=page.evaluate("""() => {const root=document.getElementById('etnika-contacts-map-live'),shell=root.closest('.location-map');return {state:shell.dataset.mapState||'unknown',canvas:(function count(node){let n=0;for(const e of node.querySelectorAll('*')){if(e.matches('canvas')&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0)n++;if(e.shadowRoot)n+=count(e.shadowRoot)}return n})(root),markers:root.querySelectorAll('.etnika-map-studio,.etnika-map-exit,.etnika-map-station').length}}""")
             if map_state["state"]!="ready" or map_state["canvas"]<1 or map_state["markers"]<3: issues.append({"interactive_map_not_confirmed":map_state})
             geometry["map"]=map_state
+            contact_layout=page.evaluate("""() => {const root=document.querySelector('#etnika-contacts-source'),map=root.querySelector('.location-map'),copy=root.querySelector('.location-copy'),heading=copy.querySelector('h2.etnika-section-heading'),a=map.getBoundingClientRect(),b=copy.getBoundingClientRect();return {heading:!!heading,obsoleteHeading:!!root.querySelector('.location-map-heading'),ratio:a.width/(a.width+b.width),heightDelta:Math.abs(a.height-b.height),mapLeft:a.left< b.left,overflow:root.scrollWidth-root.clientWidth}}""")
+            if not contact_layout["heading"] or contact_layout["obsoleteHeading"] or contact_layout["overflow"]>2: issues.append({"contacts_layout":contact_layout})
+            if width>1100 and (abs(contact_layout["ratio"]-.46)>.015 or contact_layout["heightDelta"]>2 or not contact_layout["mapLeft"]): issues.append({"contacts_desktop_geometry":contact_layout})
             for section in sections.all():
                 name=section.get_attribute("id")
                 section.scroll_into_view_if_needed()
