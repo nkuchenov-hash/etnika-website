@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site/index.html'
 OUT = ROOT / 'reports'
-EXPECTED = [('Зал 46 м²', 2), ('Лаунж-зона', 4), ('Реквизит', 8), ('Оборудование', 2)]
+EXPECTED = [('Зал 46 м²', 2), ('Лаунж-зона', 4), ('Реквизит', 8), ('Оборудование', 1)]
 
 def static_checks():
     html = SITE.read_text(encoding='utf-8')
@@ -19,9 +19,11 @@ def static_checks():
     assert data, 'Missing gallery data'
     groups = json.loads(data.group(1))
     assert [(g['name'], len(g['photos'])) for g in groups] == EXPECTED
-    assert [p['image'] for p in groups[-1]['photos']] == ['assets/studio/december-mirror-beige.png','assets/studio/mirror-studio.webp']
-    assert [p['position'] for p in groups[-1]['photos']] == ['50% 25%','50% 30%']
+    assert [p['image'] for p in groups[-1]['photos']] == ['assets/studio/december-mirror-beige.png']
+    assert [p['position'] for p in groups[-1]['photos']] == ['50% 25%']
     assert groups[-2]['photos'][-1]['image'] == 'assets/studio/wardrobe-rental.webp'
+    assert not (ROOT/'site/assets/studio/mirror-studio.webp').exists(), 'Permanently banned photo restored'
+    assert 'mirror-studio.webp' not in html, 'Permanently banned photo referenced'
     assert section.count('class="spf-tab') == 4
     assert section.count('class="spf-main-img') == 0 and section.count('class="spf-img spf-main-img"') == 1
     assert 'class="spf-side"' not in section
@@ -98,5 +100,5 @@ def render_checks(groups):
 
 if __name__=='__main__':
     groups=static_checks()
-    print('PASS: 4 categories; 16 distinct photos; verified assets and equipment positions',flush=True)
+    print('PASS: 4 categories; 15 distinct photos; verified assets and equipment positions',flush=True)
     if '--render' in sys.argv: render_checks(groups)
