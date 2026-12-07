@@ -15060,7 +15060,19 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 }
 @media(prefers-reduced-motion:reduce){.certificate-page #certificate-hero .certificate-hero-art,.certificate-page #certificate-hero .certificate-hero-art.is-active{transition:none}}
 </style>
-</head><body class="certificate-page"><header id="etnika-site-header" class="esh" data-hero="false">
+<style id="etnika-certificate-uppercase-20261207">
+/* Certificate page only: use the same uppercase heading convention as the homepage. */
+body.certificate-page :is(h1,h2,h3,h4,h5,h6,.plan-title){text-transform:uppercase!important}
+body.certificate-page #certificate-hero h1{font-size:clamp(30px,4.4vw,94px);line-height:.96;letter-spacing:-.035em}
+body.certificate-page #certificate-hero h1>span{display:block;white-space:nowrap}
+body.certificate-page #certificate-gallery .gallery-copy h2{overflow-wrap:normal;word-break:normal;text-wrap:pretty}
+body.certificate-page #price :is(.plan-title,.type-image h3){white-space:normal;text-wrap:balance;overflow-wrap:normal}
+@media(min-width:761px) and (max-width:950px){body.certificate-page #certificate-hero h1{font-size:4.4vw}}
+@media(max-width:760px){
+ body.certificate-page #certificate-hero h1{font-size:8.6vw;line-height:.99}
+ body.certificate-page #certificate-hero h1>span{display:inline;white-space:normal}
+}
+</style></head><body class="certificate-page"><header id="etnika-site-header" class="esh" data-hero="false">
   <div class="esh__inner">
     <div class="esh__identity">
       <span class="esh__descriptor">СТУДИЯ АВТОПОРТРЕТА</span>
