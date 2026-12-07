@@ -3299,10 +3299,85 @@ html{scroll-padding-top:var(--etnika-nav-height);}
   [data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) > #etnika-contacts-source{--etnika-section-title:clamp(48px,14vw,72px);}
 }
 </style>
+
+<style id="etnika-vibe-contacts-canonical-20261207">
+/* 05 · Contacts — owner correction 04.12.2026.
+   Map 46%, copy 54%; heading is a quiet editorial line above the map,
+   not a display headline competing with the address. */
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) > section#etnika-contacts-source[aria-labelledby]{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  padding:0!important;overflow:visible!important;
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) > section#etnika-contacts-source[aria-labelledby]::after{display:none!important;content:none!important;}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location{
+  display:grid!important;grid-template-columns:minmax(0,46fr) minmax(0,54fr)!important;
+  height:auto!important;min-height:calc(100svh - var(--etnika-nav-height,60px))!important;
+  max-height:none!important;align-items:stretch!important;
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-map-column{
+  min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr);
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-map-heading{
+  display:flex;align-items:center;gap:var(--etnika-overline-gap,16px);
+  margin:0;padding:24px clamp(24px,3vw,54px);
+  font-family:var(--etnika-font-ui,'Geologica',Arial,sans-serif);
+  font-size:var(--etnika-overline-size,11px);font-weight:var(--etnika-overline-weight,200);
+  line-height:1.2;letter-spacing:var(--etnika-overline-letter-spacing,.13em);
+  text-transform:uppercase;color:#fff;
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-map-heading::after{
+  content:"";height:1px;flex:1;background:rgba(255,255,255,.25);
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-map{
+  align-self:stretch!important;height:auto!important;min-width:0!important;min-height:0!important;
+  padding:0!important;margin:0!important;
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-map::after{display:none!important;content:none!important;}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-copy{
+  height:auto!important;min-width:0!important;box-sizing:border-box!important;
+  padding:var(--etnika-section-outer,72px) clamp(36px,3.8vw,76px)!important;
+  display:flex!important;flex-direction:column!important;gap:0!important;justify-content:center!important;
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-copy .address{
+  margin:0 0 clamp(24px,3svh,34px)!important;font-size:clamp(28px,2.1vw,38px)!important;line-height:1.15!important;
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-copy p.etnika-route{
+  margin:0!important;line-height:1.55!important;max-width:none!important;
+  grid-template-columns:28px minmax(0,1fr)!important;gap:16px!important;
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-copy p.etnika-route+p.etnika-route{margin-top:clamp(16px,2svh,24px)!important;}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-copy p.etnika-route:last-of-type{margin-bottom:0!important;}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .contact-grid{
+  margin:clamp(24px,3svh,34px) 0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .contact-grid div{
+  padding-top:14px!important;padding-bottom:14px!important;min-width:0!important;
+}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .contact-grid div :is(a,span){overflow-wrap:anywhere!important;}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-copy > div:last-child{margin:0!important;}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .btn{min-height:56px!important;max-width:100%!important;min-width:min(300px,100%)!important;}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .etnika-map-directions{bottom:22px!important;}
+[data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-map .map-fallback{inset:auto 22px 22px 22px!important;}
+@media(max-width:1100px){
+  [data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location{grid-template-columns:minmax(0,1fr)!important;min-height:0!important;}
+  [data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-map{height:clamp(350px,60svh,520px)!important;}
+  [data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-copy{padding:var(--etnika-section-outer,56px) var(--et-u-edge,30px)!important;}
+}
+@media(max-width:700px){
+  [data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-map-heading{padding:18px 20px;}
+  [data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-copy{padding-inline:20px!important;}
+  [data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .contact-grid{grid-template-columns:minmax(0,1fr)!important;}
+  [data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .etnika-map-directions{bottom:14px!important;}
+  [data-etnika-vibe="13"]:is(#etnika-review-flow,[data-etnika-vibe-flow="13"]) #etnika-contacts-source[aria-labelledby] .location-map .map-fallback{inset:auto 14px 14px 14px!important;}
+}
+[data-etnika-vibe="13"] #etnika-contacts-source .location-map-heading{font-size:var(--etnika-overline-size,11px)!important;font-family:var(--etnika-font-ui,Geologica,Arial,sans-serif)!important;font-weight:var(--etnika-overline-weight,200)!important;letter-spacing:var(--etnika-overline-letter-spacing,.13em)!important;line-height:1.2!important;text-transform:uppercase!important;white-space:normal!important;}
+</style>
 <div data-etnika-vibe="13" data-etnika-vibe-flow="13">
-<section id="etnika-contacts-source" aria-label="Контакты ЭТНИКА">
+<section id="etnika-contacts-source" aria-labelledby="etnika-contacts-heading">
   <div class="location">
 
+    <div class="location-map-column">
+      <h2 class="location-map-heading" id="etnika-contacts-heading">К нам легко добраться</h2>
     <div class="location-map">
       <div class="map-fallback"><span>Ленинская Слобода, 26А</span><a href="https://yandex.ru/maps/?text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B4%D0%B0%2026%D0%90" target="_blank" rel="noopener">Открыть карту ↗</a></div>
       <iframe
@@ -3320,9 +3395,9 @@ html{scroll-padding-top:var(--etnika-nav-height);}
       <noscript><iframe title="ЭТНИКА на карте" src="https://yandex.ru/map-widget/v1/?text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B4%D0%B0%2026%D0%90%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&z=16" loading="lazy"></iframe></noscript>
 
     </div>
+    </div>
 
     <div class="location-copy">
-      <h2 class="etnika-section-heading">К нам легко добраться</h2>
 
       <div class="address">
         Москва, ул. Ленинская Слобода, 26А<br>
