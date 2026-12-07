@@ -15012,103 +15012,25 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 </style>
 
 <style id="etnika-certificate-hero-editorial-20261207">
-/* Hero only — full original portrait, a deliberate photographic frame and quiet editorial graphics. */
-.certificate-page #certificate-hero {
-  background:radial-gradient(ellipse at 71% 43%,#aa252b 0%,#981018 44%,#7c0e18 100%);
-}
-.certificate-page #certificate-hero .hero-shell {
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  min-height:calc(100svh - var(--etnika-nav-height,60px));
-  position:relative;
-  max-width:2600px;
-  margin-inline:auto;
-}
-.certificate-page #certificate-hero .hero-copy {
-  padding:clamp(48px,7svh,100px) clamp(20px,3vw,56px) clamp(48px,7svh,100px) var(--cert-edge);
-  gap:clamp(22px,3.8svh,44px);
-  z-index:2;
-}
-.certificate-page #certificate-hero h1 {
-  max-width:17ch;
-  font-size:clamp(52px,5.1vw,104px);
-  line-height:.98;
-}
-.certificate-page #certificate-hero .hero-portrait {
-  isolation:isolate;
-  align-items:flex-end;
-  justify-content:center;
-  padding:clamp(20px,3.8svh,48px) var(--cert-edge) 0 0;
-  overflow:hidden;
-}
-.certificate-page #certificate-hero .hero-art {
-  position:absolute;
-  z-index:-1;
-  pointer-events:none;
-  inset:clamp(30px,5svh,65px) var(--cert-edge) 0 0;
-  overflow:hidden;
-}
-.certificate-page #certificate-hero .hero-art::before {
-  content:"";
-  position:absolute;
-  width:82%;height:90%;
-  left:9%;bottom:0;
-  border:1px solid rgba(255,235,219,.34);
-  border-bottom:0;
-  border-radius:50% 50% 0 0 / 43% 43% 0 0;
-  background:radial-gradient(ellipse at 50% 36%,rgba(255,216,190,.18),rgba(69,0,9,.12) 65%,rgba(56,0,8,.27));
-}
-.certificate-page #certificate-hero .hero-art-orbit {
-  position:absolute;left:5%;width:90%;height:97%;bottom:0;
-  border:1px solid rgba(255,235,219,.15);border-bottom:0;
-  border-radius:50% 50% 0 0 / 43% 43% 0 0;
-}
-.certificate-page #certificate-hero .hero-art-monogram {
-  position:absolute;left:0;right:0;top:17%;
-  text-align:center;
-  font:400 clamp(82px,10.2vw,220px)/1 Forum,Georgia,serif;
-  letter-spacing:-.055em;
-  color:rgba(255,238,222,.085);
-  white-space:nowrap;
-}
-.certificate-page #certificate-hero .hero-art-cross {
-  position:absolute;width:18px;height:18px;opacity:.55;
-}
-.certificate-page #certificate-hero .hero-art-cross::before,
-.certificate-page #certificate-hero .hero-art-cross::after {
-  content:"";position:absolute;background:rgba(255,235,219,.75);
-  top:50%;left:50%;transform:translate(-50%,-50%);
-}
-.certificate-page #certificate-hero .hero-art-cross::before {width:18px;height:1px}
-.certificate-page #certificate-hero .hero-art-cross::after {width:1px;height:18px}
-.certificate-page #certificate-hero .hero-art-cross--top {top:13%;right:5%}
-.certificate-page #certificate-hero .hero-art-cross--bottom {bottom:13%;left:5%}
-.certificate-page #certificate-hero .hero-girl {
-  position:relative;
-  z-index:1;
-  width:100%;
-  height:calc(100svh - var(--etnika-nav-height,60px) - clamp(20px,3.8svh,48px));
-  object-fit:contain;
-  object-position:center bottom;
-  filter:saturate(.91) contrast(1.015);
-  /* The source PNG ends at the waist; soften only its lower boundary, not the face or certificate. */
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 94%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 94%,transparent 100%);
-}
-@media(max-width:1100px) and (min-width:761px){
-  .certificate-page #certificate-hero h1{font-size:clamp(42px,5.3vw,68px)}
+/* ETNIKA certificate: a restrained editorial spread, no ornamental overlay. */
+.certificate-page #certificate-hero{background:#981018;color:#fff;isolation:isolate;overflow:hidden}
+.certificate-page #certificate-hero .hero-shell{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:calc(100svh - var(--etnika-nav-height,60px));position:relative;max-width:none;align-items:stretch}
+.certificate-page #certificate-hero .hero-copy{padding:clamp(38px,6svh,84px) clamp(24px,3vw,54px) clamp(38px,6svh,84px) var(--cert-edge);gap:clamp(22px,3.8svh,44px);z-index:2;min-width:0}
+.certificate-page #certificate-hero h1{max-width:100%;font-size:clamp(48px,4.45vw,94px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.certificate-page #certificate-hero .hero-portrait{isolation:isolate;display:flex;align-items:flex-end;justify-content:center;position:relative;padding:clamp(12px,2.4svh,30px) var(--cert-edge) 0 0;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(52,0,6,.12))}
+.certificate-page #certificate-hero .hero-girl{position:relative;display:block;width:100%;height:calc(100svh - var(--etnika-nav-height,60px) - clamp(12px,2.4svh,30px));object-fit:contain;object-position:center bottom;filter:url(#certificate-cutout-clean);mask-image:none;-webkit-mask-image:none;max-width:100%}
+.certificate-page #certificate-hero .hero-filter-defs{position:absolute;width:0;height:0;pointer-events:none}
+@media(min-width:761px) and (max-width:1100px){
+  .certificate-page #certificate-hero h1{font-size:clamp(40px,5vw,62px)}
   .certificate-page #certificate-hero .hero-portrait{padding-right:20px}
-  .certificate-page #certificate-hero .hero-art{right:20px}
 }
 @media(max-width:760px){
   .certificate-page #certificate-hero .hero-shell{grid-template-columns:1fr;min-height:calc(100svh - var(--etnika-nav-height,56px))}
   .certificate-page #certificate-hero .hero-copy{padding:36px 20px 20px;gap:18px}
   .certificate-page #certificate-hero h1{font-size:clamp(42px,10.6vw,66px);max-width:16ch}
-  .certificate-page #certificate-hero .hero-portrait{padding:12px 20px 0;min-height:280px}
-  .certificate-page #certificate-hero .hero-art{inset:10px 20px 0}
-  .certificate-page #certificate-hero .hero-art-monogram{font-size:clamp(65px,18vw,140px)}
-  .certificate-page #certificate-hero .hero-girl{height:clamp(300px,54svh,560px);width:100%;max-height:none}
+  .certificate-page #certificate-hero .hero-portrait{padding:12px 20px 0;background:transparent}
+  .certificate-page #certificate-hero .hero-girl{height:clamp(300px,54svh,560px);max-height:none;filter:url(#certificate-cutout-clean-mobile)}
 }
-@media(prefers-reduced-motion:reduce){.certificate-page #certificate-hero *{scroll-behavior:auto}}
 </style>
 </head><body class="certificate-page"><header id="etnika-site-header" class="esh" data-hero="false">
   <div class="esh__inner">
@@ -15143,7 +15065,7 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
     <a class="esh__mobile-book" href="https://n1268189.yclients.ru/" target="_blank" rel="noopener noreferrer">Записаться ↗</a>
   </nav>
 </header><main id="etnika-review-flow">
-<section id="certificate-hero" data-original-record="1587461811"><div class="hero-shell"><div class="hero-copy"><h1>Подарочный сертификат в студию автопортрета</h1><p>Порадуйте своих близких необычным подарком, о котором сохранятся самые яркие воспоминания!</p><div class="hero-price"><small>Цены от</small><strong>4 200 <span>₽</span></strong></div><a class="cert-cta" href="#price">Купить сертификат<span aria-hidden="true">↗</span></a></div><div class="hero-portrait"><div class="hero-art" aria-hidden="true"><span class="hero-art-orbit"></span><span class="hero-art-monogram">ЭТНИКА</span><span class="hero-art-cross hero-art-cross--top"></span><span class="hero-art-cross hero-art-cross--bottom"></span></div><img class="hero-girl" src="https://static.tildacdn.com/tild6661-3164-4237-b230-316130306366/Girl.png" alt="Девушка с подарочным сертификатом ЭТНИКА" fetchpriority="high"></div></div></section>
+<section id="certificate-hero" data-original-record="1587461811"><div class="hero-shell"><div class="hero-copy"><h1>Подарочный сертификат в студию автопортрета</h1><p>Порадуйте своих близких необычным подарком, о котором сохранятся самые яркие воспоминания!</p><div class="hero-price"><small>Цены от</small><strong>4 200 <span>₽</span></strong></div><a class="cert-cta" href="#price">Купить сертификат<span aria-hidden="true">↗</span></a></div><div class="hero-portrait"><svg class="hero-filter-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><filter id="certificate-cutout-clean" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="4" result="inside"/><feGaussianBlur in="inside" stdDeviation=".45" result="antialias"/><feComposite in="SourceGraphic" in2="antialias" operator="in"/></filter><filter id="certificate-cutout-clean-mobile" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="inside"/><feGaussianBlur in="inside" stdDeviation=".3" result="antialias"/><feComposite in="SourceGraphic" in2="antialias" operator="in"/></filter></defs></svg><img class="hero-girl" src="https://static.tildacdn.com/tild6661-3164-4237-b230-316130306366/Girl.png" alt="Девушка с подарочным сертификатом ЭТНИКА" fetchpriority="high"></div></div></section>
 <section id="studio" data-original-record="1587432691"><div class="cert-shell"><div class="cert-overline" aria-hidden="true"><span>ЭТНИКА</span><i></i><span>О студии</span><b></b><span>Пространство</span><i></i></div><h2 class="cert-heading">Студия автопортрета <span class="accent">ЭТНИКА</span></h2><div class="studio-grid"><figure class="studio-tile studio-lounge"><img src="https://static.tildacdn.com/tild6563-3465-4537-b430-643163666665/3b43b6b3-da90-4667-b.jpg" alt="СТИЛЬНАЯ ЛАУНЖ-ЗОНА" loading="lazy" decoding="async" ><figcaption>СТИЛЬНАЯ ЛАУНЖ-ЗОНА</figcaption></figure><figure class="studio-tile studio-room"><img src="https://static.tildacdn.com/tild6162-6130-4230-b236-306639646330/20251229_221157_resi.jpg" alt="Огромный зал - 46 кв.м и зеркало 2х2 м" loading="lazy" decoding="async" ><figcaption>Огромный зал - 46 кв.м и зеркало 2х2 м</figcaption></figure><figure class="studio-tile studio-props"><img src="https://static.tildacdn.com/tild6139-6437-4630-a561-663034626465/0512202505067_1.jpg" alt="Большой набор реквизита" loading="lazy" decoding="async" ><figcaption>Большой набор реквизита</figcaption></figure><div class="studio-explanation"><p>В студии находится зеркало, за которым расположена профессиональная камера. Вы — одновременно и модель, и фотограф. И управляете съёмкой с помощью маленького пультика.</p></div><figure class="studio-tile studio-remote"><img src="https://static.tildacdn.com/tild6665-3163-4033-b533-353732343666/7200d0d5-d9fd-4e2c-a.png" alt="Пульт для управления камерой" loading="lazy" decoding="async" ><figcaption>Пульт для управления камерой</figcaption></figure><figure class="studio-tile studio-light"><img src="https://static.tildacdn.com/tild3331-6236-4464-b734-626566663966/IMG_2069.JPG" alt="Профессиональное студийное оборудование" loading="lazy" decoding="async" ><figcaption>Профессиональное студийное оборудование</figcaption></figure></div></div></section>
 <section id="certificate-gallery" data-original-record="1587467941"><div class="cert-shell"><div class="cert-overline" aria-hidden="true"><span>ЭТНИКА</span><i></i><span>Фотографии</span><b></b><span>Результат съёмки</span><i></i></div><div class="gallery-layout"><div class="gallery-copy"><span class="wow">ОГО!</span><h2>Какие фотографии получатся <span class="accent">у вас</span><br>в нашей студии автопортрета?</h2></div><div class="gallery-view"><div class="gallery-track" id="gallery-track" aria-label="Фотографии клиентов"><button type="button" data-view="gallery" data-index="0" aria-label="Открыть фотографию 1"><img src="https://static.tildacdn.com/tild3963-3833-4534-b266-613430343465/161006245_resized.jpg" alt="Фотография из студии ЭТНИКА 1" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="1" aria-label="Открыть фотографию 2"><img src="https://static.tildacdn.com/tild6366-6561-4636-a662-363333343865/2_resized.jpg" alt="Фотография из студии ЭТНИКА 2" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="2" aria-label="Открыть фотографию 3"><img src="https://static.tildacdn.com/tild6237-3634-4734-b962-366238373433/4_resized.jpg" alt="Фотография из студии ЭТНИКА 3" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="3" aria-label="Открыть фотографию 4"><img src="https://static.tildacdn.com/tild6432-3563-4137-a338-383337366335/1_resized.jpg" alt="Фотография из студии ЭТНИКА 4" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="4" aria-label="Открыть фотографию 5"><img src="https://static.tildacdn.com/tild3865-3561-4665-b031-383063656234/5.jpg" alt="Фотография из студии ЭТНИКА 5" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="5" aria-label="Открыть фотографию 6"><img src="https://static.tildacdn.com/tild3033-3630-4032-b364-356235363030/7_resized.jpg" alt="Фотография из студии ЭТНИКА 6" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="6" aria-label="Открыть фотографию 7"><img src="https://static.tildacdn.com/tild3937-3931-4434-a233-643631373337/10.jpg" alt="Фотография из студии ЭТНИКА 7" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="7" aria-label="Открыть фотографию 8"><img src="https://static.tildacdn.com/tild3766-3535-4535-a335-303738616161/11.jpg" alt="Фотография из студии ЭТНИКА 8" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="8" aria-label="Открыть фотографию 9"><img src="https://static.tildacdn.com/tild3232-3166-4332-b833-666339343834/12.jpg" alt="Фотография из студии ЭТНИКА 9" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="9" aria-label="Открыть фотографию 10"><img src="https://static.tildacdn.com/tild3036-6661-4562-a163-616130643732/161006177_resized.jpg" alt="Фотография из студии ЭТНИКА 10" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="10" aria-label="Открыть фотографию 11"><img src="https://static.tildacdn.com/tild3961-6334-4061-b637-646630613134/13.jpg" alt="Фотография из студии ЭТНИКА 11" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="11" aria-label="Открыть фотографию 12"><img src="https://static.tildacdn.com/tild6366-6433-4066-a433-346666396132/14_resized.jpg" alt="Фотография из студии ЭТНИКА 12" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="12" aria-label="Открыть фотографию 13"><img src="https://static.tildacdn.com/tild3431-3362-4536-a563-643665346432/16_resized.jpg" alt="Фотография из студии ЭТНИКА 13" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="13" aria-label="Открыть фотографию 14"><img src="https://static.tildacdn.com/tild6236-6462-4436-a264-646332363964/17.jpg" alt="Фотография из студии ЭТНИКА 14" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="14" aria-label="Открыть фотографию 15"><img src="https://static.tildacdn.com/tild6238-3130-4464-b430-303533333663/18.jpg" alt="Фотография из студии ЭТНИКА 15" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="15" aria-label="Открыть фотографию 16"><img src="https://static.tildacdn.com/tild3330-6436-4133-a336-333737633234/19.jpg" alt="Фотография из студии ЭТНИКА 16" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="16" aria-label="Открыть фотографию 17"><img src="https://static.tildacdn.com/tild6361-6237-4730-b865-366264623161/21.jpg" alt="Фотография из студии ЭТНИКА 17" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="17" aria-label="Открыть фотографию 18"><img src="https://static.tildacdn.com/tild3930-6637-4536-a461-333433633732/20.jpg" alt="Фотография из студии ЭТНИКА 18" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="18" aria-label="Открыть фотографию 19"><img src="https://static.tildacdn.com/tild6236-3437-4233-b438-336561653136/22.jpg" alt="Фотография из студии ЭТНИКА 19" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="19" aria-label="Открыть фотографию 20"><img src="https://static.tildacdn.com/tild6538-3930-4163-b861-353539636237/161006158_resized.jpg" alt="Фотография из студии ЭТНИКА 20" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="20" aria-label="Открыть фотографию 21"><img src="https://static.tildacdn.com/tild3734-3435-4964-a436-313633323562/26.jpg" alt="Фотография из студии ЭТНИКА 21" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="21" aria-label="Открыть фотографию 22"><img src="https://static.tildacdn.com/tild3132-3132-4532-b339-393434666537/27.jpg" alt="Фотография из студии ЭТНИКА 22" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="22" aria-label="Открыть фотографию 23"><img src="https://static.tildacdn.com/tild3262-6664-4734-a162-626562343062/28_resized.jpg" alt="Фотография из студии ЭТНИКА 23" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="23" aria-label="Открыть фотографию 24"><img src="https://static.tildacdn.com/tild3330-3166-4835-a130-393331653037/29.jpg" alt="Фотография из студии ЭТНИКА 24" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="24" aria-label="Открыть фотографию 25"><img src="https://static.tildacdn.com/tild3936-6238-4330-b033-333739373839/30.jpg" alt="Фотография из студии ЭТНИКА 25" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="25" aria-label="Открыть фотографию 26"><img src="https://static.tildacdn.com/tild3938-6436-4231-b331-613866313638/31.jpg" alt="Фотография из студии ЭТНИКА 26" loading="lazy" decoding="async" ></button><button type="button" data-view="gallery" data-index="26" aria-label="Открыть фотографию 27"><img src="https://static.tildacdn.com/tild3366-3635-4335-b661-316561393366/32.jpg" alt="Фотография из студии ЭТНИКА 27" loading="lazy" decoding="async" ></button></div><div class="gallery-controls"><button class="arrow" type="button" id="gallery-prev" aria-label="Предыдущая фотография">←</button><span class="counter" id="gallery-counter">01 / 27</span><button class="arrow" type="button" id="gallery-next" aria-label="Следующая фотография">→</button></div></div></div></div></section>
 <section id="certificate-included" data-original-record="1587469641"><div class="cert-shell"><div class="cert-overline" aria-hidden="true"><span>ЭТНИКА</span><i></i><span>Сертификат</span><b></b><span>Что входит</span><i></i></div><h2 class="cert-heading">В стоимость сертификата <span class="accent">входят</span></h2><div class="included-grid"><figure><img src="https://static.tildacdn.com/tild6232-3062-4130-b932-623031636665/91047db8193cb9389754.jpg" alt="ОТ 300 ОБРАБОТАННЫХ ФОТО" loading="lazy" decoding="async" ><figcaption>ОТ 300 ОБРАБОТАННЫХ ФОТО</figcaption></figure><figure><img src="https://static.tildacdn.com/tild3634-6264-4765-b139-373031383962/290907648_resized.jpg" alt="ФОТОСЕССИЯ ОТ 60 МИНУТ" loading="lazy" decoding="async" ><figcaption>ФОТОСЕССИЯ ОТ 60 МИНУТ</figcaption></figure><figure><img src="https://static.tildacdn.com/tild6232-6664-4333-a433-353966636566/eba9cb40bef811f08611.jpg" alt="ВАША МУЗЫКА НА УМНОЙ КОЛОНКЕ" loading="lazy" decoding="async" ><figcaption>ВАША МУЗЫКА НА УМНОЙ КОЛОНКЕ</figcaption></figure><figure><img src="https://static.tildacdn.com/tild3337-6432-4262-a466-353464633130/__2025-11-15_221103.png" alt="ГАЙД ПО СЪЁМКЕ И ВЫБОРУ ОБРАЗОВ" loading="lazy" decoding="async" ><span class="only">Только у нас!</span><figcaption>ГАЙД ПО СЪЁМКЕ И ВЫБОРУ ОБРАЗОВ</figcaption></figure><figure><img src="https://static.tildacdn.com/tild3436-6130-4434-a336-343566363038/__2025-11-15_222054.png" alt="БОЛЬШОЙ НАБОР РЕКВИЗИТА" loading="lazy" decoding="async" ><figcaption>БОЛЬШОЙ НАБОР РЕКВИЗИТА</figcaption></figure><figure><img src="https://static.tildacdn.com/tild6633-6363-4665-a535-656130633230/Gemini_Generated_Ima.png" alt="ЛАУНЖ-ЗОНА С ЧАЕМ И ПЕЧЕНЬКАМИ" loading="lazy" decoding="async" ><figcaption>ЛАУНЖ-ЗОНА С ЧАЕМ И ПЕЧЕНЬКАМИ</figcaption></figure></div></div></section>
