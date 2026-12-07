@@ -14771,10 +14771,10 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
   var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   function stopAuto(){if(autoTimer!==null){window.clearInterval(autoTimer);autoTimer=null;}}
   function syncAuto(){
-    if(!visible||document.hidden||hovered||focused||touching||motion.matches||sections[sectionIndex].photos.length<2){stopAuto();return;}
+    if(!visible||document.hidden||hovered||focused||touching||motion.matches||sections.length<2){stopAuto();return;}
     if(autoTimer===null)autoTimer=window.setInterval(function(){
-      var total=sections[sectionIndex].photos.length;
-      photoIndex=(photoIndex+1)%total;render();
+      sectionIndex=(sectionIndex+1)%sections.length;
+      photoIndex=0;render();
     },10000);
   }
   function restartAuto(){stopAuto();syncAuto();}
