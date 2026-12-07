@@ -64,7 +64,7 @@
     {
       "file": "CODES/13-contacts.html",
       "title": "Контакты и карта",
-      "characters": 123124
+      "characters": 135399
     },
     {
       "file": "CODES/14-footer.html",
@@ -78,7 +78,8 @@
     "static process cards",
     "static tariff light DOM, same source pricing",
     "SEO page settings and JSON-LD",
-    "Block 08 replaced with current special sets; YCLIENTS URLs use .ru"
+    "Block 08 replaced with current special sets; YCLIENTS URLs use .ru",
+    "Block 13 synchronized with current contacts section and agreed 46/54 layout"
   ],
   "status": "candidate; Tilda/browser verification pending"
 }
