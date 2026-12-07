@@ -37,9 +37,9 @@
       "characters": 221262
     },
     {
-      "file": "CODES/08-extras.html",
-      "title": "Дополнительные услуги",
-      "characters": 73105
+      "file": "CODES/08-special-sets.html",
+      "title": "Специальные сеты",
+      "characters": 18708
     },
     {
       "file": "CODES/09-tariff-faq.html",
@@ -77,7 +77,8 @@
     "semantic H1 preserves visible text",
     "static process cards",
     "static tariff light DOM, same source pricing",
-    "SEO page settings and JSON-LD"
+    "SEO page settings and JSON-LD",
+    "Block 08 replaced with current special sets; YCLIENTS URLs use .ru"
   ],
   "status": "candidate; Tilda/browser verification pending"
 }
