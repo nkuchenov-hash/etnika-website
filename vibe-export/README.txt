@@ -9,7 +9,7 @@ CODES/04-space.html — Пространство ЭТНИКА
 CODES/05-stories.html — Каждая съёмка — своя история
 CODES/06-process.html — Как проходит весь процесс
 CODES/07-prices.html — Цены и выбор формата
-CODES/08-extras.html — Дополнительные услуги
+CODES/08-special-sets.html — Специальные сеты
 CODES/09-tariff-faq.html — О тарифах
 CODES/10-gift.html — Подарочные сертификаты
 CODES/11-visit-faq.html — Перед визитом
