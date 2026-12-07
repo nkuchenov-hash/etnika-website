@@ -1,0 +1,208 @@
+<!-- ETNIKA / Специальные сеты — автономный Vibe Block. Вставить целиком. -->
+<style id="etnika-local-fonts-20261113">
+@font-face {
+ font-family:'Forum';src:url('https://nkuchenov-hash.github.io/etnika-website/site/assets/fonts/Forum-Regular.ttf') format('truetype');
+ font-style:normal;font-weight:400;font-display:swap;
+}
+@font-face {
+ font-family:'Geologica';src:url('https://nkuchenov-hash.github.io/etnika-website/site/assets/fonts/Geologica-VF.ttf') format('truetype');
+ font-style:normal;font-weight:100 900;font-display:swap;
+}
+@font-face {
+ font-family:'Caveat';src:url('https://nkuchenov-hash.github.io/etnika-website/site/assets/fonts/Caveat-VF.ttf') format('truetype');
+ font-style:normal;font-weight:400 700;font-display:swap;
+}
+</style>
+<style>
+#etnika-special-sets{
+ --etnika-font-display:'Forum',Georgia,serif;
+ --etnika-font-ui:'Geologica',Arial,sans-serif;
+ --etnika-body-font:var(--etnika-font-ui);
+ --etnika-body-size:18px;
+ --etnika-section-title:clamp(62px,6.25vw,118px);
+ --etnika-overline-size:clamp(9px,.62vw,11px);
+ --etnika-overline-weight:200;
+ --etnika-overline-letter-spacing:.13em;
+ --etnika-overline-gap:16px;
+ --etnika-photo-section-y:clamp(44px,5.5svh,60px);
+ --et-u-edge:max(80px,calc((100vw - 1760px)/2));
+ --etnika-nav-height:60px;
+}
+#etnika-special-sets button{font:inherit}
+@media(max-width:1440px){#etnika-special-sets{--et-u-edge:max(40px,calc((100vw - 1320px)/2))}}
+@media(min-width:1920px){#etnika-special-sets{--et-u-edge:max(180px,calc((100vw - 2600px)/2))}}
+@media(max-width:1100px){#etnika-special-sets{--et-u-edge:30px}}
+@media(max-width:760px){#etnika-special-sets{--etnika-body-size:16px}}
+@media(max-width:700px){#etnika-special-sets{--et-u-edge:20px;--etnika-section-title:clamp(48px,14vw,72px);--etnika-overline-size:8px;--etnika-photo-section-y:clamp(32px,5svh,44px)}}
+</style>
+<style id="etnika-special-sets-style">
+#etnika-special-sets{
+ --red:#981018;--ss-line:rgba(10,10,10,.16);
+ box-sizing:border-box;background:#f3f0eb;color:#141414;
+ padding:var(--etnika-photo-section-y,44px) var(--et-u-edge,6vw);
+ min-height:calc(100svh - var(--etnika-nav-height,60px));
+ display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4svh,48px);
+ font-family:var(--etnika-font-ui,'Geologica',Arial,sans-serif);
+}
+#etnika-special-sets *,#etnika-special-sets *::before,#etnika-special-sets *::after{box-sizing:border-box}
+#etnika-special-sets .ss-top{
+ display:grid;grid-template-columns:auto minmax(80px,1fr) auto 1px auto minmax(80px,1fr);
+ align-items:center;gap:var(--etnika-overline-gap,16px);
+ font-family:var(--etnika-font-ui);font-size:var(--etnika-overline-size);
+ font-weight:var(--etnika-overline-weight,200);line-height:1.2;letter-spacing:var(--etnika-overline-letter-spacing,.13em);
+ text-transform:uppercase;white-space:nowrap;
+}
+#etnika-special-sets .ss-top i{height:1px;background:var(--ss-line)}
+#etnika-special-sets .ss-top i:nth-child(4){width:1px;height:28px}
+#etnika-special-sets .ss-top span:nth-child(3){color:var(--red)}
+#etnika-special-sets .ss-layout{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:clamp(40px,6vw,120px);align-items:center;flex:1;min-width:0}
+#etnika-special-sets .ss-copy{min-width:0;display:grid;gap:clamp(20px,2.7svh,34px);align-content:center}
+#etnika-special-sets .ss-slot{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;min-width:0}
+#etnika-special-sets .ss-slot>*{grid-area:1/1;min-width:0}
+#etnika-special-sets .ss-slot>[data-ss-sizing]{visibility:hidden;pointer-events:none;user-select:none}
+#etnika-special-sets .ss-slot>[data-ss-current]{align-self:start}
+#etnika-special-sets .ss-story{display:grid;gap:clamp(20px,2.7svh,34px);align-content:start;min-width:0}
+#etnika-special-sets .ss-story-slot>[data-ss-current]{align-self:center}
+#etnika-special-sets .ss-title{font:400 var(--etnika-section-title)/.91 var(--etnika-font-display);letter-spacing:-.04em;margin:0;overflow-wrap:normal;text-wrap:balance}
+#etnika-special-sets .ss-caption,#etnika-special-sets .ss-features,#etnika-special-sets .ss-meta,#etnika-special-sets .ss-prices,#etnika-special-sets .ss-controls,#etnika-special-sets .ss-book{
+ font-family:var(--etnika-body-font,'Geologica',Arial,sans-serif);
+ font-size:var(--etnika-body-size,18px);font-weight:100;line-height:1.55;letter-spacing:-.006em;
+}
+#etnika-special-sets .ss-caption{margin:0;color:var(--red);font:400 clamp(25px,2.05vw,36px)/1.16 var(--etnika-font-display);letter-spacing:0;text-wrap:balance}
+#etnika-special-sets .ss-features{margin:0;list-style:none;padding:0;display:grid;gap:9px}
+#etnika-special-sets .ss-features li{display:flex;gap:12px}
+#etnika-special-sets .ss-features li::before{content:'—';color:var(--red);flex:none}
+#etnika-special-sets .ss-meta{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ss-line);padding-top:20px}
+#etnika-special-sets .ss-prices{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ss-line);border-bottom:1px solid var(--ss-line)}
+#etnika-special-sets .ss-price{padding:16px 0;display:grid;gap:5px}
+#etnika-special-sets .ss-price+ .ss-price{padding-left:20px;border-left:1px solid var(--ss-line)}
+#etnika-special-sets .ss-price strong{font:400 clamp(29px,3vw,48px)/1.1 var(--etnika-font-display);white-space:nowrap}
+#etnika-special-sets .ss-book{display:flex;align-items:center;justify-content:space-between;background:var(--red);color:#fff;text-decoration:none;padding:13px 20px;font-weight:400;min-height:48px}
+#etnika-special-sets .ss-book:hover{background:#761017}
+#etnika-special-sets .ss-gallery{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;align-items:center;container-type:inline-size}
+#etnika-special-sets .ss-stack{--ss-stack-h:min(clamp(380px,66svh,850px),96cqw);--ss-card-w:min(65cqw,calc(var(--ss-stack-h)*.64));--ss-fan-shift:min(6cqw,max(0px,calc(62cqw - var(--ss-card-w))));position:relative;isolation:isolate;width:100%;height:var(--ss-stack-h);touch-action:pan-y}
+#etnika-special-sets .ss-card{position:absolute;display:block;top:2%;height:96%;width:var(--ss-card-w);background:transparent;border:0;padding:0;box-shadow:0 12px 30px rgba(20,14,12,.18),0 2px 6px rgba(20,14,12,.10);border-radius:0;cursor:pointer;transition:left .48s cubic-bezier(.22,.7,.25,1),transform .48s cubic-bezier(.22,.7,.25,1),box-shadow .48s ease;touch-action:pan-y}
+#etnika-special-sets .ss-print{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:transparent;border:0;padding:0;box-shadow:none;border-radius:0}
+#etnika-special-sets .ss-card[data-position="2"]{left:calc(31% + var(--ss-fan-shift));transform:rotate(5deg) scale(.91);z-index:1}
+#etnika-special-sets .ss-card[data-position="1"]{left:calc(17% + var(--ss-fan-shift));transform:rotate(2deg) scale(.96);z-index:2}
+#etnika-special-sets .ss-card[data-position="0"]{left:calc(2% + var(--ss-fan-shift));transform:rotate(-2deg);z-index:3;cursor:default}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #etnika-special-sets .ss-card[data-position="0"]:hover{transform:translate(-5px,-6px) rotate(-1deg) scale(1.035);box-shadow:0 18px 38px rgba(20,14,12,.21),0 3px 8px rgba(20,14,12,.11)}
+ #etnika-special-sets .ss-card[data-position="1"]:hover{transform:translateX(7px) rotate(2deg) scale(.96)}
+ #etnika-special-sets .ss-card[data-position="2"]:hover{transform:translateX(7px) rotate(5deg) scale(.91)}
+}
+#etnika-special-sets .ss-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:15px;border-bottom:1px solid var(--ss-line)}
+#etnika-special-sets .ss-section-title{font:400 clamp(26px,2.1vw,38px)/1.12 var(--etnika-font-display);color:#141414;margin:0;letter-spacing:-.02em;min-width:0;text-wrap:balance}
+#etnika-special-sets .ss-set-indicator{display:flex;align-items:center;gap:14px;flex-shrink:0}
+#etnika-special-sets .ss-count{font-variant-numeric:tabular-nums;color:var(--red);white-space:nowrap}
+#etnika-special-sets .ss-arrows{display:flex;gap:10px}
+#etnika-special-sets .ss-controls button{display:grid;place-items:center;width:50px;height:50px;min-width:44px;min-height:44px;border:1px solid rgba(20,20,20,.32);border-radius:50%;background:transparent;color:#141414;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+#etnika-special-sets .ss-controls button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+#etnika-special-sets .ss-controls button:hover{border-color:var(--red);background:var(--red);color:white}
+#etnika-special-sets :is(button,a):focus-visible{outline:2px solid var(--red);outline-offset:4px}
+#etnika-special-sets .ss-photo-nav{display:flex;align-items:center;justify-content:center;gap:0}
+#etnika-special-sets .ss-dot{width:44px;height:44px;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer}
+#etnika-special-sets .ss-dot::before{content:'';display:block;width:7px;height:7px;border-radius:50%;background:#c2bdb6;transition:background .2s,transform .2s}
+#etnika-special-sets .ss-dot[aria-pressed="true"]::before{background:var(--red);transform:scale(1.25)}
+#etnika-special-sets .ss-dot:hover::before{background:var(--red)}
+@media(max-width:1100px){
+ #etnika-special-sets .ss-top{grid-template-columns:auto minmax(0,1fr) auto}
+ #etnika-special-sets .ss-top>:nth-child(n+4){display:none}
+}
+@media(max-width:760px){
+ #etnika-special-sets{padding:32px var(--et-u-edge,20px);gap:22px}
+ #etnika-special-sets .ss-layout{grid-template-columns:1fr;gap:20px}
+ #etnika-special-sets .ss-gallery{grid-row:1}
+ #etnika-special-sets .ss-stack{--ss-stack-h:min(clamp(300px,53svh,520px),96cqw);--ss-fan-shift:0px}
+ #etnika-special-sets .ss-controls{flex-wrap:wrap;gap:12px}
+ #etnika-special-sets .ss-section-title{flex:1 0 100%}
+ #etnika-special-sets .ss-set-indicator{justify-content:space-between;width:100%}
+ #etnika-special-sets .ss-controls button{width:44px;height:44px}
+ #etnika-special-sets .ss-title{font-size:var(--etnika-section-title);line-height:.95}
+ #etnika-special-sets .ss-copy,#etnika-special-sets .ss-story{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){#etnika-special-sets .ss-card,#etnika-special-sets .ss-dot::before,#etnika-special-sets .ss-controls button{transition:none}}
+</style>
+<section id="etnika-special-sets" aria-labelledby="etnika-special-sets-heading">
+ <div class="ss-top etnika-editorial-top"><span>ЭТНИКА</span><i></i><span>Специальные сеты</span><i></i><span>Для особых задач</span><i></i></div>
+ <div class="ss-layout">
+  <div class="ss-copy">
+   <div class="ss-controls"><h2 class="ss-section-title" id="etnika-special-sets-heading">Специальные сеты</h2><div class="ss-set-indicator" role="group" aria-label="Переключение специальных сетов"><span class="ss-count" aria-live="polite">01 / 02</span><div class="ss-arrows"><button type="button" class="ss-prev" aria-label="Предыдущий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="ss-next" aria-label="Следующий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div>
+   <div class="ss-story">
+   <h3 class="ss-title">Party Day</h3>
+   <p class="ss-caption">Съёмка и праздник</p>
+   <ul class="ss-features"><li>Праздничное оформление и реквизит</li><li>Лаунж-зона для компании</li><li>Сюрприз и подарок</li><li>ИИ-ретушь 20 фотографий</li></ul>
+   </div>
+   <div class="ss-meta"><span class="ss-time">120 минут</span><span class="ss-people">до 8 человек</span></div>
+   <div class="ss-prices"><div class="ss-price"><span>Будни</span><strong class="ss-weekday">18 000 ₽</strong></div><div class="ss-price"><span>Выходные</span><strong class="ss-weekend">20 000 ₽</strong></div></div>
+   <a class="ss-book" href="https://n1268189.yclients.ru/">Выбрать этот сет <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="ss-gallery" role="group" aria-label="Фотографии выбранного сета">
+   <div class="ss-stack" role="group" aria-label="Выберите фотографию">
+    <button class="ss-card" type="button" data-photo="0" data-position="0" aria-label="Фотография 1" aria-pressed="true"><img class="ss-print" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/birthday.jpg" alt="Пример съёмки — Party Day, кадр 1" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="1" data-position="1" aria-label="Фотография 2" aria-pressed="false"><img class="ss-print" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-friends.jpg" alt="Пример съёмки — Party Day, кадр 2" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="2" data-position="2" aria-label="Фотография 3" aria-pressed="false"><img class="ss-print" src="https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/friends-together.jpg" alt="Пример съёмки — Party Day, кадр 3" loading="lazy" decoding="async"></button>
+   </div>
+   <div class="ss-photo-nav" role="group" aria-label="Выбор фотографии">
+    <button class="ss-dot" type="button" data-photo="0" aria-label="Показать фотографию 1" aria-pressed="true"></button>
+    <button class="ss-dot" type="button" data-photo="1" aria-label="Показать фотографию 2" aria-pressed="false"></button>
+    <button class="ss-dot" type="button" data-photo="2" aria-label="Показать фотографию 3" aria-pressed="false"></button>
+   </div>
+  </div>
+ </div>
+</section>
+<script id="etnika-special-sets-init">
+(function(){
+ const section=document.getElementById('etnika-special-sets');
+ if(!section)return;
+ const sets=[{"short":"Party Day","caption":"Съёмка и праздник","highlights":["Праздничное оформление и реквизит","Лаунж-зона для компании","Сюрприз и подарок","ИИ-ретушь 20 фотографий"],"mins":120,"people":"до 8 человек","weekday":18000,"weekend":20000},{"short":"Portfolio","caption":"Модельное и актёрское портфолио","highlights":["Белый фон","Цветокоррекция nude","ИИ-ретушь 3 фотографий","Гайд с модельными и актёрскими позами"],"mins":30,"people":"до 1 человека","weekday":3500,"weekend":4200}];
+ const photos=[["https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/birthday.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-friends.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/friends-together.jpg"],["https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/portfolio.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/look-editorial-alt.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/tariff-white-approved.webp"]];
+ let selected=0,photo=0;
+ const find=x=>section.querySelector(x),cards=Array.from(section.querySelectorAll('.ss-card')),dots=Array.from(section.querySelectorAll('.ss-dot'));
+ const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+ const pad=n=>String(n).padStart(2,'0');
+ // Intrinsic sizing: every variant participates in each row's sizing,
+ // so switching sets never moves the gallery, controls or later sections.
+ function stableSlot(selector,fill){
+  const current=find(selector),slot=document.createElement('div');
+  slot.className='ss-slot';current.before(slot);slot.append(current);current.dataset.ssCurrent='';
+  sets.forEach(set=>{
+   const sizing=document.createElement(current.tagName==='H2'?'div':current.tagName.toLowerCase());
+   sizing.className=current.className;sizing.dataset.ssSizing='';sizing.setAttribute('aria-hidden','true');sizing.inert=true;
+   fill(sizing,set);slot.append(sizing);
+  });
+ }
+ stableSlot('.ss-story',(node,set)=>{
+  const title=document.createElement('h3'),caption=document.createElement('p'),features=document.createElement('ul');
+  title.className='ss-title';title.textContent=set.short;
+  caption.className='ss-caption';caption.textContent=set.caption;
+  features.className='ss-features';features.replaceChildren(...set.highlights.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
+  node.append(title,caption,features);
+ });
+ find('.ss-story').parentElement.classList.add('ss-story-slot');
+ stableSlot('.ss-meta',(node,set)=>{const time=document.createElement('span'),people=document.createElement('span');time.textContent=set.mins+' минут';people.textContent=set.people;node.append(time,people)});
+ function renderPhotos(){
+  const group=photos[selected];
+  cards.forEach((card,i)=>{const img=card.querySelector('img');if(img.getAttribute('src')!==group[i])img.src=group[i];img.alt='Пример съёмки — '+sets[selected].short+', кадр '+(i+1);card.dataset.position=String((i-photo+group.length)%group.length);card.setAttribute('aria-pressed',String(i===photo));card.tabIndex=i===photo?-1:0});
+  dots.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===photo)));
+ }
+ function render(){
+  const x=sets[selected];find('.ss-title').textContent=x.short;find('.ss-caption').textContent=x.caption;
+  find('.ss-features').replaceChildren(...x.highlights.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+  find('.ss-time').textContent=x.mins+' минут';find('.ss-people').textContent=x.people;
+  find('.ss-weekday').textContent=money(x.weekday);find('.ss-weekend').textContent=money(x.weekend);
+  find('.ss-count').textContent=pad(selected+1)+' / '+pad(sets.length);
+  renderPhotos();
+ }
+ function step(delta){selected=(selected+delta+sets.length)%sets.length;photo=0;render()}
+ find('.ss-prev').addEventListener('click',()=>step(-1));
+ find('.ss-next').addEventListener('click',()=>step(1));
+ [...cards,...dots].forEach(button=>button.addEventListener('click',()=>{photo=Number(button.dataset.photo);renderPhotos()}));
+ find('.ss-controls').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}});
+ find('.ss-gallery').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const n=photos[selected].length;photo=(photo+(e.key==='ArrowLeft'?-1:1)+n)%n;renderPhotos();dots[photo].focus()}});
+ let touchStart=null;
+ find('.ss-stack').addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY}},{passive:true});
+ find('.ss-stack').addEventListener('touchend',e=>{if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){const n=photos[selected].length;photo=(photo+(dx<0?1:-1)+n)%n;renderPhotos();if(e.cancelable)e.preventDefault()}},{passive:false});
+ render();
+})();
+</script>
