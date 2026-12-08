@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261208-special-sets-mobile-v7">
+<meta name="etnika-build" content="20261208-faq-mobile-v8">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -17334,5 +17334,12 @@ host.dataset.initialized='true';})();
  start();
 })();
 </script>
+<style id="etnika-visit-faq-mobile-no-bottom-rule-20261208">
+@media(max-width:1100px){
+  #etnika-faq#etnika-faq .faq-shell{grid-template-rows:auto auto!important}
+  #etnika-faq#etnika-faq .faq-shell::after{content:none!important;display:none!important}
+  #etnika-faq#etnika-faq .faq-main{margin-bottom:0!important}
+}
+</style>
 </body>
 </html>
