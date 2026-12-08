@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261208-special-sets-mobile-v5">
+<meta name="etnika-build" content="20261208-special-sets-mobile-v6">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15793,12 +15793,13 @@ host.dataset.initialized='true';})();
  #etnika-special-sets .ss-meta-slot{grid-row:4}
  #etnika-special-sets .ss-prices{grid-row:5}
  #etnika-special-sets .ss-book{grid-row:6}
- #etnika-special-sets .ss-conditions{grid-row:5}
 }
 #etnika-special-sets [hidden]{display:none!important}
-#etnika-special-sets .ss-conditions{font:100 var(--etnika-body-size,18px)/1.55 var(--etnika-body-font,Geologica,Arial,sans-serif);margin:0;padding:16px 0;border-top:1px solid var(--ss-line)}
 /* Owner-approved larger mobile section heading. */
 @media(max-width:760px){#etnika-special-sets .ss-section-title{font-size:clamp(34px,8.5vw,40px)!important;line-height:1.12!important;text-wrap:balance;letter-spacing:-.02em!important}}
+
+#etnika-special-sets .ss-price{min-width:0}
+#etnika-special-sets .ss-price strong{white-space:normal;overflow-wrap:normal}
 </style>
 <section id="etnika-special-sets" aria-labelledby="etnika-special-sets-heading">
  <div class="ss-top etnika-editorial-top"><span>ЭТНИКА</span><i></i><span>Специальные сеты</span><i></i><span>Для особых задач</span><i></i></div>
@@ -15868,7 +15869,7 @@ host.dataset.initialized='true';})();
  function stableSlot(selector,fill){
   const current=find(selector),slot=document.createElement('div');
   slot.className='ss-slot';current.before(slot);slot.append(current);current.dataset.ssCurrent='';
-  sets.forEach(set=>{
+  [...sets,newYearSet].forEach(set=>{
    const sizing=document.createElement(current.tagName==='H2'?'div':current.tagName.toLowerCase());
    sizing.className=current.className;sizing.dataset.ssSizing='';sizing.setAttribute('aria-hidden','true');sizing.inert=true;
    fill(sizing,set);slot.append(sizing);
@@ -15882,10 +15883,9 @@ host.dataset.initialized='true';})();
   node.append(title,caption,features);
  });
  find('.ss-story').parentElement.classList.add('ss-story-slot');
- stableSlot('.ss-meta',(node,set)=>{const time=document.createElement('span'),people=document.createElement('span');time.textContent=set.mins+' минут';people.textContent=set.people;node.append(time,people)});
+ stableSlot('.ss-meta',(node,set)=>{const time=document.createElement('span'),people=document.createElement('span');time.textContent=set.mins==null?'Длительность уточняется':set.mins+' минут';people.textContent=set.people||'Количество участников уточняется';node.append(time,people)});
  find('.ss-meta').parentElement.classList.add('ss-meta-slot');
  const book=find('.ss-book'),normalHref=book.getAttribute('href');
- const conditions=document.createElement('p');conditions.className='ss-conditions';conditions.textContent='Стоимость, длительность и условия уточняются.';conditions.hidden=true;find('.ss-prices').after(conditions);
  function renderPhotos(){
   const group=photos[selected];
   cards.forEach((card,i)=>{const img=card.querySelector('img');if(img.getAttribute('src')!==group[i])img.src=group[i];img.alt='Пример съёмки — '+sets[selected].short+', кадр '+(i+1);card.dataset.position=String((i-photo+group.length)%group.length);card.setAttribute('aria-pressed',String(i===photo));card.tabIndex=i===photo?-1:0});
@@ -15896,9 +15896,8 @@ host.dataset.initialized='true';})();
   find('.ss-features').replaceChildren(...x.highlights.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
   const seasonal=x.season==='new-year';
   section.dataset.ssSeason=seasonal?'new-year':'standard';
-  find('.ss-meta-slot').hidden=seasonal;find('.ss-prices').hidden=seasonal;conditions.hidden=!seasonal;
-  find('.ss-time').textContent=seasonal?'':x.mins+' минут';find('.ss-people').textContent=seasonal?'':x.people;
-  find('.ss-weekday').textContent=seasonal?'':money(x.weekday);find('.ss-weekend').textContent=seasonal?'':money(x.weekend);
+  find('.ss-time').textContent=x.mins==null?'Длительность уточняется':x.mins+' минут';find('.ss-people').textContent=x.people||'Количество участников уточняется';
+  find('.ss-weekday').textContent=x.weekday==null?'По запросу':money(x.weekday);find('.ss-weekend').textContent=x.weekend==null?'По запросу':money(x.weekend);
   book.setAttribute('href',seasonal?'#etnika-contacts-source':normalHref);
   book.firstChild.textContent=seasonal?'Уточнить условия ':'Выбрать этот сет ';
   find('.ss-count').textContent=pad(selected+1)+' / '+pad(sets.length);
