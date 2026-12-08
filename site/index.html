@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261208-mobile-sync-tariffs-v1">
+<meta name="etnika-build" content="20261208-mobile-sync-tariffs-v2">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15600,14 +15600,14 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 
 /* Mobile tariff layout 2026-12-08. No heading, body size, price or logic changes. */
 @media(max-width:760px){
- .tariffs-main .tariff-heading-row{display:flex;flex-direction:column;align-items:stretch;gap:24px;margin-bottom:32px}
+ .tariffs-main .tariff-heading-row{display:flex;flex-direction:column;align-items:stretch;gap:32px;margin-bottom:40px}
  .tariffs-main .tariff-day-choice{width:100%;margin:0;align-items:stretch;justify-content:stretch!important}
  .tariffs-main .tariff-day-choice .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;width:100%;margin:0;border-bottom:1px solid var(--line)}
  .tariffs-main .tariff-day-choice .mode{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin:0;padding:12px 8px;border:0;border-bottom:2px solid transparent;text-align:center;outline-offset:-3px}
  .tariffs-main .tariff-day-choice .mode[aria-pressed=true]{color:var(--red);border-bottom-color:var(--red);background:#f8f2f1}
  .tariffs-main .tariff-day-choice .mode:focus:not(:focus-visible){outline:none}
- #base-panel.unified{grid-template-columns:minmax(0,1fr);row-gap:32px!important}
- #base-panel .backdrops{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ #base-panel.unified{grid-template-columns:minmax(0,1fr);row-gap:40px!important}
+ #base-panel .backdrops{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
  #base-panel .backdrop{width:100%;min-width:0!important;align-self:start}
  #base-panel .backdrop .image{aspect-ratio:4/4.5!important;display:block;width:100%;height:auto;overflow:hidden}
  #base-panel .bg-selection-overlay{opacity:1!important;display:flex;align-items:flex-end;justify-content:space-between;padding:10px;background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.72) 100%)}
@@ -15618,10 +15618,27 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
  #base-panel .booking .duration{width:100%;min-width:0}
  #base-panel .tariff-recommendation{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px}
  #base-panel .tariff-rec-icon{padding-right:10px}
- #base-panel .booking .order{padding-top:24px!important;gap:16px}
+ #base-panel .booking .order{padding-top:32px!important;gap:16px}
  #base-panel .order-total{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
  #base-panel .order-summary{max-width:100%;align-items:flex-start;text-align:left;overflow-wrap:normal}
  #base-panel .booking #book{min-height:54px}
+
+ /* Owner-approved subtitle sizing and consistent vertical rhythm. */
+ #base-panel .scene h2.tariff-step,#base-panel .booking h2.tariff-step{
+  font-size:clamp(30px,7vw,34px)!important;
+  line-height:1.08;gap:10px;
+  margin:0 0 20px!important;padding:0 0 14px;
+  border-bottom:1px solid var(--line);
+ }
+ #base-panel .tariff-step::after{display:none!important}
+ #base-panel .booking .duration,#base-panel .booking .duration:last-child{
+  padding:15px 0!important;row-gap:8px;
+ }
+ #base-panel .booking .duration+.duration{border-top:1px solid var(--line)}
+ #base-panel .tariff-recommendation{margin-top:22px;padding:18px 14px}
+ #base-panel .booking .tariff-recommendation + .tariff-extra-guest{margin-top:18px!important}
+ #base-panel .order-total{align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+ #base-panel .booking .tariff-base-included{margin-top:28px}
 }
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading tariff-heading-row"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2><div class="choice-header tariff-day-choice"><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div></div>
