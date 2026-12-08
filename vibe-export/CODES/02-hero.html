@@ -1833,3 +1833,33 @@ html{scroll-padding-top:var(--etnika-nav-height);}
   select(0,false);start();
 })();
 </script>
+
+<style id="etnika-hero-mobile-fix-20261208">
+@media(max-width:760px){
+#etnika-hero.etnika-carousel.is-red{min-height:max(650px,100svh)!important;height:auto!important;overflow:hidden!important;background:linear-gradient(180deg,#490c11 0%,#751720 44%,#a82a35 100%)!important;}
+#etnika-hero.etnika-carousel.is-red .ec-slide--red{background:linear-gradient(180deg,#490c11 0%,#751720 44%,#a82a35 100%)!important;background-image:linear-gradient(180deg,#490c11 0%,#751720 44%,#a82a35 100%)!important;}
+#etnika-hero.etnika-carousel.is-red .ec-slide--red::before, #etnika-hero.etnika-carousel.is-red .ec-slide--red::after{content:none!important;display:none!important;}
+#etnika-hero.etnika-carousel.is-red .ec-slide--red .ec-photo{position:absolute!important;inset:26% 0 auto!important;width:100%!important;height:calc(74% - 174px)!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center bottom!important;transform:none!important;aspect-ratio:auto!important;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 13%,#000 92%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0%,#000 13%,#000 92%,transparent 100%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important;}
+#etnika-hero.etnika-carousel.is-red .ec-shell{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr) auto auto!important;min-height:max(650px,100svh)!important;height:auto!important;max-width:none!important;box-sizing:border-box!important;padding:12px 20px max(16px,env(safe-area-inset-bottom))!important;gap:10px!important;align-items:start!important;}
+#etnika-hero.etnika-carousel.is-red .ec-top{grid-row:1!important;min-height:0!important;margin:54px 0 0!important;align-items:start!important;}
+#etnika-hero.etnika-carousel.is-red .ec-award{font-size:11px!important;line-height:1.2!important;gap:3px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-award svg{width:24px!important;height:29px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-content{display:contents!important;transform:none!important;}
+#etnika-hero.etnika-carousel.is-red .ec-lockup{grid-row:2!important;margin:0!important;width:max-content!important;max-width:100%!important;gap:clamp(10px,3vw,16px)!important;align-items:center!important;}
+#etnika-hero.etnika-carousel.is-red .ec-brand{font-size:clamp(49px,15.2vw,83px)!important;line-height:.9!important;margin:0!important;}
+#etnika-hero.etnika-carousel.is-red .ec-love{width:clamp(57px,16vw,86px)!important;height:auto!important;margin:0!important;object-fit:contain!important;flex:none!important;}
+#etnika-hero.etnika-carousel.is-red .ec-heading{grid-row:3!important;margin:0!important;max-width:100%!important;font-size:clamp(25px,6.6vw,36px)!important;line-height:1.08!important;text-wrap:initial!important;}
+#etnika-hero.etnika-carousel.is-red .ec-actions{grid-row:5!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:none!important;margin:0!important;gap:8px!important;align-self:end!important;}
+#etnika-hero.etnika-carousel.is-red .ec-actions .ec-book{width:100%!important;max-width:none!important;min-width:0!important;height:46px!important;min-height:46px!important;margin:0!important;padding:0 16px!important;box-sizing:border-box!important;font-size:13px!important;justify-content:space-between!important;}
+#etnika-hero.etnika-carousel.is-red .ec-bottom{grid-row:6!important;grid-template-columns:minmax(0,1fr) auto!important;margin:0!important;padding-top:10px!important;gap:10px!important;font-size:clamp(9px,2.6vw,12px)!important;line-height:1.45!important;align-self:end!important;}
+#etnika-hero.etnika-carousel.is-red .ec-controls{display:none!important;}
+}
+@media(max-width:760px) and (max-height:740px){
+#etnika-hero.etnika-carousel.is-red .ec-shell{gap:7px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-top{margin-top:42px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-lockup{gap:8px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-brand{font-size:clamp(47px,13.8vw,64px)!important;}
+#etnika-hero.etnika-carousel.is-red .ec-love{width:56px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-heading{font-size:clamp(23px,6.3vw,28px)!important;}
+}
+</style>
