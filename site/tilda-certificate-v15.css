@@ -16329,5 +16329,11 @@ body.certificate-page .etnika-tilda-flow #price{padding-top:var(--cert-y)!import
 body.certificate-page .etnika-tilda-flow .etnika-price-last{padding-bottom:var(--cert-y)!important}
 body.certificate-page #allrecords .etnika-tilda-part a.cert-cta{color:#fff;text-decoration:none}
 body.certificate-page #allrecords #certificate-hero a.cert-cta{color:var(--hero-button-ink,#981018)}
-body.certificate-page #allrecords .etnika-tilda-part a{font-family:inherit}
 @media(max-width:760px){body.certificate-page .etnika-tilda-flow .etnika-price-part{padding-bottom:64px!important}body.certificate-page .etnika-tilda-flow .etnika-price-last{padding-bottom:var(--cert-y)!important}}
+
+/* T123's own width wrappers must not cap the full-bleed ETNIKA sections. */
+body.certificate-page .t123 .t-container_100:has(.etnika-tilda-part),
+body.certificate-page .t123 .t-width:has(.etnika-tilda-part),
+body.certificate-page .t123 .t-container:has(.etnika-tilda-part){
+ width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+}
