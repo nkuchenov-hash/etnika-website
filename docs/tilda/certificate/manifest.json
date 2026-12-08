@@ -2,7 +2,7 @@
   "source": "site/certificate.html",
   "sourceBlob": "bbcb99c0b5c00173b23b561e36dcb63aedb01e78",
   "sourceCommit": "ae175d4f9783d6443697ba77a98616adb0024d5e",
-  "revision": "20261208-seo-v2-typography",
+  "revision": "20261208-hero-viewport",
   "blocks": [
     {
       "file": "blocks/01-header.html",
@@ -62,7 +62,8 @@
       "Nonbreaking gallery prepositions",
       "Consistent studio photo caption case",
       "Grouped price digits and ruble glyph"
-    ]
+    ],
+    "heroViewport": "100dvh minus fixed navigation; responsive image cover with original proportions; portrait artwork on narrow aspect ratio"
   },
   "assets": [
     "https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/light-desktop.webp",
