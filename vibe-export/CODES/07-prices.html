@@ -4519,6 +4519,48 @@ html{scroll-padding-top:var(--etnika-nav-height);}
 
 }
 
+/* Mobile tariff layout 2026-12-08. No heading, body size, price or logic changes. */
+@media(max-width:760px){
+ #etnika-tariff-host .tariffs-main .tariff-heading-row{display:flex;flex-direction:column;align-items:stretch;gap:32px;margin-bottom:40px}
+ #etnika-tariff-host .tariffs-main .tariff-day-choice{width:100%;margin:0;align-items:stretch;justify-content:stretch!important}
+ #etnika-tariff-host .tariffs-main .tariff-day-choice .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;width:100%;margin:0;border-bottom:1px solid var(--line)}
+ #etnika-tariff-host .tariffs-main .tariff-day-choice .mode{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin:0;padding:12px 8px;border:0;border-bottom:2px solid transparent;text-align:center;outline-offset:-3px}
+ #etnika-tariff-host .tariffs-main .tariff-day-choice .mode[aria-pressed=true]{color:var(--red);border-bottom-color:var(--red);background:#f8f2f1}
+ #etnika-tariff-host .tariffs-main .tariff-day-choice .mode:focus:not(:focus-visible){outline:none}
+ #etnika-tariff-host #base-panel.unified{grid-template-columns:minmax(0,1fr);row-gap:40px!important}
+ #etnika-tariff-host #base-panel .backdrops{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+ #etnika-tariff-host #base-panel .backdrop{width:100%;min-width:0!important;align-self:start}
+ #etnika-tariff-host #base-panel .backdrop .image{aspect-ratio:4/4.5!important;display:block;width:100%;height:auto;overflow:hidden}
+ #etnika-tariff-host #base-panel .bg-selection-overlay{opacity:1!important;display:flex;align-items:flex-end;justify-content:space-between;padding:10px;background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.72) 100%)}
+ #etnika-tariff-host #base-panel .bg-selection-name{font-family:var(--etnika-font-ui)!important;font-size:16px!important;font-weight:400;line-height:1.25;white-space:normal}
+ #etnika-tariff-host #base-panel .bg-selection-check{right:8px;top:8px;width:26px;height:26px}
+ #etnika-tariff-host #base-panel .backdrop[aria-pressed=true] .image{outline:2px solid var(--red);outline-offset:2px}
+ #etnika-tariff-host #base-panel .backdrop:focus-visible{outline-offset:5px}
+ #etnika-tariff-host #base-panel .booking .duration{width:100%;min-width:0}
+ #etnika-tariff-host #base-panel .tariff-recommendation{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px}
+ #etnika-tariff-host #base-panel .tariff-rec-icon{padding-right:10px}
+ #etnika-tariff-host #base-panel .booking .order{padding-top:32px!important;gap:16px}
+ #etnika-tariff-host #base-panel .order-total{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+ #etnika-tariff-host #base-panel .order-summary{max-width:100%;align-items:flex-start;text-align:left;overflow-wrap:normal}
+ #etnika-tariff-host #base-panel .booking #book{min-height:54px}
+
+ /* Owner-approved subtitle sizing and consistent vertical rhythm. */
+ #etnika-tariff-host #base-panel .scene h2.tariff-step,#etnika-tariff-host #base-panel .booking h2.tariff-step{
+  font-size:clamp(30px,7vw,34px)!important;
+  line-height:1.08;gap:10px;
+  margin:0 0 20px!important;padding:0 0 14px;
+  border-bottom:1px solid var(--line);
+ }
+ #etnika-tariff-host #base-panel .tariff-step::after{display:none!important}
+ #etnika-tariff-host #base-panel .booking .duration,#etnika-tariff-host #base-panel .booking .duration:last-child{
+  padding:15px 0!important;row-gap:8px;
+ }
+ #etnika-tariff-host #base-panel .booking .duration+.duration{border-top:1px solid var(--line)}
+ #etnika-tariff-host #base-panel .tariff-recommendation{margin-top:22px;padding:18px 14px}
+ #etnika-tariff-host #base-panel .booking .tariff-recommendation + .tariff-extra-guest{margin-top:18px!important}
+ #etnika-tariff-host #base-panel .order-total{align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+ #etnika-tariff-host #base-panel .booking .tariff-base-included{margin-top:28px}
+}
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading tariff-heading-row"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2><div class="choice-header tariff-day-choice"><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div></div>
 <div class="choice-header tariff-format-choice" hidden><div class="format-switch" hidden aria-hidden="true" role="group" aria-label="Формат съёмки">
