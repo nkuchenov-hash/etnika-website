@@ -16249,3 +16249,8 @@ body.certificate-page .cert-overline{font-weight:var(--etnika-overline-weight,20
 body.certificate-page [data-etnika-certificate-flow]{display:block;width:100%;max-width:none;min-width:0;margin:0;padding:0!important;box-sizing:border-box}
 body.certificate-page [data-etnika-certificate-flow="hero"]{padding-top:var(--etnika-nav-height,60px)!important}
 body.certificate-page [data-etnika-certificate-flow] > section{scroll-margin-top:var(--etnika-nav-height,60px)}
+
+/* Certificate typography: nonbreaking word groups, consistent captions and price glyph. */
+body.certificate-page #studio .studio-tile figcaption{text-transform:uppercase}
+body.certificate-page #price .plan-price{white-space:nowrap}
+body.certificate-page #price .plan-price small{font-family:Forum,Georgia,serif!important;font-size:.66em!important;font-weight:400!important;line-height:1!important;letter-spacing:0!important;color:inherit}

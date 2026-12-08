@@ -2,7 +2,7 @@
   "source": "site/certificate.html",
   "sourceBlob": "bbcb99c0b5c00173b23b561e36dcb63aedb01e78",
   "sourceCommit": "ae175d4f9783d6443697ba77a98616adb0024d5e",
-  "revision": "20261208-seo-v1",
+  "revision": "20261208-seo-v2-typography",
   "blocks": [
     {
       "file": "blocks/01-header.html",
@@ -57,6 +57,11 @@
       30,
       60,
       90
+    ],
+    "typography": [
+      "Nonbreaking gallery prepositions",
+      "Consistent studio photo caption case",
+      "Grouped price digits and ruble glyph"
     ]
   },
   "assets": [
@@ -116,5 +121,6 @@
     "https://static.tildacdn.com/tild6663-3063-4338-b937-353936333964/_WhatsApp_2025_06_28.jpg",
     "https://static.tildacdn.com/tild6665-3163-4033-b533-353732343666/7200d0d5-d9fd-4e2c-a.png",
     "https://yandex.ru/map-widget/v1/?text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B4%D0%B0%2026%D0%90%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&z=16"
-  ]
+  ],
+  "sourceCommitNote": "Source and corresponding Tilda blocks updated together for typography; prior sourceBlob refers to initial export."
 }
