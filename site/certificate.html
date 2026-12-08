@@ -15121,22 +15121,17 @@ body.certificate-page #etnika-review-flow > #etnika-contacts-source .etnika-map-
 }
 
 </style><style id="etnika-certificate-gallery-heading-20261207">
-/* Same H2 token and editorial hierarchy as all certificate sections. */
-body.certificate-page #certificate-gallery .cert-shell{min-height:0;justify-content:flex-start}
-body.certificate-page #certificate-gallery .gallery-layout{grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(28px,4svh,54px)}
-body.certificate-page #certificate-gallery .gallery-copy{container-type:normal;display:block;width:100%}
+/* Preserve original side-by-side gallery geometry; adapt only the display heading
+   to its column. The common H2 scale is the upper bound, not a forced width. */
 body.certificate-page #certificate-gallery .gallery-copy h2.cert-heading{
- font:400 var(--etnika-section-title,clamp(62px,6.25vw,118px))/.94 Forum,Georgia,serif;
+ font:400 min(var(--etnika-section-title,clamp(62px,6.25vw,118px)),12.5cqi)/.94 Forum,Georgia,serif;
  letter-spacing:-.04em;text-wrap:pretty;max-width:100%;text-transform:uppercase;
-}
-body.certificate-page #certificate-gallery .gallery-view{width:100%;max-width:1200px;justify-self:center}
-body.certificate-page #certificate-gallery .gallery-track button{height:auto;aspect-ratio:2/3}
-@media(min-width:761px) and (max-width:1100px){
- body.certificate-page #certificate-gallery .gallery-track button{flex-basis:calc((100% - 10px)/2)}
+ overflow-wrap:normal;word-break:normal;
 }
 @media(max-width:760px){
- body.certificate-page #certificate-gallery .gallery-layout{gap:24px}
- body.certificate-page #certificate-gallery .gallery-track button{flex-basis:100%}
+ body.certificate-page #certificate-gallery .gallery-copy h2.cert-heading{
+  font-size:min(var(--etnika-section-title,clamp(48px,14vw,72px)),12.5cqi);
+ }
 }
 </style></head><body class="certificate-page"><header id="etnika-site-header" class="esh" data-hero="false">
   <div class="esh__inner">
