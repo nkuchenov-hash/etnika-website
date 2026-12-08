@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261205-space-four-categories-v12">
+<meta name="etnika-build" content="20261208-mobile-sync-tariffs-v1">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -14582,9 +14582,11 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
       <div>ЭТНИКА</div>
       <div class="spf-line"></div>
       <div class="spf-accent">Пространство студии</div>
+      <template data-spf-desktop-overline>
       <div class="spf-divider"></div>
       <div class="spf-context">Всё необходимое уже внутри</div>
       <div class="spf-line spf-line-extra"></div>
+      </template>
     </div>
 
     <div class="spf-head">
@@ -15595,6 +15597,32 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
 @media(max-width:760px){#base-panel .bg-selection-name{font-size:16px!important}}
 .overline{font-weight:200!important;line-height:1.2!important;letter-spacing:.13em!important}
 @media(max-width:700px){.overline{font-size:8px!important}}
+
+/* Mobile tariff layout 2026-12-08. No heading, body size, price or logic changes. */
+@media(max-width:760px){
+ .tariffs-main .tariff-heading-row{display:flex;flex-direction:column;align-items:stretch;gap:24px;margin-bottom:32px}
+ .tariffs-main .tariff-day-choice{width:100%;margin:0;align-items:stretch;justify-content:stretch!important}
+ .tariffs-main .tariff-day-choice .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;width:100%;margin:0;border-bottom:1px solid var(--line)}
+ .tariffs-main .tariff-day-choice .mode{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin:0;padding:12px 8px;border:0;border-bottom:2px solid transparent;text-align:center;outline-offset:-3px}
+ .tariffs-main .tariff-day-choice .mode[aria-pressed=true]{color:var(--red);border-bottom-color:var(--red);background:#f8f2f1}
+ .tariffs-main .tariff-day-choice .mode:focus:not(:focus-visible){outline:none}
+ #base-panel.unified{grid-template-columns:minmax(0,1fr);row-gap:32px!important}
+ #base-panel .backdrops{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ #base-panel .backdrop{width:100%;min-width:0!important;align-self:start}
+ #base-panel .backdrop .image{aspect-ratio:4/4.5!important;display:block;width:100%;height:auto;overflow:hidden}
+ #base-panel .bg-selection-overlay{opacity:1!important;display:flex;align-items:flex-end;justify-content:space-between;padding:10px;background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.72) 100%)}
+ #base-panel .bg-selection-name{font-family:var(--etnika-font-ui)!important;font-size:16px!important;font-weight:400;line-height:1.25;white-space:normal}
+ #base-panel .bg-selection-check{right:8px;top:8px;width:26px;height:26px}
+ #base-panel .backdrop[aria-pressed=true] .image{outline:2px solid var(--red);outline-offset:2px}
+ #base-panel .backdrop:focus-visible{outline-offset:5px}
+ #base-panel .booking .duration{width:100%;min-width:0}
+ #base-panel .tariff-recommendation{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px}
+ #base-panel .tariff-rec-icon{padding-right:10px}
+ #base-panel .booking .order{padding-top:24px!important;gap:16px}
+ #base-panel .order-total{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+ #base-panel .order-summary{max-width:100%;align-items:flex-start;text-align:left;overflow-wrap:normal}
+ #base-panel .booking #book{min-height:54px}
+}
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading tariff-heading-row"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2><div class="choice-header tariff-day-choice"><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div></div>
 <div class="choice-header tariff-format-choice" hidden><div class="format-switch" hidden aria-hidden="true" role="group" aria-label="Формат съёмки">
@@ -17103,5 +17131,146 @@ host.dataset.initialized='true';})();
 <style id="etnika-space-four-tabs-20261205">
 #etnika-review-flow #etnika-space-photo .spf-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 </style>
+<style id="etnika-hero-mobile-fix-20261208">
+@media(max-width:760px){
+#etnika-hero.etnika-carousel.is-red{min-height:max(650px,100svh)!important;height:auto!important;overflow:hidden!important;background:linear-gradient(180deg,#490c11 0%,#751720 44%,#a82a35 100%)!important;}
+#etnika-hero.etnika-carousel.is-red .ec-slide--red{background:linear-gradient(180deg,#490c11 0%,#751720 44%,#a82a35 100%)!important;background-image:linear-gradient(180deg,#490c11 0%,#751720 44%,#a82a35 100%)!important;}
+#etnika-hero.etnika-carousel.is-red .ec-slide--red::before, #etnika-hero.etnika-carousel.is-red .ec-slide--red::after{content:none!important;display:none!important;}
+#etnika-hero.etnika-carousel.is-red .ec-slide--red .ec-photo{position:absolute!important;inset:26% 0 auto!important;width:100%!important;height:calc(74% - 174px)!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center bottom!important;transform:none!important;aspect-ratio:auto!important;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 13%,#000 92%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0%,#000 13%,#000 92%,transparent 100%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important;}
+#etnika-hero.etnika-carousel.is-red .ec-shell{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr) auto auto!important;min-height:max(650px,100svh)!important;height:auto!important;max-width:none!important;box-sizing:border-box!important;padding:12px 20px max(16px,env(safe-area-inset-bottom))!important;gap:10px!important;align-items:start!important;}
+#etnika-hero.etnika-carousel.is-red .ec-top{grid-row:1!important;min-height:0!important;margin:54px 0 0!important;align-items:start!important;}
+#etnika-hero.etnika-carousel.is-red .ec-award{font-size:11px!important;line-height:1.2!important;gap:3px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-award svg{width:24px!important;height:29px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-content{display:contents!important;transform:none!important;}
+#etnika-hero.etnika-carousel.is-red .ec-lockup{grid-row:2!important;margin:0!important;width:max-content!important;max-width:100%!important;gap:clamp(10px,3vw,16px)!important;align-items:center!important;}
+#etnika-hero.etnika-carousel.is-red .ec-brand{margin:0!important;}
+#etnika-hero.etnika-carousel.is-red .ec-love{width:clamp(57px,16vw,86px)!important;height:auto!important;margin:0!important;object-fit:contain!important;flex:none!important;}
+#etnika-hero.etnika-carousel.is-red .ec-heading{grid-row:3!important;margin:0!important;max-width:100%!important;}
+#etnika-hero.etnika-carousel.is-red .ec-actions{grid-row:5!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:none!important;margin:0!important;gap:8px!important;align-self:end!important;}
+#etnika-hero.etnika-carousel.is-red .ec-actions .ec-book{width:100%!important;max-width:none!important;min-width:0!important;height:46px!important;min-height:46px!important;margin:0!important;padding:0 16px!important;box-sizing:border-box!important;justify-content:space-between!important;}
+#etnika-hero.etnika-carousel.is-red .ec-bottom{grid-row:6!important;grid-template-columns:minmax(0,1fr) auto!important;margin:0!important;padding-top:10px!important;gap:10px!important;font-size:clamp(9px,2.6vw,12px)!important;line-height:1.45!important;align-self:end!important;}
+#etnika-hero.etnika-carousel.is-red .ec-controls{display:none!important;}
+}
+@media(max-width:760px) and (max-height:740px){
+#etnika-hero.etnika-carousel.is-red .ec-shell{gap:7px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-top{margin-top:42px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-lockup{gap:8px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-brand{}
+#etnika-hero.etnika-carousel.is-red .ec-love{width:56px!important;}
+#etnika-hero.etnika-carousel.is-red .ec-heading{}
+}
+</style>
+<style id="etnika-space-overline-only-20261208">
+/* Mobile overline only. Never override heading typography. */
+@media(max-width:1100px){
+#etnika-space-photo#etnika-space-photo#etnika-space-photo .spf-top{
+ display:grid!important;
+ grid-template-columns:auto minmax(0,1fr) auto!important;
+ grid-template-rows:auto!important;
+ align-items:center!important;
+ min-height:0!important;height:auto!important;
+}
+#etnika-space-photo#etnika-space-photo#etnika-space-photo .spf-top > .spf-divider,
+#etnika-space-photo#etnika-space-photo#etnika-space-photo .spf-top > .spf-context,
+#etnika-space-photo#etnika-space-photo#etnika-space-photo .spf-top > .spf-line-extra{
+ display:none!important;
+}
+}
+</style>
+<script id="etnika-space-desktop-overline-20261208">
+(function(){
+ var template=document.querySelector('#etnika-space-photo template[data-spf-desktop-overline]');
+ if(!template)return;
+ var mq=window.matchMedia('(min-width:1101px)'), nodes=[];
+ function sync(){
+  if(mq.matches && !nodes.length){
+   var fragment=template.content.cloneNode(true);
+   nodes=Array.from(fragment.children);
+   template.before(fragment);
+  }else if(!mq.matches && nodes.length){
+   nodes.forEach(function(node){node.remove();});nodes=[];
+  }
+ }
+ sync();
+ if(mq.addEventListener)mq.addEventListener('change',sync);
+ else mq.addListener(sync);
+})();
+</script>
+<style id="etnika-process-mobile-spacing-20261208">
+/* Owner-approved: mobile gap after section heading; larger step titles only. */
+@media(max-width:1100px){
+#etnika-process-interactive#etnika-process-interactive#etnika-process-interactive .p27-heading{
+ padding-bottom:clamp(24px,6vw,36px)!important;
+}
+#etnika-process-interactive#etnika-process-interactive#etnika-process-interactive .p27-copy .p27-title,
+#etnika-process-interactive#etnika-process-interactive#etnika-process-interactive .p27-copy .p27-num{
+ font-size:clamp(26px,6.1vw,30px)!important;
+}
+#etnika-process-interactive#etnika-process-interactive#etnika-process-interactive .p27-copy .p27-title{
+ white-space:normal!important;
+ overflow-wrap:normal!important;
+}
+#etnika-process-interactive#etnika-process-interactive#etnika-process-interactive .p27-copy{
+ column-gap:6px!important;
+}
+}
+</style>
+<style id="etnika-process-mobile-reveal-20261208">
+/* Only mobile step copy; no typography, grid, image or modal changes. */
+@media screen and (max-width:1100px) and (prefers-reduced-motion:no-preference){
+ #etnika-process-interactive .p27-copy.p27-scroll-ready{
+  transition:opacity 420ms ease,transform 420ms cubic-bezier(.22,.65,.35,1);
+ }
+ #etnika-process-interactive .p27-copy.p27-scroll-pending:not(:focus-within){
+  opacity:0!important;transform:translateY(12px);
+ }
+}
+</style>
+<script id="etnika-process-mobile-reveal-js-20261208">
+(function(){
+ var root=document.getElementById('etnika-process-interactive');
+ if(!root||root.dataset.p27ScrollReady==='true'||!('IntersectionObserver' in window)||!window.matchMedia)return;
+ var mobile=window.matchMedia('(max-width:1100px) and (prefers-reduced-motion:no-preference)');
+ var copies=Array.from(root.querySelectorAll('.p27-grid .p27-copy'));
+ if(!copies.length)return;
+ root.dataset.p27ScrollReady='true';
+ var observer=null,seen=new WeakSet();
+ function reveal(el){
+  seen.add(el);
+  el.classList.remove('p27-scroll-pending');
+  if(observer)observer.unobserve(el);
+ }
+ function reset(){
+  if(observer){observer.disconnect();observer=null;}
+  copies.forEach(function(el){el.classList.remove('p27-scroll-pending','p27-scroll-ready');});
+ }
+ function start(){
+  reset();
+  if(!mobile.matches)return;
+  try{
+   observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+     if(entry.isIntersecting||entry.boundingClientRect.bottom<=0)reveal(entry.target);
+    });
+   },{root:null,rootMargin:'0px 0px -8% 0px',threshold:0});
+   copies.forEach(function(el){
+    if(seen.has(el))return;
+    if(el.getBoundingClientRect().top<window.innerHeight){reveal(el);return;}
+    el.classList.add('p27-scroll-ready','p27-scroll-pending');
+    observer.observe(el);
+   });
+  }catch(error){reset();}
+ }
+ copies.forEach(function(el){
+  el.addEventListener('focusin',function(){reveal(el);});
+ });
+ if(mobile.addEventListener)mobile.addEventListener('change',start);
+ else if(mobile.addListener)mobile.addListener(start);
+ window.addEventListener('pageshow',function(event){if(event.persisted)start();});
+ window.addEventListener('beforeprint',reset);
+ window.addEventListener('afterprint',start);
+ start();
+})();
+</script>
 </body>
 </html>
