@@ -158,6 +158,18 @@ jobs:
           python3 -m pip install --disable-pip-version-check playwright==1.56.0
           python3 -m playwright install --with-deps chromium
 
+      - name: Audit typography on both working pages
+        if: always()
+        run: python3 scripts/verify_live_site_typography.py
+
+      - name: Upload site typography report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: etnika-site-typography
+          path: reports/site-typography/
+          if-no-files-found: warn
+
       - name: Verify published certificate layout and interactions
         if: always()
         run: python3 scripts/verify_live_certificate.py

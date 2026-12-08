@@ -68,3 +68,49 @@
   --u-response-size:var(--etnika-body-size)!important;
   --u-body-weight:var(--etnika-body-weight)!important;
 }
+
+/* 2026-12-08: common typography contract for both working pages.
+   Keep the previously approved display hierarchy and gallery-control exceptions.
+   Interface labels: minimum 16px, 18px at >=1920px. Body: 18/16px. */
+:root{--etnika-ui-min-size:16px}
+@media(min-width:1920px){:root{--etnika-ui-min-size:18px}}
+#etnika-site-header :is(.esh__nav a,.esh__phone,.esh__booking){
+ font-size:var(--etnika-ui-min-size)!important;
+}
+#etnika-site-header .esh__mobile a{font-size:max(17px,var(--etnika-ui-min-size))!important}
+#etnika-review-flow :is(
+ #etnika-faq .faq-side-note,#etnika-faq-tariffs .faq-side-note,
+ #etnika-gift .eg-note,#etnika-process-interactive .p27-sub,#etnika-process-interactive .p27-desc,
+ #etnika-contacts-source .contact-grid a,#etnika-contacts-source .contact-grid span
+){
+ font-family:var(--etnika-body-font)!important;
+ font-size:var(--etnika-body-size)!important;
+ font-weight:var(--etnika-body-weight)!important;
+ line-height:var(--etnika-body-line-height)!important;
+ letter-spacing:var(--etnika-body-letter-spacing)!important;
+}
+#etnika-review-flow #etnika-contacts-source .contact-grid small{
+ font-family:var(--etnika-body-font)!important;font-size:var(--etnika-ui-min-size)!important;
+ font-weight:200!important;line-height:1.35!important;letter-spacing:.06em!important;
+}
+#etnika-review-flow #etnika-contacts-source :is(.btn,.etnika-map-directions),
+#etnika-review-flow > section#etnika-gift .eg-actions .eg-cta,
+#etnika-review-flow > section#etnika-gift .eg-actions .eg-cta > span:first-child,
+#etnika-review-flow #etnika-process-interactive .epi-cta a,
+#etnika-review-flow #etnika-special-sets .ss-book{
+ font-size:var(--etnika-ui-min-size)!important;
+}
+#etnika-site-footer .etf-column :is(h2,a,p,address){font-size:var(--etnika-body-size)!important}
+#etnika-site-footer .etf-column :is(a,p,address){font-weight:var(--etnika-body-weight)!important;line-height:var(--etnika-body-line-height)!important;letter-spacing:var(--etnika-body-letter-spacing)!important}
+body.certificate-page #etnika-review-flow :is(
+ #certificate-hero .hero-copy p,#certificate-hero .hero-price small,
+ #studio .studio-tile figcaption,#studio .studio-explanation p,
+ #certificate-included figcaption,#price .plan-price small,
+ #price .plan-grid article p,#price .types-grid article p,#price .condition
+){
+ font-family:var(--etnika-body-font)!important;font-size:var(--etnika-body-size)!important;
+ font-weight:var(--etnika-body-weight)!important;line-height:var(--etnika-body-line-height)!important;
+ letter-spacing:var(--etnika-body-letter-spacing)!important;
+}
+body.certificate-page :is(.cert-cta,.counter,.only,.lightbox .close){font-size:var(--etnika-body-size)!important}
+body.certificate-page .cert-overline{font-weight:var(--etnika-overline-weight,200)!important;line-height:1.2!important}

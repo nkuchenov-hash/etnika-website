@@ -13302,7 +13302,7 @@ section[id]{scroll-margin-top:var(--etnika-nav-height);}
  #etnika-site-header .esh__descriptor{white-space:normal!important;max-width:100%;line-height:.96!important}
 }
 </style>
-<link rel="stylesheet" href="assets/etnika-body-type.css?v=20261124-desktop18">
+
 <style id="etnika-stable-first-paint-v13">
 /* Reserve final HERO image geometry before the source file has decoded.
    The source, artwork, and approved size/position are unchanged. */
@@ -13651,7 +13651,7 @@ html[data-b02-variant="1"] #etnika-block-02-final .etnika-about-left > #etnika-s
  #etnika-review-flow #etnika-block-02-final .etnika-editorial-benefits .etnika-benefit-plus::after{transition:none!important}
 }
 </style>
-</head>
+<link rel="stylesheet" href="assets/etnika-body-type.css?v=20261208-site-audit"></head>
 <body>
 
 <!-- ETNIKA · one shared navigation; logo transitions out of HERO into header -->
@@ -15577,6 +15577,24 @@ dialog{max-width:500px;width:calc(100% - 32px);border:1px solid var(--line);padd
  #base-panel .booking .tariff-base-included ul{columns:2;column-gap:clamp(18px,2vw,32px);font:100 var(--etnika-body-size)/1.55 var(--etnika-font-ui);margin:0}
  #base-panel .tariff-base-included li{break-inside:avoid}
 }
+
+/* Shared typography contract, mirrored inside the isolated tariff component. */
+:host{--etnika-body-size:18px;--etnika-ui-min-size:16px}
+@media(max-width:760px){:host{--etnika-body-size:16px}}
+@media(min-width:1920px){:host{--etnika-ui-min-size:18px}}
+.tariffs-main :is(.format-desc,.set-caption,.duration .capacity,.order-summary,.note,.features,.set-full ul,.tariff-duration-ideas,dialog p),
+#base-panel .order-summary,#base-panel .booking .tariff-base-included ul,
+#set-panel .set-preview .set-full ul{
+ font-family:Geologica,Arial,sans-serif!important;font-size:var(--etnika-body-size)!important;
+ font-weight:100!important;line-height:1.55!important;letter-spacing:-.006em!important;
+}
+.tariffs-main :is(.choice-header .mode,.order a,.order button,.set-full summary,dialog button){
+ font-size:max(var(--etnika-ui-min-size),var(--etnika-ui-size,16px))!important;
+}
+#base-panel .bg-selection-name{font-size:max(var(--etnika-ui-min-size),1.7vw)!important}
+@media(max-width:760px){#base-panel .bg-selection-name{font-size:16px!important}}
+.overline{font-weight:200!important;line-height:1.2!important;letter-spacing:.13em!important}
+@media(max-width:700px){.overline{font-size:8px!important}}
 </style><div class="tariffs-main" id="etnika-prices-anna"><div class="overline"><span>ЭТНИКА</span><span class="rule"></span><span class="accent">Цены и тарифы</span><span class="vertical"></span><span class="context">Студия автопортрета</span><span class="rule tail"></span></div>
 <div class="heading tariff-heading-row"><h2 class="tariff-title">ВЫБЕРИТЕ <span>СВОЙ ФОРМАТ</span></h2><div class="choice-header tariff-day-choice"><div class="modes" role="group" aria-label="День недели"><button class="mode" data-day="weekday" aria-pressed="true">Будни</button><button class="mode" data-day="weekend" aria-pressed="false">Выходные</button></div></div></div>
 <div class="choice-header tariff-format-choice" hidden><div class="format-switch" hidden aria-hidden="true" role="group" aria-label="Формат съёмки">
