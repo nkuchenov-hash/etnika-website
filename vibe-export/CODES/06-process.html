@@ -2470,3 +2470,61 @@ html{scroll-padding-top:var(--etnika-nav-height);}
 }
 }
 </style>
+
+<style id="etnika-process-mobile-reveal-20261208">
+/* Only mobile step copy; no typography, grid, image or modal changes. */
+@media screen and (max-width:1100px) and (prefers-reduced-motion:no-preference){
+ #etnika-process-interactive .p27-copy.p27-scroll-ready{
+  transition:opacity 420ms ease,transform 420ms cubic-bezier(.22,.65,.35,1);
+ }
+ #etnika-process-interactive .p27-copy.p27-scroll-pending:not(:focus-within){
+  opacity:0!important;transform:translateY(12px);
+ }
+}
+</style>
+<script id="etnika-process-mobile-reveal-js-20261208">
+(function(){
+ var root=document.getElementById('etnika-process-interactive');
+ if(!root||root.dataset.p27ScrollReady==='true'||!('IntersectionObserver' in window)||!window.matchMedia)return;
+ var mobile=window.matchMedia('(max-width:1100px) and (prefers-reduced-motion:no-preference)');
+ var copies=Array.from(root.querySelectorAll('.p27-grid .p27-copy'));
+ if(!copies.length)return;
+ root.dataset.p27ScrollReady='true';
+ var observer=null,seen=new WeakSet();
+ function reveal(el){
+  seen.add(el);
+  el.classList.remove('p27-scroll-pending');
+  if(observer)observer.unobserve(el);
+ }
+ function reset(){
+  if(observer){observer.disconnect();observer=null;}
+  copies.forEach(function(el){el.classList.remove('p27-scroll-pending','p27-scroll-ready');});
+ }
+ function start(){
+  reset();
+  if(!mobile.matches)return;
+  try{
+   observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+     if(entry.isIntersecting||entry.boundingClientRect.bottom<=0)reveal(entry.target);
+    });
+   },{root:null,rootMargin:'0px 0px -8% 0px',threshold:0});
+   copies.forEach(function(el){
+    if(seen.has(el))return;
+    if(el.getBoundingClientRect().top<window.innerHeight){reveal(el);return;}
+    el.classList.add('p27-scroll-ready','p27-scroll-pending');
+    observer.observe(el);
+   });
+  }catch(error){reset();}
+ }
+ copies.forEach(function(el){
+  el.addEventListener('focusin',function(){reveal(el);});
+ });
+ if(mobile.addEventListener)mobile.addEventListener('change',start);
+ else if(mobile.addListener)mobile.addListener(start);
+ window.addEventListener('pageshow',function(event){if(event.persisted)start();});
+ window.addEventListener('beforeprint',reset);
+ window.addEventListener('afterprint',start);
+ start();
+})();
+</script>
