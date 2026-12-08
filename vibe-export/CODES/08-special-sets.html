@@ -122,6 +122,27 @@
  #etnika-special-sets .ss-copy,#etnika-special-sets .ss-story{gap:20px}
 }
 @media(prefers-reduced-motion:reduce){#etnika-special-sets .ss-card,#etnika-special-sets .ss-dot::before,#etnika-special-sets .ss-controls button{transition:none}}
+
+/* Mobile section heading precedes the gallery. Preserve all type sizes. */
+@media(max-width:760px){
+ #etnika-special-sets .ss-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+ #etnika-special-sets .ss-copy{display:contents}
+ #etnika-special-sets .ss-controls{grid-row:1}
+ #etnika-special-sets .ss-gallery{grid-row:2}
+ #etnika-special-sets .ss-story-slot{grid-row:3}
+ #etnika-special-sets .ss-meta-slot{grid-row:4}
+ #etnika-special-sets .ss-prices{grid-row:5}
+ #etnika-special-sets .ss-book{grid-row:6}
+ #etnika-special-sets .ss-conditions{grid-row:5}
+}
+#etnika-special-sets [hidden]{display:none!important}
+#etnika-special-sets .ss-conditions{font:100 var(--etnika-body-size,18px)/1.55 var(--etnika-body-font,Geologica,Arial,sans-serif);margin:0;padding:16px 0;border-top:1px solid var(--ss-line)}
+#etnika-special-sets[data-ss-season="new-year"] .ss-stack{--ss-stack-h: min(62cqw,64svh);--ss-card-w:86cqw;--ss-fan-shift:0px}
+#etnika-special-sets[data-ss-season="new-year"] .ss-card{top:0;height:100%;width:var(--ss-card-w);box-shadow:none;background:#f3f0eb}
+#etnika-special-sets[data-ss-season="new-year"] .ss-card[data-position="0"]{left:0;transform:none}
+#etnika-special-sets[data-ss-season="new-year"] .ss-card[data-position="1"]{left:7%;transform:rotate(2deg) scale(.96)}
+#etnika-special-sets[data-ss-season="new-year"] .ss-card[data-position="2"]{left:12%;transform:rotate(4deg) scale(.91)}
+#etnika-special-sets[data-ss-season="new-year"] .ss-print{object-fit:contain;object-position:center;background:transparent}
 </style>
 <section id="etnika-special-sets" aria-labelledby="etnika-special-sets-heading">
  <div class="ss-top etnika-editorial-top"><span>ЭТНИКА</span><i></i><span>Специальные сеты</span><i></i><span>Для особых задач</span><i></i></div>
@@ -158,6 +179,16 @@
  const sets=[{"short":"Party Day","caption":"Съёмка и праздник","highlights":["Праздничное оформление и реквизит","Лаунж-зона для компании","Сюрприз и подарок","ИИ-ретушь 20 фотографий"],"mins":120,"people":"до 8 человек","weekday":18000,"weekend":20000},{"short":"Portfolio","caption":"Модельное и актёрское портфолио","highlights":["Белый фон","Цветокоррекция nude","ИИ-ретушь 3 фотографий","Гайд с модельными и актёрскими позами"],"mins":30,"people":"до 1 человека","weekday":3500,"weekend":4200}];
  const photos=[["https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/birthday.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/guests-friends.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/friends-together.jpg"],["https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261127/portfolio.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/curated/look-editorial-alt.jpg","https://nkuchenov-hash.github.io/etnika-website/site/assets/extra/tariff-white-approved.webp"]];
  let selected=0,photo=0;
+ const newYearSet={"short":"Новогодний сет","caption":"Праздничные автопортреты","highlights":["Красный фон с новогодней ёлкой","Праздничная фотосъёмка"],"mins":null,"people":null,"weekday":null,"weekend":null,"season":"new-year"};
+ const seasonalPhotos=Array.isArray(window.etnikaNewYearPhotos)&&window.etnikaNewYearPhotos.length===3?window.etnikaNewYearPhotos:["https://nkuchenov-hash.github.io/etnika-website/site/assets/special-sets/new-year-01.webp","https://nkuchenov-hash.github.io/etnika-website/site/assets/special-sets/new-year-02.webp","https://nkuchenov-hash.github.io/etnika-website/site/assets/special-sets/new-year-03.webp"];
+ // Activate the seasonal offer only if all three approved originals are available.
+ const activateSeason=()=>{
+  if(sets.some(set=>set.season==='new-year'))return;
+  sets.push(newYearSet);photos.push(seasonalPhotos);
+  find('.ss-count').textContent=pad(selected+1)+' / '+pad(sets.length);
+ };
+ const checkSeason=()=>Promise.all(seasonalPhotos.map(src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve();img.onerror=reject;img.src=src;}))).then(activateSeason).catch(()=>{});
+
  const find=x=>section.querySelector(x),cards=Array.from(section.querySelectorAll('.ss-card')),dots=Array.from(section.querySelectorAll('.ss-dot'));
  const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
  const pad=n=>String(n).padStart(2,'0');
@@ -181,6 +212,9 @@
  });
  find('.ss-story').parentElement.classList.add('ss-story-slot');
  stableSlot('.ss-meta',(node,set)=>{const time=document.createElement('span'),people=document.createElement('span');time.textContent=set.mins+' минут';people.textContent=set.people;node.append(time,people)});
+ find('.ss-meta').parentElement.classList.add('ss-meta-slot');
+ const book=find('.ss-book'),normalHref=book.getAttribute('href');
+ const conditions=document.createElement('p');conditions.className='ss-conditions';conditions.textContent='Стоимость, длительность и условия уточняются.';conditions.hidden=true;find('.ss-prices').after(conditions);
  function renderPhotos(){
   const group=photos[selected];
   cards.forEach((card,i)=>{const img=card.querySelector('img');if(img.getAttribute('src')!==group[i])img.src=group[i];img.alt='Пример съёмки — '+sets[selected].short+', кадр '+(i+1);card.dataset.position=String((i-photo+group.length)%group.length);card.setAttribute('aria-pressed',String(i===photo));card.tabIndex=i===photo?-1:0});
@@ -189,8 +223,13 @@
  function render(){
   const x=sets[selected];find('.ss-title').textContent=x.short;find('.ss-caption').textContent=x.caption;
   find('.ss-features').replaceChildren(...x.highlights.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
-  find('.ss-time').textContent=x.mins+' минут';find('.ss-people').textContent=x.people;
-  find('.ss-weekday').textContent=money(x.weekday);find('.ss-weekend').textContent=money(x.weekend);
+  const seasonal=x.season==='new-year';
+  section.dataset.ssSeason=seasonal?'new-year':'standard';
+  find('.ss-meta-slot').hidden=seasonal;find('.ss-prices').hidden=seasonal;conditions.hidden=!seasonal;
+  find('.ss-time').textContent=seasonal?'':x.mins+' минут';find('.ss-people').textContent=seasonal?'':x.people;
+  find('.ss-weekday').textContent=seasonal?'':money(x.weekday);find('.ss-weekend').textContent=seasonal?'':money(x.weekend);
+  book.setAttribute('href',seasonal?'#etnika-contacts-source':normalHref);
+  book.firstChild.textContent=seasonal?'Уточнить условия ':'Выбрать этот сет ';
   find('.ss-count').textContent=pad(selected+1)+' / '+pad(sets.length);
   renderPhotos();
  }
@@ -204,5 +243,6 @@
  find('.ss-stack').addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY}},{passive:true});
  find('.ss-stack').addEventListener('touchend',e=>{if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){const n=photos[selected].length;photo=(photo+(dx<0?1:-1)+n)%n;renderPhotos();if(e.cancelable)e.preventDefault()}},{passive:false});
  render();
+ checkSeason();
 })();
 </script>
