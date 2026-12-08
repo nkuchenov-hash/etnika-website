@@ -62,7 +62,7 @@
 #etnika-special-sets .ss-slot>[data-ss-sizing]{visibility:hidden;pointer-events:none;user-select:none}
 #etnika-special-sets .ss-slot>[data-ss-current]{align-self:start}
 #etnika-special-sets .ss-story{display:grid;gap:clamp(20px,2.7svh,34px);align-content:start;min-width:0}
-#etnika-special-sets .ss-story-slot>[data-ss-current]{align-self:center}
+#etnika-special-sets .ss-slot>[data-ss-current]{align-self:stretch}
 #etnika-special-sets .ss-title{font:400 var(--etnika-section-title)/.91 var(--etnika-font-display);letter-spacing:-.04em;margin:0;overflow-wrap:normal;text-wrap:balance}
 #etnika-special-sets .ss-caption,#etnika-special-sets .ss-features,#etnika-special-sets .ss-meta,#etnika-special-sets .ss-prices,#etnika-special-sets .ss-controls,#etnika-special-sets .ss-book{
  font-family:var(--etnika-body-font,'Geologica',Arial,sans-serif);
@@ -129,9 +129,9 @@
  #etnika-special-sets .ss-copy{display:contents}
  #etnika-special-sets .ss-controls{grid-row:1}
  #etnika-special-sets .ss-gallery{grid-row:2}
- #etnika-special-sets .ss-story-slot{grid-row:3}
+ #etnika-special-sets .ss-story{grid-row:3}
  #etnika-special-sets .ss-meta-slot{grid-row:4}
- #etnika-special-sets .ss-prices{grid-row:5}
+ #etnika-special-sets .ss-prices-slot{grid-row:5}
  #etnika-special-sets .ss-book{grid-row:6}
 }
 #etnika-special-sets [hidden]{display:none!important}
@@ -140,12 +140,21 @@
 
 #etnika-special-sets .ss-price{min-width:0}
 #etnika-special-sets .ss-price strong{white-space:normal;overflow-wrap:normal}
+
+/* Same layout tracks for each set, including text of different lengths. */
+#etnika-special-sets .ss-story{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start}
+#etnika-special-sets .ss-slot{width:100%;align-items:stretch}
+#etnika-special-sets .ss-slot>[data-ss-current]{align-self:stretch}
+#etnika-special-sets .ss-features,#etnika-special-sets .ss-meta,#etnika-special-sets .ss-price{align-content:start}
+#etnika-special-sets .ss-prices{align-items:stretch}
+#etnika-special-sets .ss-card{min-width:0;max-width:none;min-height:0;max-height:none;overflow:hidden}
+#etnika-special-sets .ss-card .ss-print{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center}
 </style>
 <section id="etnika-special-sets" aria-labelledby="etnika-special-sets-heading">
  <div class="ss-top etnika-editorial-top"><span>ЭТНИКА</span><i></i><span>Специальные сеты</span><i></i><span>Для особых задач</span><i></i></div>
  <div class="ss-layout">
   <div class="ss-copy">
-   <div class="ss-controls"><h2 class="ss-section-title" id="etnika-special-sets-heading">Специальные сеты</h2><div class="ss-set-indicator" role="group" aria-label="Переключение специальных сетов"><span class="ss-count" aria-live="polite">01 / 02</span><div class="ss-arrows"><button type="button" class="ss-prev" aria-label="Предыдущий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="ss-next" aria-label="Следующий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div>
+   <div class="ss-controls"><h2 class="ss-section-title" id="etnika-special-sets-heading">Специальные сеты</h2><div class="ss-set-indicator" role="group" aria-label="Переключение специальных сетов"><span class="ss-count" aria-live="polite">01 / 03</span><div class="ss-arrows"><button type="button" class="ss-prev" aria-label="Предыдущий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="ss-next" aria-label="Следующий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div>
    <div class="ss-story">
    <h3 class="ss-title">Party Day</h3>
    <p class="ss-caption">Съёмка и праздник</p>
@@ -178,14 +187,7 @@
  let selected=0,photo=0;
  const newYearSet={"short":"Новогодний сет","caption":"Праздничные автопортреты","highlights":["Красный фон с новогодней ёлкой","Праздничная фотосъёмка"],"mins":null,"people":null,"weekday":null,"weekend":null,"season":"new-year"};
  const seasonalPhotos=Array.isArray(window.etnikaNewYearPhotos)&&window.etnikaNewYearPhotos.length===3?window.etnikaNewYearPhotos:["https://nkuchenov-hash.github.io/etnika-website/site/assets/special-sets/new-year-01.webp","https://nkuchenov-hash.github.io/etnika-website/site/assets/special-sets/new-year-02.webp","https://nkuchenov-hash.github.io/etnika-website/site/assets/special-sets/new-year-03.webp"];
- // Activate the seasonal offer only if all three approved originals are available.
- const activateSeason=()=>{
-  if(sets.some(set=>set.season==='new-year'))return;
-  sets.push(newYearSet);photos.push(seasonalPhotos);
-  find('.ss-count').textContent=pad(selected+1)+' / '+pad(sets.length);
- };
- const checkSeason=()=>Promise.all(seasonalPhotos.map(src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve();img.onerror=reject;img.src=src;}))).then(activateSeason).catch(()=>{});
-
+ sets.push(newYearSet);photos.push(seasonalPhotos);
  const find=x=>section.querySelector(x),cards=Array.from(section.querySelectorAll('.ss-card')),dots=Array.from(section.querySelectorAll('.ss-dot'));
  const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
  const pad=n=>String(n).padStart(2,'0');
@@ -194,22 +196,32 @@
  function stableSlot(selector,fill){
   const current=find(selector),slot=document.createElement('div');
   slot.className='ss-slot';current.before(slot);slot.append(current);current.dataset.ssCurrent='';
-  [...sets,newYearSet].forEach(set=>{
+  sets.forEach(set=>{
    const sizing=document.createElement(current.tagName==='H2'?'div':current.tagName.toLowerCase());
    sizing.className=current.className;sizing.dataset.ssSizing='';sizing.setAttribute('aria-hidden','true');sizing.inert=true;
    fill(sizing,set);slot.append(sizing);
   });
  }
- stableSlot('.ss-story',(node,set)=>{
-  const title=document.createElement('h3'),caption=document.createElement('p'),features=document.createElement('ul');
-  title.className='ss-title';title.textContent=set.short;
-  caption.className='ss-caption';caption.textContent=set.caption;
-  features.className='ss-features';features.replaceChildren(...set.highlights.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
-  node.append(title,caption,features);
+ const timeText=x=>x.mins==null?'Время: по запросу':x.mins+' минут';
+ const peopleText=x=>x.people||'Гости: по запросу';
+ const priceText=n=>n==null?'По запросу':money(n);
+ stableSlot('.ss-title',(node,set)=>{node.textContent=set.short;});
+ stableSlot('.ss-caption',(node,set)=>{node.textContent=set.caption;});
+ stableSlot('.ss-features',(node,set)=>{
+  node.replaceChildren(...set.highlights.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
  });
- find('.ss-story').parentElement.classList.add('ss-story-slot');
- stableSlot('.ss-meta',(node,set)=>{const time=document.createElement('span'),people=document.createElement('span');time.textContent=set.mins==null?'Длительность уточняется':set.mins+' минут';people.textContent=set.people||'Количество участников уточняется';node.append(time,people)});
+ stableSlot('.ss-meta',(node,set)=>{
+  const time=document.createElement('span'),people=document.createElement('span');
+  time.textContent=timeText(set);people.textContent=peopleText(set);node.append(time,people);
+ });
  find('.ss-meta').parentElement.classList.add('ss-meta-slot');
+ stableSlot('.ss-prices',(node,set)=>{
+  for(const [label,value] of [['Будни',set.weekday],['Выходные',set.weekend]]){
+   const cell=document.createElement('div'),day=document.createElement('span'),price=document.createElement('strong');
+   cell.className='ss-price';day.textContent=label;price.textContent=priceText(value);cell.append(day,price);node.append(cell);
+  }
+ });
+ find('.ss-prices').parentElement.classList.add('ss-prices-slot');
  const book=find('.ss-book'),normalHref=book.getAttribute('href');
  function renderPhotos(){
   const group=photos[selected];
@@ -220,9 +232,8 @@
   const x=sets[selected];find('.ss-title').textContent=x.short;find('.ss-caption').textContent=x.caption;
   find('.ss-features').replaceChildren(...x.highlights.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
   const seasonal=x.season==='new-year';
-  section.dataset.ssSeason=seasonal?'new-year':'standard';
-  find('.ss-time').textContent=x.mins==null?'Длительность уточняется':x.mins+' минут';find('.ss-people').textContent=x.people||'Количество участников уточняется';
-  find('.ss-weekday').textContent=x.weekday==null?'По запросу':money(x.weekday);find('.ss-weekend').textContent=x.weekend==null?'По запросу':money(x.weekend);
+  find('.ss-time').textContent=timeText(x);find('.ss-people').textContent=peopleText(x);
+  find('.ss-weekday').textContent=priceText(x.weekday);find('.ss-weekend').textContent=priceText(x.weekend);
   book.setAttribute('href',seasonal?'#etnika-contacts-source':normalHref);
   book.firstChild.textContent=seasonal?'Уточнить условия ':'Выбрать этот сет ';
   find('.ss-count').textContent=pad(selected+1)+' / '+pad(sets.length);
@@ -238,6 +249,5 @@
  find('.ss-stack').addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY}},{passive:true});
  find('.ss-stack').addEventListener('touchend',e=>{if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){const n=photos[selected].length;photo=(photo+(dx<0?1:-1)+n)%n;renderPhotos();if(e.cancelable)e.preventDefault()}},{passive:false});
  render();
- checkSeason();
 })();
 </script>
