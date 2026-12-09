@@ -16333,3 +16333,33 @@ body.certificate-page .t123 .t-width:has(.etnika-tilda-part),
 body.certificate-page .t123 .t-container:has(.etnika-tilda-part){
  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
 }
+
+
+/* ETNIKA certificate hero V18: preserve artwork on wide, shallow displays. */
+@media(min-width:761px) and (min-aspect-ratio:6/5){
+ body.certificate-page #certificate-hero .hero-copy,body.certificate-page #certificate-hero[data-hero-theme="red"] .hero-copy{
+  inset:0 auto 0 var(--cert-edge);width:40%;padding:clamp(16px,3cqh,32px) 0;
+  gap:clamp(12px,2.1cqh,24px);justify-content:center;align-items:flex-start;
+ }
+ body.certificate-page #certificate-hero h1{font-size:clamp(36px,min(5.35cqw,11.8cqh),112px)!important;line-height:.95!important;letter-spacing:-.035em!important}
+ body.certificate-page #certificate-hero .hero-copy p{font-size:var(--etnika-body-size,18px)!important;font-weight:100!important;line-height:1.55!important;max-width:42ch}
+ body.certificate-page #certificate-hero .hero-price strong{font-size:clamp(42px,min(5.3cqw,10.8cqh),104px)!important}
+ body.certificate-page #certificate-hero .cert-cta{min-height:52px;padding:13px 24px;min-width:min(100%,290px)}
+ body.certificate-page #certificate-hero .certificate-hero-art img{object-position:right center}
+ @container (min-aspect-ratio:17/9){
+  body.certificate-page #certificate-hero .certificate-hero-art{position:relative;display:flex;justify-content:flex-end;align-items:stretch}
+  body.certificate-page #certificate-hero .certificate-hero-art[data-hero-slide="0"]{background:linear-gradient(180deg,#260508 0%,#210407 55%,#490b17 100%)}
+  body.certificate-page #certificate-hero .certificate-hero-art[data-hero-slide="1"]{background:linear-gradient(180deg,#b99375 0%,#d1a888 50%,#a87d5c 100%)}
+  body.certificate-page #certificate-hero .certificate-hero-art[data-hero-slide="2"]{background:linear-gradient(180deg,#350306 0%,#4c0308 48%,#8c0b16 100%)}
+  body.certificate-page #certificate-hero .certificate-hero-art img{
+   flex:none;width:min(100%,177.7cqh);height:100%;object-fit:contain;object-position:right center;
+   mask-image:linear-gradient(to right,transparent 0%,#000 14%);
+  }
+ }
+}
+@media(min-width:761px) and (max-height:560px) and (min-aspect-ratio:6/5){
+ body.certificate-page #certificate-hero .hero-copy{gap:7px}
+ body.certificate-page #certificate-hero h1{font-size:clamp(27px,min(4.8cqw,10.7cqh),80px)!important}
+ body.certificate-page #certificate-hero .hero-price strong{font-size:clamp(32px,9cqh,78px)!important}
+ body.certificate-page #certificate-hero .cert-cta{min-height:40px;padding:8px 18px}
+}
