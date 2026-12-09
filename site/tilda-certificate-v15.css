@@ -16493,19 +16493,19 @@ body.certificate-page #certificate-hero .certificate-hero-bottom>div:last-child{
 @media(max-width:760px){body.certificate-page #certificate-hero .certificate-hero-bottom{font-size:10px!important}}
 
 
-/* V28: readable navigation and consistent phone hover on the certificate hero. */
+/* V31: restore the original fine translucent menu; hover is pure black. */
 body.certificate-page #etnika-site-header:not(.is-open){
- --esh-ink:#171514;--esh-muted:#171514;--esh-nav-text:#171514;
+ --esh-ink:#000;--esh-muted:#000;--esh-nav-text:#000;
 }
-body.certificate-page #etnika-site-header :is(.esh__nav a,.esh__phone){
- font-weight:400!important;opacity:.86!important;
- transition:opacity .2s ease,color .2s ease!important;
+body.certificate-page #etnika-site-header:not(.is-open) :is(.esh__nav a,.esh__phone){
+ font-weight:200!important;color:#000!important;opacity:.72!important;
+ text-shadow:none!important;text-decoration:none!important;
+ transition:opacity .2s ease!important;
 }
-body.certificate-page #etnika-site-header :is(.esh__nav a,.esh__phone):is(:hover,:focus-visible),
-body.certificate-page #etnika-site-header .esh__nav a[aria-current="page"]{opacity:1!important;color:var(--esh-ink)!important}
-body.certificate-page #etnika-site-header .esh__social-link{opacity:.80!important}
-body.certificate-page #etnika-site-header .esh__social-link:is(:hover,:focus-visible){opacity:1!important}
-body.certificate-page #etnika-site-header[data-hero="true"]:not(.is-open) :is(.esh__logo,.esh__nav a,.esh__phone){
- color:#171514!important;text-shadow:0 0 7px rgba(255,239,221,.4);
+body.certificate-page #etnika-site-header:not(.is-open) .esh__nav a[aria-current="page"]{opacity:.72!important}
+body.certificate-page #etnika-site-header:not(.is-open) .esh__social-link{opacity:.52!important}
+body.certificate-page #etnika-site-header:not(.is-open) :is(.esh__nav a,.esh__phone,.esh__social-link):is(:hover,:focus-visible){
+ opacity:1!important;color:#000!important;text-shadow:none!important;text-decoration:none!important;
 }
-body.certificate-page #etnika-site-header .esh__phone:hover{text-decoration:underline;text-underline-offset:4px}
+body.certificate-page #etnika-site-header :is(.esh__logo,.esh__nav a,.esh__phone,.esh__social-link){text-shadow:none!important}
+
