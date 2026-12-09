@@ -527,6 +527,13 @@ body:has(> #etnika-cert-vb-01){margin:0;padding:0}
  #etnika-cert-vb-01 #certificate-hero .hero-price strong{font-size:clamp(30px,7cqh,70px)!important}
  #etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom{bottom:10px;padding-top:8px;font-size:12px}
 }
+
+/* V27: full viewport artwork, unobstructed document scrolling and legible footer. */
+#etnika-cert-vb-01 #certificate-hero{height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;overflow:clip!important;overscroll-behavior:auto!important;touch-action:pan-y!important}
+#etnika-cert-vb-01 #certificate-hero .hero-copy{top:var(--etnika-nav-height,60px)!important}
+#etnika-cert-vb-01 #certificate-hero[data-hero-theme="light"] .hero-copy :is(h1,p,small,strong){color:#201710!important}
+#etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom{color:#201710!important;border-top-color:rgba(32,23,16,.72)!important;font-weight:400;text-shadow:0 1px 3px rgba(255,244,227,.8)}
+#etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-28px calc(-1 * var(--cert-edge)) -30px;background:linear-gradient(to top,rgba(244,227,207,.82),rgba(244,227,207,.62) 65%,transparent)}
 </style>
 <div id="etnika-cert-vb-01">
 <section id="certificate-hero" data-original-record="1587461811" data-hero-theme="light" data-hero-index="1" data-static aria-label="Подарочный сертификат"><div class="certificate-hero-artwork"><picture class="certificate-hero-art is-active" data-hero-slide="1" aria-hidden="false"><source media="(max-width:760px), (max-aspect-ratio:6/5)" srcset="https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/light-mobile.webp"><img src="https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/light-desktop.webp" alt="Подарочный сертификат ЭТНИКА и чёрный конверт на светлом фоне" fetchpriority="high"></picture></div><div class="hero-copy"><h1><span>Подарочный</span> <span>сертификат</span> <span>в&nbsp;студию</span> <span>автопортрета</span></h1><p>Порадуйте своих близких необычным подарком, о&nbsp;котором сохранятся самые яркие воспоминания!</p><div class="hero-price"><small>Цены от</small><strong>4&nbsp;200 <span>₽</span></strong></div><a class="cert-cta" href="#price">Купить сертификат<span aria-hidden="true">↗</span></a></div><div class="certificate-hero-bottom"><div>Ленинская Слобода, 26А<br>Автозаводская · Москва</div><div>10:00–22:00<br>7 дней в неделю</div></div></section>
