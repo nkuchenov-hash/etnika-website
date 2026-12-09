@@ -16487,8 +16487,7 @@ body.certificate-page #etnika-site-header .esh__logo{visibility:visible!importan
 body.certificate-page #certificate-hero{height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;overflow:clip!important;overscroll-behavior:auto!important;touch-action:pan-y!important}
 body.certificate-page #certificate-hero .hero-copy{top:var(--etnika-nav-height,60px)!important}
 body.certificate-page #certificate-hero[data-hero-theme="light"] .hero-copy :is(h1,p,small,strong){color:#201710!important}
-body.certificate-page #certificate-hero .certificate-hero-bottom{color:#201710!important;border-top-color:rgba(32,23,16,.72)!important;font-weight:400;text-shadow:0 1px 3px rgba(255,244,227,.8)}
-body.certificate-page #certificate-hero .certificate-hero-bottom::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-28px calc(-1 * var(--cert-edge)) -30px;background:linear-gradient(to top,rgba(244,227,207,.82),rgba(244,227,207,.62) 65%,transparent)}
+body.certificate-page #certificate-hero .certificate-hero-bottom>div:last-child{color:#fff5e8!important}
 
 
 /* V28: readable navigation and consistent phone hover on the certificate hero. */
