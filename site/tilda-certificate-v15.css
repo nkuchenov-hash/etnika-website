@@ -16487,10 +16487,19 @@ body.certificate-page #etnika-site-header .esh__logo{visibility:visible!importan
 body.certificate-page #certificate-hero{height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;overflow:clip!important;overscroll-behavior:auto!important;touch-action:pan-y!important}
 body.certificate-page #certificate-hero .hero-copy{top:var(--etnika-nav-height,60px)!important}
 body.certificate-page #certificate-hero[data-hero-theme="light"] .hero-copy :is(h1,p,small,strong){color:#201710!important}
-body.certificate-page #certificate-hero .certificate-hero-bottom{font-weight:200!important;font-size:clamp(11px,.73vw,15px)!important}
-body.certificate-page #certificate-hero .certificate-hero-bottom>div{font-weight:200!important}
-body.certificate-page #certificate-hero .certificate-hero-bottom>div:last-child{color:rgba(255,245,232,.72)!important}
-@media(max-width:760px){body.certificate-page #certificate-hero .certificate-hero-bottom{font-size:10px!important}}
+/* V32: identical typography to homepage .ec-bottom (approved footer type 20261111). */
+body.certificate-page #certificate-hero .certificate-hero-bottom{
+ font:100 15px/1.45 'Geologica',Arial,sans-serif!important;
+ letter-spacing:.065em!important;text-transform:uppercase;
+}
+body.certificate-page #certificate-hero .certificate-hero-bottom>div{
+ font:inherit!important;letter-spacing:inherit!important;text-shadow:none!important;
+}
+body.certificate-page #certificate-hero .certificate-hero-bottom>div:first-child{color:rgba(15,12,12,.70)!important}
+body.certificate-page #certificate-hero .certificate-hero-bottom>div:last-child{color:rgba(255,255,255,.70)!important}
+@media(max-width:760px){
+ body.certificate-page #certificate-hero .certificate-hero-bottom{font-size:clamp(9px,2.6vw,12px)!important;line-height:1.45!important}
+}
 
 
 /* V31: restore the original fine translucent menu; hover is pure black. */

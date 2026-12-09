@@ -532,10 +532,19 @@ body:has(> #etnika-cert-vb-01){margin:0;padding:0}
 #etnika-cert-vb-01 #certificate-hero{height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;overflow:clip!important;overscroll-behavior:auto!important;touch-action:pan-y!important}
 #etnika-cert-vb-01 #certificate-hero .hero-copy{top:var(--etnika-nav-height,60px)!important}
 #etnika-cert-vb-01 #certificate-hero[data-hero-theme="light"] .hero-copy :is(h1,p,small,strong){color:#201710!important}
-#etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom{font-weight:200!important;font-size:clamp(11px,.73vw,15px)!important}
-#etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom>div{font-weight:200!important}
-#etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom>div:last-child{color:rgba(255,245,232,.72)!important}
-@media(max-width:760px){#etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom{font-size:10px!important}}
+/* V32: identical typography to homepage .ec-bottom (approved footer type 20261111). */
+#etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom{
+ font:100 15px/1.45 'Geologica',Arial,sans-serif!important;
+ letter-spacing:.065em!important;text-transform:uppercase;
+}
+#etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom>div{
+ font:inherit!important;letter-spacing:inherit!important;text-shadow:none!important;
+}
+#etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom>div:first-child{color:rgba(15,12,12,.70)!important}
+#etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom>div:last-child{color:rgba(255,255,255,.70)!important}
+@media(max-width:760px){
+ #etnika-cert-vb-01 #certificate-hero .certificate-hero-bottom{font-size:clamp(9px,2.6vw,12px)!important;line-height:1.45!important}
+}
 </style>
 <div id="etnika-cert-vb-01">
 <section id="certificate-hero" data-original-record="1587461811" data-hero-theme="light" data-hero-index="1" data-static aria-label="Подарочный сертификат"><div class="certificate-hero-artwork"><picture class="certificate-hero-art is-active" data-hero-slide="1" aria-hidden="false"><source media="(max-width:760px), (max-aspect-ratio:6/5)" srcset="https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/light-mobile.webp"><img src="https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/light-desktop.webp" alt="Подарочный сертификат ЭТНИКА и чёрный конверт на светлом фоне" fetchpriority="high"></picture></div><div class="hero-copy"><h1><span>Подарочный</span> <span>сертификат</span> <span>в&nbsp;студию</span> <span>автопортрета</span></h1><p>Порадуйте своих близких необычным подарком, о&nbsp;котором сохранятся самые яркие воспоминания!</p><div class="hero-price"><small>Цены от</small><strong>4&nbsp;200 <span>₽</span></strong></div><a class="cert-cta" href="#price">Купить сертификат<span aria-hidden="true">↗</span></a></div><div class="certificate-hero-bottom"><div>Ленинская Слобода, 26А<br>Автозаводская · Москва</div><div>10:00–22:00<br>7 дней в неделю</div></div></section>
