@@ -1,15 +1,15 @@
 {
   "title": "Подарочный сертификат на фотосессию в Москве — ЭТНИКА",
-  "description": "Подарите фотосессию в студии автопортрета ЭТНИКА в Москве. Сертификаты на 30, 60 и 90 минут от 4 200 ₽. Бумажный и электронный формат.",
+  "description": "Подарите фотосессию в студии автопортрета ЭТНИКА в Москве. Сертификаты на 30, 45 и 90 минут от 4 200 ₽. Бумажный и электронный формат.",
   "canonical": "https://etnika-studio.ru/certificate",
   "robotsProduction": "index, follow",
   "robotsPreview": "noindex, nofollow",
   "openGraph": {
     "title": "Подарочный сертификат на фотосессию в Москве — ЭТНИКА",
-    "description": "Подарите фотосессию в студии автопортрета ЭТНИКА в Москве. Сертификаты на 30, 60 и 90 минут от 4 200 ₽. Бумажный и электронный формат.",
+    "description": "Подарите фотосессию в студии автопортрета ЭТНИКА в Москве. Сертификаты на 30, 45 и 90 минут от 4 200 ₽. Бумажный и электронный формат.",
     "url": "https://etnika-studio.ru/certificate",
     "type": "website",
-    "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/red-desktop.webp"
+    "image": "https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/light-desktop.webp"
   },
   "language": "ru",
   "primaryIntent": "подарочный сертификат на фотосессию в Москве",

@@ -1,8 +1,8 @@
 {
   "source": "site/certificate.html",
-  "sourceBlob": "bbcb99c0b5c00173b23b561e36dcb63aedb01e78",
-  "sourceCommit": "ae175d4f9783d6443697ba77a98616adb0024d5e",
-  "revision": "20261208-hero-viewport",
+  "sourceBlob": "6a53383b4682bbfe920afa31ced28b5ca55c0963",
+  "sourceCommit": "a968264f9ecfc11a3b26bf9296893e3693ca66b0",
+  "revision": "20261209-v35",
   "blocks": [
     {
       "file": "blocks/01-header.html",
@@ -55,7 +55,7 @@
     ],
     "durations": [
       30,
-      60,
+      45,
       90
     ],
     "typography": [
@@ -63,17 +63,19 @@
       "Consistent studio photo caption case",
       "Grouped price digits and ruble glyph"
     ],
-    "heroViewport": "100dvh minus fixed navigation; responsive image cover with original proportions; portrait artwork on narrow aspect ratio"
+    "heroViewport": "100dvh; single light artwork, transparent fixed navigation at top, no internal scroll; address and hours",
+    "heroSlides": 1
   },
   "assets": [
     "https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/light-desktop.webp",
     "https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/light-mobile.webp",
-    "https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/model-desktop.webp",
-    "https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/model-mobile.webp",
-    "https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/red-desktop.webp",
-    "https://nkuchenov-hash.github.io/etnika-website/site/assets/certificate-hero/red-mobile.webp",
     "https://nkuchenov-hash.github.io/etnika-website/site/assets/icons/max.svg",
     "https://nkuchenov-hash.github.io/etnika-website/site/assets/icons/telegram.svg",
+    "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/blog.jpg",
+    "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/business.jpg",
+    "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/date.jpg",
+    "https://nkuchenov-hash.github.io/etnika-website/site/assets/portfolio/goals-20261201/family.jpg",
+    "https://nkuchenov-hash.github.io/etnika-website/site/assets/studio/archive-lounge-front.jpg",
     "https://static.tildacdn.com/tild3033-3630-4032-b364-356235363030/7_resized.jpg",
     "https://static.tildacdn.com/tild3036-6661-4562-a163-616130643732/161006177_resized.jpg",
     "https://static.tildacdn.com/tild3132-3132-4532-b339-393434666537/27.jpg",
@@ -88,8 +90,6 @@
     "https://static.tildacdn.com/tild3431-3362-4536-a563-643665346432/16_resized.jpg",
     "https://static.tildacdn.com/tild3432-6263-4766-a436-333964666565/_WhatsApp_2025_06_28.jpg",
     "https://static.tildacdn.com/tild3436-6130-4434-a336-343566363038/__2025-11-15_222054.png",
-    "https://static.tildacdn.com/tild3463-6365-4132-b337-343232303538/Group-15.png",
-    "https://static.tildacdn.com/tild3563-6364-4462-b139-396561623765/Image3.jpg",
     "https://static.tildacdn.com/tild3634-6264-4765-b139-373031383962/290907648_resized.jpg",
     "https://static.tildacdn.com/tild3734-3435-4964-a436-313633323562/26.jpg",
     "https://static.tildacdn.com/tild3766-3535-4535-a335-303738616161/11.jpg",
@@ -99,12 +99,9 @@
     "https://static.tildacdn.com/tild3937-3931-4434-a233-643631373337/10.jpg",
     "https://static.tildacdn.com/tild3938-6436-4231-b331-613866313638/31.jpg",
     "https://static.tildacdn.com/tild3961-6334-4061-b637-646630613134/13.jpg",
-    "https://static.tildacdn.com/tild3963-3833-4534-b266-613430343465/161006245_resized.jpg",
     "https://static.tildacdn.com/tild6131-3135-4335-b234-633432336363/_WhatsApp_2025_06_28.jpg",
-    "https://static.tildacdn.com/tild6138-3438-4037-a463-613132393733/e_0fYy6EzGdQXaahirRV.jpg",
     "https://static.tildacdn.com/tild6139-6437-4630-a561-663034626465/0512202505067_1.jpg",
     "https://static.tildacdn.com/tild6162-6130-4230-b236-306639646330/20251229_221157_resi.jpg",
-    "https://static.tildacdn.com/tild6232-3062-4130-b932-623031636665/91047db8193cb9389754.jpg",
     "https://static.tildacdn.com/tild6232-6664-4333-a433-353966636566/eba9cb40bef811f08611.jpg",
     "https://static.tildacdn.com/tild6236-3437-4233-b438-336561653136/22.jpg",
     "https://static.tildacdn.com/tild6236-6462-4436-a264-646332363964/17.jpg",
@@ -117,11 +114,9 @@
     "https://static.tildacdn.com/tild6538-3930-4163-b861-353539636237/161006158_resized.jpg",
     "https://static.tildacdn.com/tild6563-3465-4537-b430-643163666665/3b43b6b3-da90-4667-b.jpg",
     "https://static.tildacdn.com/tild6632-3030-4465-a261-616535623331/Analog_cert.png",
-    "https://static.tildacdn.com/tild6633-6363-4665-a535-656130633230/Gemini_Generated_Ima.png",
-    "https://static.tildacdn.com/tild6635-3436-4364-b431-656630383137/photo_2025-09-10_14-.jpg",
     "https://static.tildacdn.com/tild6663-3063-4338-b937-353936333964/_WhatsApp_2025_06_28.jpg",
     "https://static.tildacdn.com/tild6665-3163-4033-b533-353732343666/7200d0d5-d9fd-4e2c-a.png",
     "https://yandex.ru/map-widget/v1/?text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B4%D0%B0%2026%D0%90%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&z=16"
   ],
-  "sourceCommitNote": "Source and corresponding Tilda blocks updated together for typography; prior sourceBlob refers to initial export."
+  "sourceCommitNote": "Source content synchronized with V35; export wrappers adapted for T123."
 }
