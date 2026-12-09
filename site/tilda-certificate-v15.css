@@ -16363,3 +16363,15 @@ body.certificate-page .t123 .t-container:has(.etnika-tilda-part){
  body.certificate-page #certificate-hero .hero-price strong{font-size:clamp(32px,9cqh,78px)!important}
  body.certificate-page #certificate-hero .cert-cta{min-height:40px;padding:8px 18px}
 }
+
+
+/* V19: hero width follows the actual page, never the artwork's intrinsic width. */
+body.certificate-page #certificate-hero{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;left:auto!important;right:auto!important;overflow:hidden!important}
+body.certificate-page #certificate-hero .certificate-hero-artwork,body.certificate-page #certificate-hero .certificate-hero-art{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+body.certificate-page #certificate-hero .certificate-hero-art img{max-width:100%!important}
+body.certificate-page #certificate-hero .hero-copy{box-sizing:border-box;min-width:0;max-width:calc(100% - 2 * var(--cert-edge,20px))}
+@media(min-width:761px) and (min-aspect-ratio:6/5){
+ body.certificate-page #certificate-hero{min-height: min(100dvh, 56.25vw)!important}
+}
+
+body.certificate-page :is(#price,.etnika-price-part) .plan-grid article:nth-child(3) .plan-photo>img:first-child{object-fit:cover!important;object-position:55% 75%!important;transform:scale(1.28);transform-origin:55% 75%}
