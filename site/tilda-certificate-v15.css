@@ -16405,12 +16405,12 @@ body.certificate-page :is(#price,.etnika-price-part) .plan-photo{aspect-ratio:.6
 body.certificate-page :is(#price,.etnika-price-part) .plan-photo>img:first-child{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important}
 
 
-/* V22: quieter editorial hierarchy; preserve full-viewport artwork. */
+/* V23: edit text only; retain V21 artwork placement unchanged. */
 @media(min-width:761px) and (min-aspect-ratio:6/5){
  body.certificate-page #certificate-hero .hero-copy,body.certificate-page #certificate-hero[data-hero-theme="red"] .hero-copy{
   inset:0 auto 0 max(var(--cert-edge,0px),6.5cqw)!important;
   width:40%!important;max-width:none!important;
-  gap:clamp(15px,2.4cqh,32px)!important;
+  gap:clamp(18px,2.8cqh,36px)!important;
   padding:clamp(24px,5cqh,72px) 0!important;
  }
  body.certificate-page #certificate-hero h1{font-size:clamp(34px,min(5.35cqw,10.6cqh),144px)!important;line-height:.96!important}
@@ -16418,9 +16418,7 @@ body.certificate-page :is(#price,.etnika-price-part) .plan-photo>img:first-child
  body.certificate-page #certificate-hero .hero-price small{font-size:clamp(17px,2.4cqh,29px)!important}
  body.certificate-page #certificate-hero .hero-price strong{font-size:clamp(40px,min(5.4cqw,10cqh),122px)!important}
  body.certificate-page #certificate-hero .cert-cta{font-size:clamp(18px,2.5cqh,30px)!important;min-width:clamp(250px,20cqw,390px)!important}
- @container (min-aspect-ratio:17/9){
-  body.certificate-page #certificate-hero .certificate-hero-art img{width:min(100%,185cqh)!important;object-position:right center!important}
- }
+
 }
 @media(min-width:761px) and (max-height:680px) and (min-aspect-ratio:6/5){
  body.certificate-page #certificate-hero .hero-copy,body.certificate-page #certificate-hero[data-hero-theme="red"] .hero-copy{gap:8px!important;padding:12px 0!important}
