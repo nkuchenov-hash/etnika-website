@@ -1,4 +1,4 @@
-<!-- ETNIKA homepage · autonomous Hero · 2026-12-09 · original photograph, no mobile mask -->
+<!-- ETNIKA homepage · autonomous Hero · 2026-12-09 · current online composition, original photograph -->
 <style>
 @font-face{font-family:Forum;src:url("https://nkuchenov-hash.github.io/etnika-website/site/assets/fonts/Forum-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Geologica;src:url("https://nkuchenov-hash.github.io/etnika-website/site/assets/fonts/Geologica-VF.ttf") format("truetype");font-weight:100 900;font-display:swap}
@@ -643,8 +643,8 @@ body:has(#etnika-hero.etnika-carousel.is-red) #etnika-site-header#etnika-site-he
 (function(){
  const hero=document.getElementById('etnika-hero');
  if(!hero||hero.dataset.paperLayout)return;
- const photo=hero.querySelector('.ec-slide--red .ec-photo'),slide=hero.querySelector('.ec-slide--red'),heading=hero.querySelector('.ec-heading'),actions=hero.querySelector('.ec-actions');
- if(!photo||!slide||!heading||!actions)return;
+ const photo=hero.querySelector('.ec-slide--red .ec-photo'),slide=hero.querySelector('.ec-slide--red'),heading=hero.querySelector('.ec-heading'),actions=hero.querySelector('.ec-actions'),bottomLine=hero.querySelector('.ec-bottom');
+ if(!photo||!slide||!heading||!actions||!bottomLine)return;
  hero.dataset.paperLayout='true';
  const canvas=document.createElement('canvas');canvas.className='ec-mobile-paper';canvas.setAttribute('aria-hidden','true');slide.appendChild(canvas);
  const media=matchMedia('(max-width:760px)');
@@ -652,15 +652,16 @@ body:has(#etnika-hero.etnika-carousel.is-red) #etnika-site-header#etnika-site-he
  function draw(){
   pending=0;
   if(!media.matches||!photo.complete||!photo.naturalWidth||photo.naturalHeight<=photo.naturalWidth){canvas.removeAttribute('data-ready');return;}
-  const rect=hero.getBoundingClientRect(),hr=heading.getBoundingClientRect(),ar=actions.getBoundingClientRect();
+  const rect=hero.getBoundingClientRect(),hr=heading.getBoundingClientRect(),br=bottomLine.getBoundingClientRect();
   if(rect.width<=0||rect.height<=0)return;
   const w=rect.width,h=rect.height,dpr=Math.min(window.devicePixelRatio||1,2);
   const sw=photo.naturalWidth,sh=photo.naturalHeight;
   // Central tile contains the entire person and chair. Only empty paper outside it changes proportions.
   const sx=[0,Math.round(sw*.18),Math.round(sw*.82),sw],sy=[0,Math.round(sh*.35),Math.round(sh*.97),sh];
-  const top=Math.max(0,hr.bottom-rect.top+5),bottom=Math.min(h,ar.top-rect.top-5);
+  const top=Math.max(0,hr.bottom-rect.top+6),bottom=Math.min(h,br.top-rect.top-3);
   const gap=bottom-top;if(gap<=12){canvas.removeAttribute('data-ready');return;}
-  const scale=Math.min(w/sw,gap/(sy[2]-sy[1]));
+  // Let the portrait extend beneath the translucent actions. Preserve its aspect ratio.
+  const scale=Math.min((w-12)/(sx[2]-sx[1]),gap/(sy[2]-sy[1]));
   const cw=(sx[2]-sx[1])*scale,ch=(sy[2]-sy[1])*scale;
   const left=(w-cw)/2,y=top+(gap-ch)/2;
   const dx=[0,left,left+cw,w],dy=[0,y,y+ch,h];
@@ -679,8 +680,107 @@ body:has(#etnika-hero.etnika-carousel.is-red) #etnika-site-header#etnika-site-he
  photo.addEventListener('load',schedule);
  window.addEventListener('resize',schedule,{passive:true});
  if(media.addEventListener)media.addEventListener('change',schedule);
- if('ResizeObserver'in window){const ro=new ResizeObserver(schedule);[hero,heading,actions].forEach(el=>ro.observe(el));}
+ if('ResizeObserver'in window){const ro=new ResizeObserver(schedule);[hero,heading,actions,bottomLine].forEach(el=>ro.observe(el));}
  if(document.fonts)document.fonts.ready.then(schedule);
  schedule();
 })();
 </script>
+
+<style id="etnika-hero-portrait-first-20261209">
+/* Portrait-first: keep the original photograph and all existing actions. */
+#etnika-hero.etnika-carousel.is-red .ec-actions .ec-book--primary{
+ background:rgba(35,12,16,.55)!important;border-color:rgba(255,255,255,.92)!important;color:#fff!important;
+}
+#etnika-hero.etnika-carousel.is-red .ec-actions .ec-book--secondary{
+ background:rgba(35,12,16,.36)!important;border-color:rgba(255,255,255,.8)!important;color:#fff!important;
+}
+#etnika-hero.etnika-carousel.is-red .ec-actions .ec-book{
+ text-shadow:0 1px 3px rgba(0,0,0,.65)!important;
+}
+@media(hover:hover) and (pointer:fine){
+ #etnika-hero.etnika-carousel.is-red .ec-actions .ec-book:hover{background:#fff!important;border-color:#fff!important;color:#1c1010!important;text-shadow:none!important;}
+}
+#etnika-hero.etnika-carousel.is-red .ec-actions .ec-book:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+@media(max-width:760px){
+ #etnika-hero.etnika-carousel.is-red .ec-shell{
+  padding-top:calc(var(--etnika-nav-height,56px) + 13px)!important;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+  gap:8px!important;
+ }
+ #etnika-hero.etnika-carousel.is-red .ec-lockup{grid-row:1!important;grid-column:1!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-heading{grid-row:2!important;grid-column:1!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-top{
+  grid-row:3!important;grid-column:1!important;align-self:start!important;justify-self:end!important;
+  margin:8px 0 0!important;min-height:0!important;pointer-events:none;
+ }
+ #etnika-hero.etnika-carousel.is-red .ec-award{font-size:10px!important;line-height:1.2!important;gap:3px!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-award svg{width:21px!important;height:27px!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-actions{grid-row:4!important;grid-column:1!important;gap:7px!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-bottom{grid-row:5!important;grid-column:1!important;}
+}
+@media(max-width:760px) and (max-height:620px){
+ #etnika-hero.etnika-carousel.is-red .ec-shell{gap:5px!important;padding-top:calc(var(--etnika-nav-height,56px) + 5px)!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-top{margin-top:3px!important;}
+}
+</style>
+
+<style id="etnika-hero-air-20261209">
+/* Mobile hero refinements; keep desktop and the remaining sections unchanged. */
+@media(max-width:760px){
+ #etnika-hero.etnika-carousel.is-red .ec-shell{
+  padding-top:calc(var(--etnika-nav-height,56px) + 24px)!important;
+ }
+ #etnika-hero.etnika-carousel.is-red .ec-heading{margin-top:7px!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-top{
+  align-self:start!important;justify-self:end!important;
+  margin:clamp(64px,12svh,124px) 0 0!important;
+ }
+ #etnika-site-header#etnika-site-header[data-hero="true"]:not(.is-open) .esh__booking{
+  background:rgba(255,244,240,.92)!important;color:#78151c!important;
+  font-weight:400!important;
+ }
+ #etnika-site-header#etnika-site-header[data-hero="true"]:not(.is-open) .esh__booking:is(:hover,:focus-visible){
+  background:#fff!important;color:#78151c!important;
+ }
+ #etnika-hero.etnika-carousel.is-red .ec-actions .ec-arrow{font-weight:300!important;}
+}
+@media(max-width:760px) and (max-height:740px){
+ #etnika-hero.etnika-carousel.is-red .ec-shell{padding-top:calc(var(--etnika-nav-height,56px) + 17px)!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-heading{margin-top:4px!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-top{margin-top:clamp(38px,9svh,66px)!important;}
+}
+@media(max-width:760px) and (max-height:620px){
+ #etnika-hero.etnika-carousel.is-red .ec-shell{padding-top:calc(var(--etnika-nav-height,56px) + 9px)!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-heading{margin-top:2px!important;}
+ #etnika-hero.etnika-carousel.is-red .ec-top{margin-top:28px!important;}
+}
+</style>
+
+<style id="etnika-hero-action-hierarchy-20261209">
+/* One action hierarchy at every viewport. Primary booking and secondary information must not look alike. */
+#etnika-hero#etnika-hero.etnika-carousel.is-red .ec-actions .ec-book--primary{
+ background:rgba(255,244,240,.86)!important;
+ color:#651019!important;
+ border:1px solid transparent!important;
+ box-shadow:none!important;
+ text-shadow:none!important;
+ font-weight:400!important;
+}
+#etnika-hero#etnika-hero.etnika-carousel.is-red .ec-actions .ec-book--secondary{
+ background:transparent!important;
+ color:#fff!important;
+ border:1px solid transparent!important;
+ box-shadow:inset 0 0 0 .5px rgba(255,255,255,.62)!important;
+ text-shadow:0 1px 3px rgba(0,0,0,.65)!important;
+ font-weight:300!important;
+}
+@media(hover:hover) and (pointer:fine){
+ #etnika-hero#etnika-hero.etnika-carousel.is-red .ec-actions .ec-book--primary:hover{
+  background:#fff!important;color:#651019!important;
+ }
+ #etnika-hero#etnika-hero.etnika-carousel.is-red .ec-actions .ec-book--secondary:hover{
+  background:rgba(255,255,255,.13)!important;color:#fff!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)!important;
+ }
+}
+</style>
