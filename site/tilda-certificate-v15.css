@@ -16375,3 +16375,31 @@ body.certificate-page #certificate-hero .hero-copy{box-sizing:border-box;min-wid
 }
 
 body.certificate-page :is(#price,.etnika-price-part) .plan-grid article:nth-child(3) .plan-photo>img:first-child{object-fit:cover!important;object-position:55% 75%!important;transform:scale(1.28);transform-origin:55% 75%}
+
+/* V21: balance copy and artwork on panoramic displays. */
+@media(min-width:761px) and (min-aspect-ratio:6/5){
+ body.certificate-page #certificate-hero .hero-copy,body.certificate-page #certificate-hero[data-hero-theme="red"] .hero-copy{
+  inset:0 auto 0 var(--cert-edge)!important;width:min(48%,calc(100% - var(--cert-edge)))!important;
+  max-width:none!important;gap:clamp(12px,2.4cqh,32px)!important;
+  padding:clamp(20px,3cqh,40px) 0!important;justify-content:center!important;
+ }
+ body.certificate-page #certificate-hero h1{font-size:clamp(36px,min(6.6cqw,14.4cqh),180px)!important;line-height:.93!important;letter-spacing:-.035em!important}
+ body.certificate-page #certificate-hero .hero-copy p{font-size:clamp(18px,2.55cqh,32px)!important;font-weight:300!important;line-height:1.45!important;max-width:38ch!important}
+ body.certificate-page #certificate-hero .hero-price small{font-size:clamp(16px,2.2cqh,28px)!important;font-weight:300!important}
+ body.certificate-page #certificate-hero .hero-price strong{font-size:clamp(44px,min(6.5cqw,12cqh),148px)!important}
+ body.certificate-page #certificate-hero .cert-cta{font-size:clamp(17px,2.3cqh,28px)!important;min-height:clamp(52px,6.1cqh,82px)!important;min-width:clamp(270px,22cqw,440px)!important}
+ @container (min-aspect-ratio:17/9){
+  body.certificate-page #certificate-hero .certificate-hero-art img{width:min(100%,193cqh)!important;height:100%!important;object-fit:cover!important;object-position:right top!important;mask-image:linear-gradient(to right,transparent 0%,#000 14%)}
+ }
+}
+@media(min-width:761px) and (max-height:680px) and (min-aspect-ratio:6/5){
+ body.certificate-page #certificate-hero .hero-copy,body.certificate-page #certificate-hero[data-hero-theme="red"] .hero-copy{gap:7px!important;padding:12px 0!important}
+ body.certificate-page #certificate-hero h1{font-size:clamp(28px,min(5.4cqw,12cqh),90px)!important}
+ body.certificate-page #certificate-hero .hero-copy p{font-size:clamp(15px,2.8cqh,19px)!important}
+ body.certificate-page #certificate-hero .hero-price strong{font-size:clamp(36px,9cqh,75px)!important}
+ body.certificate-page #certificate-hero .cert-cta{font-size:16px!important;min-height:40px!important;padding:8px 18px!important}
+}
+
+/* V21: exact Stories card proportions and crop. */
+body.certificate-page :is(#price,.etnika-price-part) .plan-photo{aspect-ratio:.68!important;overflow:hidden!important}
+body.certificate-page :is(#price,.etnika-price-part) .plan-photo>img:first-child{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important}
