@@ -17266,6 +17266,50 @@ host.dataset.initialized='true';})();
 #etnika-hero.etnika-carousel.is-red .ec-heading{}
 }
 </style>
+<style id="etnika-hero-mobile-photo-clearance-20261209">
+/* Mobile only. Original 1280:1920 portrait: head starts about 37% down.
+   Reserve 0.99 viewport widths for the entire subject (0.63 * 1.5 = .945).
+   The photograph extends upwards only into its original empty paper backdrop.
+   No gradient mask, filter, duplicated portrait or overlay over the face. */
+@media(max-width:760px){
+#etnika-hero.etnika-carousel.is-red{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:auto auto auto minmax(calc(99vw),1fr) auto auto!important;
+ min-height:100svh!important;height:auto!important;max-height:none!important;
+ gap:10px!important;align-items:start!important;box-sizing:border-box!important;
+ padding:12px 20px max(16px,env(safe-area-inset-bottom))!important;
+ background:#801b23!important;overflow:hidden!important;
+}
+#etnika-hero.etnika-carousel.is-red .ec-shell{display:contents!important}
+#etnika-hero.etnika-carousel.is-red .ec-slidebox{
+ position:relative!important;inset:auto!important;grid-row:4!important;grid-column:1!important;
+ align-self:stretch!important;width:auto!important;height:auto!important;
+ margin:0 -20px!important;min-height:0!important;overflow:visible!important;
+ z-index:0!important;pointer-events:none!important;
+}
+#etnika-hero.etnika-carousel.is-red .ec-slide--red{
+ position:absolute!important;inset:auto 0 0!important;width:100%!important;
+ height:auto!important;aspect-ratio:2/3!important;overflow:visible!important;
+ background:none!important;
+}
+#etnika-hero.etnika-carousel.is-red .ec-slide--red picture{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+}
+#etnika-hero.etnika-carousel.is-red .ec-slide--red .ec-photo{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;aspect-ratio:auto!important;
+ transform:none!important;filter:none!important;opacity:1!important;
+ -webkit-mask:none!important;mask:none!important;
+}
+#etnika-hero.etnika-carousel.is-red .ec-slide--red::before,
+#etnika-hero.etnika-carousel.is-red .ec-slide--red::after{display:none!important;content:none!important}
+#etnika-hero.etnika-carousel.is-red :is(.ec-top,.ec-lockup,.ec-heading,.ec-actions,.ec-bottom){position:relative!important;z-index:2!important;grid-column:1!important}
+#etnika-hero.etnika-carousel.is-red .ec-top{margin-top:calc(var(--etnika-nav-height,56px) - 2px)!important}
+}
+@media(max-width:760px) and (max-height:740px){
+#etnika-hero.etnika-carousel.is-red{gap:7px!important}
+}
+</style>
 <style id="etnika-space-overline-only-20261208">
 /* Mobile overline only. Never override heading typography. */
 @media(max-width:1100px){
