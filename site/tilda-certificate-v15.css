@@ -16496,7 +16496,7 @@ body.certificate-page #certificate-hero .certificate-hero-bottom>div{
  font:inherit!important;letter-spacing:inherit!important;text-shadow:none!important;
 }
 body.certificate-page #certificate-hero .certificate-hero-bottom>div:first-child{color:rgba(15,12,12,.70)!important}
-body.certificate-page #certificate-hero .certificate-hero-bottom>div:last-child{color:rgba(235,211,182,.70)!important}
+body.certificate-page #certificate-hero .certificate-hero-bottom>div:last-child{color:rgba(235,211,182,.60)!important}
 @media(max-width:760px){
  body.certificate-page #certificate-hero .certificate-hero-bottom{font-size:clamp(9px,2.6vw,12px)!important;line-height:1.45!important}
 }
