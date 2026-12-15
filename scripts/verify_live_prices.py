@@ -13,12 +13,12 @@ OUT.mkdir(exist_ok=True)
 LIVE = "--local" not in sys.argv
 BUILD = re.search(r'<meta name="etnika-build" content="([^"]+)"', (ROOT / "site/index.html").read_text()).group(1)
 BASE = "https://nkuchenov-hash.github.io/etnika-website/site/" if LIVE else (ROOT / "site/index.html").as_uri()
-BOOKING = "https://n1268189.yclients.com/"
+BOOKING = "https://n1268189.yclients.ru/"
 MATRIX = {
-    "Белый": {"weekday": (5000, 9000), "weekend": (6000, 11000)},
-    "Красный": {"weekday": (6000, 11000), "weekend": (7000, 12000)},
-    "Чёрный": {"weekday": (6000, 11000), "weekend": (7000, 12000)},
-    "Бежевый": {"weekday": (6000, 11000), "weekend": (7000, 12000)},
+    "Белый": {"weekday": (2800, 4000, 7200), "weekend": (3400, 4800, 8800)},
+    "Красный": {"weekday": (3600, 4800, 8800), "weekend": (4200, 5600, 9600)},
+    "Чёрный": {"weekday": (3600, 4800, 8800), "weekend": (4200, 5600, 9600)},
+    "Бежевый": {"weekday": (3600, 4800, 8800), "weekend": (4200, 5600, 9600)},
 }
 def number(value):
     return int("".join(c for c in value if c.isdigit()))
@@ -58,9 +58,9 @@ with sync_playwright() as pw:
         if width<=700:
             boxes=host.locator("[data-bg]:visible").evaluate_all("a=>a.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})")
             assert len({round(b["y"]) for b in boxes})==1 and all(b["w"]>=65 and b["h"]>=44 for b in boxes),boxes
-        assert host.locator("[data-min]:visible").count() == 2
+        assert host.locator("[data-min]:visible").count() == 3
         assert host.locator("[data-day]:visible").count() == 2
-        assert number(host.locator("#total").inner_text()) == 5000, "Default: white, weekday, 45 min"
+        assert number(host.locator("#total").inner_text()) == 4000, "Default: white, weekday, 45 min"
         assert host.locator('#book').get_attribute('href') == BOOKING
         for img in host.locator('#base-panel img').all():
             img.evaluate("async e=>{e.loading='eager';await e.decode()}")
@@ -103,13 +103,13 @@ with sync_playwright() as pw:
             for day, expected in days.items():
                 host.locator(f'[data-day="{day}"]').click()
                 assert host.locator('[data-day][aria-pressed="true"]').count() == 1
-                for index, minutes in enumerate(("45","90")):
+                for index, minutes in enumerate(("30","45","90")):
                     host.locator(f'[data-min="{minutes}"]').click()
                     assert host.locator('[data-min][aria-pressed="true"]').count() == 1
                     assert number(host.locator('#total').inner_text()) == expected[index], (background,day,minutes)
                     assert number(host.locator(f'[data-min="{minutes}"] .price').inner_text()) == expected[index]
                     assert f"{minutes} минут" in host.locator('#selected-bg-meta').inner_text()
-                    assert ("до 4 человек" if minutes=="45" else "до 6 человек") in host.locator('#selected-bg-meta').inner_text()
+                    assert ("1 человек" if minutes=="30" else "до 4 человек" if minutes=="45" else "до 6 человек") in host.locator('#selected-bg-meta').inner_text()
                     assert not host.locator('#set-panel').is_visible()
                     assert host.locator('#book').get_attribute('href') == BOOKING
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), "Page overflows viewport"
@@ -124,6 +124,6 @@ with sync_playwright() as pw:
         assert details.get_attribute("open") is not None
         assert details.locator("li:visible").count()==13
         assert not errors, errors
-        print(f"PASS {width}x{height}: 16 price combinations, background photos, booking URL, inclusions, archived sets hidden",flush=True)
+        print(f"PASS {width}x{height}: 24 price combinations, background photos, booking URL, inclusions, archived sets hidden",flush=True)
         page.close()
     browser.close()
