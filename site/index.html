@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261215-new-year-crop-v5">
+<meta name="etnika-build" content="20261215-new-year-motion-v6">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15757,9 +15757,13 @@ host.dataset.initialized='true';})();
 #etnika-special-sets .ss-book:hover{background:#761017}
 #etnika-special-sets .ss-gallery{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;align-items:center;container-type:inline-size}
 #etnika-special-sets .ss-stack{--ss-stack-h:min(clamp(380px,66svh,850px),96cqw);--ss-card-w:min(65cqw,calc(var(--ss-stack-h)*.64));--ss-fan-shift:min(6cqw,max(0px,calc(62cqw - var(--ss-card-w))));position:relative;isolation:isolate;width:100%;height:var(--ss-stack-h);touch-action:pan-y}
-#etnika-special-sets .ss-card{position:absolute;display:block;top:2%;height:96%;width:var(--ss-card-w);background:transparent;border:0;padding:0;box-shadow:0 12px 30px rgba(20,14,12,.18),0 2px 6px rgba(20,14,12,.10);border-radius:0;cursor:pointer;transition:left .48s cubic-bezier(.22,.7,.25,1),transform .48s cubic-bezier(.22,.7,.25,1),box-shadow .48s ease;touch-action:pan-y}
+#etnika-special-sets .ss-card{position:absolute;display:block;top:2%;height:96%;width:var(--ss-card-w);background:transparent;border:0;padding:0;box-shadow:0 12px 30px rgba(20,14,12,.18),0 2px 6px rgba(20,14,12,.10);border-radius:0;cursor:pointer;transition:left .48s cubic-bezier(.22,.7,.25,1),transform .48s cubic-bezier(.22,.7,.25,1),box-shadow .48s ease,opacity .36s ease;touch-action:pan-y}
 #etnika-special-sets .ss-print{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:transparent;border:0;padding:0;box-shadow:none;border-radius:0}
 #etnika-special-sets .ss-card[data-position="2"]{left:calc(31% + var(--ss-fan-shift));transform:rotate(5deg) scale(.91);z-index:1}
+#etnika-special-sets .ss-card[data-position="3"]{left:calc(31% + var(--ss-fan-shift));transform:rotate(5deg) scale(.86);z-index:0;opacity:0;pointer-events:none}
+#etnika-special-sets .ss-card[data-position="4"]{left:calc(2% + var(--ss-fan-shift));transform:rotate(-2deg) scale(.88);z-index:0;opacity:0;pointer-events:none}
+#etnika-special-sets .ss-card[hidden],#etnika-special-sets .ss-dot[hidden]{display:none!important}
+#etnika-special-sets .ss-no-motion .ss-card{transition:none!important}
 #etnika-special-sets .ss-card[data-position="1"]{left:calc(17% + var(--ss-fan-shift));transform:rotate(2deg) scale(.96);z-index:2}
 #etnika-special-sets .ss-card[data-position="0"]{left:calc(2% + var(--ss-fan-shift));transform:rotate(-2deg);z-index:3;cursor:default}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
@@ -15844,7 +15848,7 @@ host.dataset.initialized='true';})();
    <div class="ss-stack" role="group" aria-label="Выберите фотографию">
     <button class="ss-card" type="button" data-photo="0" data-position="0" aria-label="Фотография 1" aria-pressed="true"><img class="ss-print" src="assets/special-sets/etnika-ny-final-1.webp" alt="Пример съёмки — Новогодний сет, кадр 1" loading="lazy" decoding="async"></button>
     <button class="ss-card" type="button" data-photo="1" data-position="1" aria-label="Фотография 2" aria-pressed="false"><img class="ss-print" src="assets/special-sets/etnika-ny-final-2.webp" alt="Пример съёмки — Новогодний сет, кадр 2" loading="lazy" decoding="async"></button>
-    <button class="ss-card" type="button" data-photo="2" data-position="2" aria-label="Фотография 3" aria-pressed="false"><img class="ss-print" src="assets/special-sets/etnika-ny-final-3.webp" alt="Пример съёмки — Новогодний сет, кадр 3" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="2" data-position="2" aria-label="Фотография 3" aria-pressed="false"><img class="ss-print" src="assets/special-sets/etnika-ny-final-4.webp" alt="Пример съёмки — Новогодний сет, кадр 3" loading="lazy" decoding="async"></button>
    </div>
    <div class="ss-photo-nav" role="group" aria-label="Выбор фотографии">
     <button class="ss-dot" type="button" data-photo="0" aria-label="Показать фотографию 1" aria-pressed="true"></button>
@@ -15877,10 +15881,12 @@ host.dataset.initialized='true';})();
  const photos=activeIndices.map(i=>allPhotos[i]);
  let selected=0,photo=0;
  const newYearSet={"short":"Новогодний сет","caption":"Праздничные автопортреты","highlights":["Новогодняя ёлка и праздничный реквизит","Праздничная фотосъёмка"],"mins":null,"people":"до 4 человек","weekday":4800,"weekend":5600,"season":"new-year"};
- const seasonalPhotos=["assets/special-sets/etnika-ny-final-1.webp","assets/special-sets/etnika-ny-final-2.webp","assets/special-sets/etnika-ny-final-3.webp","assets/special-sets/etnika-ny-final-4.webp","assets/special-sets/etnika-ny-final-5.webp"];
+ const seasonalPhotos=[1,2,4,3,5].map(i=>`assets/special-sets/etnika-ny-final-${i}.webp`);
  sets.unshift(newYearSet);photos.unshift(seasonalPhotos);
  const find=x=>section.querySelector(x),cards=Array.from(section.querySelectorAll('.ss-card')),dots=Array.from(section.querySelectorAll('.ss-dot'));
- const nav=find('.ss-photo-nav');
+ const nav=find('.ss-photo-nav'),stack=find('.ss-stack');
+ const maxPhotos=Math.max(...photos.map(group=>group.length));
+ while(cards.length<maxPhotos){const card=cards[0].cloneNode(true);card.removeAttribute('aria-pressed');card.dataset.position=String(cards.length);card.tabIndex=-1;card.setAttribute('aria-hidden','true');card.querySelector('img').removeAttribute('src');stack.append(card);cards.push(card)}
  function syncDots(n){while(dots.length<n){const button=dots[0].cloneNode(true);const i=dots.length;button.dataset.photo=String(i);button.setAttribute('aria-label','Показать фотографию '+(i+1));button.setAttribute('aria-pressed','false');nav.append(button);dots.push(button)}dots.forEach((button,i)=>{button.hidden=i>=n;button.tabIndex=i>=n?-1:0})}
  const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
  const pad=n=>String(n).padStart(2,'0');
@@ -15916,18 +15922,28 @@ host.dataset.initialized='true';})();
  });
  find('.ss-prices').parentElement.classList.add('ss-prices-slot');
  const book=find('.ss-book'),normalHref='https://n1268189.yclients.ru/';
+ let renderedSet=-1;
  function renderPhotos(){
-  const group=photos[selected],n=group.length;
+  const group=photos[selected],n=group.length,changed=renderedSet!==selected;
   syncDots(n);
-  cards.forEach((card,i)=>{
-   const index=(photo+i)%n,img=card.querySelector('img');
-   if(img.getAttribute('src')!==group[index])img.src=group[index];
-   img.alt='Пример съёмки — '+sets[selected].short+', кадр '+(index+1);
-   card.dataset.photo=String(index);card.dataset.position=String(i);card.setAttribute('aria-label','Фотография '+(index+1));card.setAttribute('aria-pressed',String(i===0));card.tabIndex=i===0?-1:0;
-   img.style.removeProperty('object-fit');img.style.removeProperty('background');
-   if(sets[selected].season==='new-year'){img.style.setProperty('object-position',['50% 50%','50% 50%','50% 50%','28% 50%','54% 50%'][index]||'50% 50%','important')}else{img.style.removeProperty('object-position')}
+  if(changed)stack.classList.add('ss-no-motion');
+  cards.forEach((card,index)=>{
+   const img=card.querySelector('img'),position=index<n?(index-photo+n)%n:4;
+   if(changed&&index<n){
+    if(img.getAttribute('src')!==group[index])img.src=group[index];
+    img.alt='Пример съёмки — '+sets[selected].short+', кадр '+(index+1);
+    const crop=group[index].includes('etnika-ny-final-4.webp')?'28% 50%':group[index].includes('etnika-ny-final-5.webp')?'54% 50%':'50% 50%';
+    img.style.setProperty('object-position',crop,'important');
+   }
+   card.hidden=index>=n;
+   card.dataset.photo=String(index);card.dataset.position=String(position);
+   card.setAttribute('aria-label','Фотография '+(index+1));
+   card.setAttribute('aria-pressed',String(index===photo));
+   card.setAttribute('aria-hidden',String(position>=3||index>=n));
+   card.tabIndex=position>0&&position<3?0:-1;
   });
   dots.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===photo)));
+  if(changed){void stack.offsetWidth;stack.classList.remove('ss-no-motion');renderedSet=selected;}
  }
  function render(){
   const x=sets[selected];find('.ss-title').textContent=x.short;find('.ss-caption').textContent=x.caption;
