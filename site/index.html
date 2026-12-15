@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261208-mobile-drawer-v13">
+<meta name="etnika-build" content="20261215-prices-new-year-v1">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15819,19 +15819,19 @@ host.dataset.initialized='true';})();
   <div class="ss-copy">
    <div class="ss-controls"><h2 class="ss-section-title" id="etnika-special-sets-heading">Специальные сеты</h2><div class="ss-set-indicator" role="group" aria-label="Переключение специальных сетов"><span class="ss-count" aria-live="polite">01 / 03</span><div class="ss-arrows"><button type="button" class="ss-prev" aria-label="Предыдущий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="ss-next" aria-label="Следующий сет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div>
    <div class="ss-story">
-   <h3 class="ss-title">Party Day</h3>
-   <p class="ss-caption">Съёмка и праздник</p>
-   <ul class="ss-features"><li>Праздничное оформление и реквизит</li><li>Лаунж-зона для компании</li><li>Сюрприз и подарок</li><li>ИИ-ретушь 20 фотографий</li></ul>
+   <h3 class="ss-title">Новогодний сет</h3>
+   <p class="ss-caption">Праздничные автопортреты</p>
+   <ul class="ss-features"><li>Красный фон с новогодней ёлкой</li><li>Праздничная фотосъёмка</li></ul>
    </div>
-   <div class="ss-meta"><span class="ss-time">120 минут</span><span class="ss-people">до 8 человек</span></div>
-   <div class="ss-prices"><div class="ss-price"><span>Будни</span><strong class="ss-weekday">18 000 ₽</strong></div><div class="ss-price"><span>Выходные</span><strong class="ss-weekend">20 000 ₽</strong></div></div>
-   <a class="ss-book" href="https://n1268189.yclients.ru/">Выбрать этот сет <span aria-hidden="true">↗</span></a>
+   <div class="ss-meta"><span class="ss-time">Время: по запросу</span><span class="ss-people">до 4 человек</span></div>
+   <div class="ss-prices"><div class="ss-price"><span>Будни</span><strong class="ss-weekday">4 800 ₽</strong></div><div class="ss-price"><span>Выходные</span><strong class="ss-weekend">5 600 ₽</strong></div></div>
+   <a class="ss-book" href="#etnika-contacts-source">Уточнить условия <span aria-hidden="true">↗</span></a>
   </div>
   <div class="ss-gallery" role="group" aria-label="Фотографии выбранного сета">
    <div class="ss-stack" role="group" aria-label="Выберите фотографию">
-    <button class="ss-card" type="button" data-photo="0" data-position="0" aria-label="Фотография 1" aria-pressed="true"><img class="ss-print" src="assets/portfolio/goals-20261127/birthday.jpg" alt="Пример съёмки — Party Day, кадр 1" loading="lazy" decoding="async"></button>
-    <button class="ss-card" type="button" data-photo="1" data-position="1" aria-label="Фотография 2" aria-pressed="false"><img class="ss-print" src="assets/portfolio/guests-friends.jpg" alt="Пример съёмки — Party Day, кадр 2" loading="lazy" decoding="async"></button>
-    <button class="ss-card" type="button" data-photo="2" data-position="2" aria-label="Фотография 3" aria-pressed="false"><img class="ss-print" src="assets/curated/friends-together.jpg" alt="Пример съёмки — Party Day, кадр 3" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="0" data-position="0" aria-label="Фотография 1" aria-pressed="true"><img class="ss-print" src="assets/special-sets/new-year-01.webp" alt="Пример съёмки — Новогодний сет, кадр 1" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="1" data-position="1" aria-label="Фотография 2" aria-pressed="false"><img class="ss-print" src="assets/special-sets/new-year-02.webp" alt="Пример съёмки — Новогодний сет, кадр 2" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="2" data-position="2" aria-label="Фотография 3" aria-pressed="false"><img class="ss-print" src="assets/special-sets/new-year-03.webp" alt="Пример съёмки — Новогодний сет, кадр 3" loading="lazy" decoding="async"></button>
    </div>
    <div class="ss-photo-nav" role="group" aria-label="Выбор фотографии">
     <button class="ss-dot" type="button" data-photo="0" aria-label="Показать фотографию 1" aria-pressed="true"></button>
@@ -15846,7 +15846,7 @@ host.dataset.initialized='true';})();
  const section=document.getElementById('etnika-special-sets'),host=document.getElementById('etnika-tariff-host');
  if(!section||!host||!Array.isArray(host.etnikaSpecialSets))return;
  // Publication allowlist: append an approved set name here to launch it.
- const enabledSetNames=['Party Day','Portfolio'];
+ const enabledSetNames=['Portfolio','Party Day'];
  const allSets=host.etnikaSpecialSets;
  const activeIndices=enabledSetNames.map(name=>allSets.findIndex(set=>set.short===name)).filter(i=>i>=0);
  const sets=activeIndices.map(i=>allSets[i]);
@@ -15865,7 +15865,7 @@ host.dataset.initialized='true';})();
  let selected=0,photo=0;
  const newYearSet={"short":"Новогодний сет","caption":"Праздничные автопортреты","highlights":["Красный фон с новогодней ёлкой","Праздничная фотосъёмка"],"mins":null,"people":"до 4 человек","weekday":4800,"weekend":5600,"season":"new-year"};
  const seasonalPhotos=Array.isArray(window.etnikaNewYearPhotos)&&window.etnikaNewYearPhotos.length===3?window.etnikaNewYearPhotos:["assets/special-sets/new-year-01.webp","assets/special-sets/new-year-02.webp","assets/special-sets/new-year-03.webp"];
- sets.push(newYearSet);photos.push(seasonalPhotos);
+ sets.unshift(newYearSet);photos.unshift(seasonalPhotos);
  const find=x=>section.querySelector(x),cards=Array.from(section.querySelectorAll('.ss-card')),dots=Array.from(section.querySelectorAll('.ss-dot'));
  const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
  const pad=n=>String(n).padStart(2,'0');
@@ -15900,7 +15900,7 @@ host.dataset.initialized='true';})();
   }
  });
  find('.ss-prices').parentElement.classList.add('ss-prices-slot');
- const book=find('.ss-book'),normalHref=book.getAttribute('href');
+ const book=find('.ss-book'),normalHref='https://n1268189.yclients.ru/';
  function renderPhotos(){
   const group=photos[selected];
   cards.forEach((card,i)=>{const img=card.querySelector('img');if(img.getAttribute('src')!==group[i])img.src=group[i];img.alt='Пример съёмки — '+sets[selected].short+', кадр '+(i+1);card.dataset.position=String((i-photo+group.length)%group.length);card.setAttribute('aria-pressed',String(i===photo));card.tabIndex=i===photo?-1:0});
