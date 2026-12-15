@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261215-new-year-five-v4">
+<meta name="etnika-build" content="20261215-new-year-crop-v5">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15924,7 +15924,8 @@ host.dataset.initialized='true';})();
    if(img.getAttribute('src')!==group[index])img.src=group[index];
    img.alt='Пример съёмки — '+sets[selected].short+', кадр '+(index+1);
    card.dataset.photo=String(index);card.dataset.position=String(i);card.setAttribute('aria-label','Фотография '+(index+1));card.setAttribute('aria-pressed',String(i===0));card.tabIndex=i===0?-1:0;
-   if(sets[selected].season==='new-year'&&index>=3){img.style.setProperty('object-fit','contain','important');img.style.background='#f5f3f2'}else{img.style.removeProperty('object-fit');img.style.removeProperty('background')}
+   img.style.removeProperty('object-fit');img.style.removeProperty('background');
+   if(sets[selected].season==='new-year'){img.style.setProperty('object-position',['50% 50%','50% 50%','50% 50%','28% 50%','54% 50%'][index]||'50% 50%','important')}else{img.style.removeProperty('object-position')}
   });
   dots.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===photo)));
  }
