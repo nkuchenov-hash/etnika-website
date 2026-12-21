@@ -54,10 +54,11 @@ with sync_playwright() as pw:
         assert host.locator("#base-panel").is_visible()
         assert not host.locator(".format-switch").is_visible(), "Thematic sets must not be offered"
         assert not host.locator("#set-panel").is_visible()
-        assert host.locator("[data-bg]:visible").count() == 4
-        if width<=700:
-            boxes=host.locator("[data-bg]:visible").evaluate_all("a=>a.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})")
-            assert len({round(b["y"]) for b in boxes})==1 and all(b["w"]>=65 and b["h"]>=44 for b in boxes),boxes
+        assert host.locator("[data-bg]:visible").count() == 5
+        if width <= 760:
+            boxes = host.locator("[data-bg]:visible").evaluate_all("a=>a.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})")
+            rows = [sum(round(b["y"]) == y for b in boxes) for y in sorted({round(b["y"]) for b in boxes})]
+            assert rows == [2, 2, 1] and all(b["w"] >= 65 and b["h"] >= 44 for b in boxes), boxes
         assert host.locator("[data-min]:visible").count() == 3
         assert host.locator("[data-day]:visible").count() == 2
         assert number(host.locator("#total").inner_text()) == 4000, "Default: white, weekday, 45 min"
@@ -87,8 +88,8 @@ with sync_playwright() as pw:
                         orderPadding:parseFloat(css('#base-panel .booking .order').paddingTop),
                         headingGap:parseFloat(css('#base-panel .scene h2').marginBottom)};
             }""")
-            assert .79 <= geometry['galleryHeight']/geometry['galleryWidth'] <= 1.01, geometry
-            assert all(.75<=ratio<=1.05 for ratio in geometry['ratios']), geometry
+            assert .63 <= geometry['galleryHeight']/geometry['galleryWidth'] <= .81, geometry
+            assert all(.90 <= ratio <= 1.50 for ratio in geometry['ratios']), geometry
             assert max(geometry['heights'])-min(geometry['heights'])<=2, geometry
             assert geometry['columns']=='2' and geometry['listFont']>=18, geometry
             assert geometry['recommendationPadding']>=16 and geometry['orderPadding']>=32 and geometry['headingGap']>=38, geometry
@@ -113,6 +114,22 @@ with sync_playwright() as pw:
                     assert not host.locator('#set-panel').is_visible()
                     assert host.locator('#book').get_attribute('href') == BOOKING
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), "Page overflows viewport"
+        host.locator('[data-bg="Голубой"]').click()
+        assert host.locator('[data-bg][aria-pressed="true"]').count() == 1
+        assert host.locator('#selected-bg').inner_text().endswith('голубой фон')
+        assert host.locator('#total').inner_text() == 'По запросу'
+        assert host.locator('#book').get_attribute('href') == '#etnika-contacts-source'
+        host.locator('[data-bg="Белый"]').click()
+        assert host.locator('#book').get_attribute('href') == BOOKING
+        sets = page.locator('#etnika-special-sets')
+        assert sets.locator('.ss-dot:visible').count() == 9
+        for index in range(9):
+            sets.locator('.ss-dot').nth(index).click(timeout=10000)
+            active_photo = sets.locator('.ss-card[aria-pressed="true"] img')
+            assert active_photo.get_attribute('src').endswith(f'new-year-20261221-{index + 1:02}.webp')
+            assert active_photo.evaluate('img=>img.decode().then(()=>img.naturalWidth>0)')
+        sets.locator('.ss-dot').first.click()
+        section.scroll_into_view_if_needed()
         if width>1000:
             verify_photo_alignment()
         page.screenshot(path=str(OUT/f"etnika-live-prices-{width}x{height}.png"))
