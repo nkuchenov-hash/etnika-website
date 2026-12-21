@@ -122,11 +122,13 @@ with sync_playwright() as pw:
         host.locator('[data-bg="Белый"]').click()
         assert host.locator('#book').get_attribute('href') == BOOKING
         sets = page.locator('#etnika-special-sets')
-        assert sets.locator('.ss-dot:visible').count() == 9
-        for index in range(9):
+        expected_photos = (2, 3, 4, 5, 6, 7, 9)
+        assert sets.locator('.ss-dot:visible').count() == len(expected_photos)
+        assert not sets.locator('img[src$="new-year-20261221-01.webp"], img[src$="new-year-20261221-08.webp"]').count()
+        for index, asset in enumerate(expected_photos):
             sets.locator('.ss-dot').nth(index).click(timeout=10000)
             active_photo = sets.locator('.ss-card[aria-pressed="true"] img')
-            assert active_photo.get_attribute('src').endswith(f'new-year-20261221-{index + 1:02}.webp')
+            assert active_photo.get_attribute('src').endswith(f'new-year-20261221-{asset:02}.webp')
             assert active_photo.evaluate('img=>img.decode().then(()=>img.naturalWidth>0)')
             assert active_photo.evaluate('img=>getComputedStyle(img).objectFit') == 'cover'
             assert active_photo.evaluate('img=>Math.abs(img.clientWidth / img.clientHeight - 0.8) < 0.015')

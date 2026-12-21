@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="etnika-build" content="20261221-new-year-compact-crop">
+<meta name="etnika-build" content="20261221-new-year-selected-seven">
 <script id="etnika-first-screen-guard-20261111">
 /* Prevent browser scroll restoration from opening a plain homepage URL on a lower section.
    Explicit section deep links remain usable. */
@@ -15795,11 +15795,11 @@ host.dataset.initialized='true';})();
 #etnika-special-sets .ss-controls button:hover{border-color:var(--red);background:var(--red);color:white}
 #etnika-special-sets :is(button,a):focus-visible{outline:2px solid var(--red);outline-offset:4px}
 #etnika-special-sets .ss-photo-nav{display:flex;align-items:center;justify-content:center;gap:0}
-#etnika-special-sets .ss-photo-nav[data-count="9"]{flex-wrap:wrap}
+#etnika-special-sets .ss-photo-nav[data-count="7"]{flex-wrap:wrap}
 /* New Year prints share one compact, consistently cropped format. */
 #etnika-special-sets .ss-stack[data-format="new-year"]{--ss-stack-h:min(clamp(300px,58svh,690px),79cqw);--ss-card-w:calc(var(--ss-stack-h)*.768)}
 #etnika-special-sets .ss-stack[data-format="new-year"] .ss-print{object-position:var(--ss-crop,50% 50%)}
-@media(max-width:760px){#etnika-special-sets .ss-photo-nav[data-count="9"]{max-width:220px;justify-self:center}}
+@media(max-width:365px){#etnika-special-sets .ss-photo-nav[data-count="7"]{max-width:176px;justify-self:center}}
 #etnika-special-sets .ss-dot{width:44px;height:44px;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer}
 #etnika-special-sets .ss-dot::before{content:'';display:block;width:7px;height:7px;border-radius:50%;background:#c2bdb6;transition:background .2s,transform .2s}
 #etnika-special-sets .ss-dot[aria-pressed="true"]::before{background:var(--red);transform:scale(1.25)}
@@ -15865,9 +15865,9 @@ host.dataset.initialized='true';})();
   </div>
   <div class="ss-gallery" role="group" aria-label="Фотографии выбранного сета">
    <div class="ss-stack" data-format="new-year" role="group" aria-label="Выберите фотографию">
-    <button class="ss-card" type="button" data-photo="0" data-position="0" aria-label="Фотография 1" aria-pressed="true"><img class="ss-print" src="assets/special-sets/new-year-20261221-01.webp" alt="Пример съёмки — Новогодний сет, кадр 1" loading="lazy" decoding="async"></button>
-    <button class="ss-card" type="button" data-photo="1" data-position="1" aria-label="Фотография 2" aria-pressed="false"><img class="ss-print" src="assets/special-sets/new-year-20261221-02.webp" alt="Пример съёмки — Новогодний сет, кадр 2" loading="lazy" decoding="async"></button>
-    <button class="ss-card" type="button" data-photo="2" data-position="2" aria-label="Фотография 3" aria-pressed="false"><img class="ss-print" src="assets/special-sets/new-year-20261221-03.webp" alt="Пример съёмки — Новогодний сет, кадр 3" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="0" data-position="0" aria-label="Фотография 1" aria-pressed="true"><img class="ss-print" src="assets/special-sets/new-year-20261221-02.webp" alt="Пример съёмки — Новогодний сет, кадр 1" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="1" data-position="1" aria-label="Фотография 2" aria-pressed="false"><img class="ss-print" src="assets/special-sets/new-year-20261221-03.webp" alt="Пример съёмки — Новогодний сет, кадр 2" loading="lazy" decoding="async"></button>
+    <button class="ss-card" type="button" data-photo="2" data-position="2" aria-label="Фотография 3" aria-pressed="false"><img class="ss-print" src="assets/special-sets/new-year-20261221-04.webp" alt="Пример съёмки — Новогодний сет, кадр 3" loading="lazy" decoding="async"></button>
    </div>
    <div class="ss-photo-nav" role="group" aria-label="Выбор фотографии">
     <button class="ss-dot" type="button" data-photo="0" aria-label="Показать фотографию 1" aria-pressed="true"></button>
@@ -15900,9 +15900,9 @@ host.dataset.initialized='true';})();
  const photos=activeIndices.map(i=>allPhotos[i]);
  let selected=0,photo=0;
  const newYearSet={"short":"Новогодний сет","caption":"Праздничные автопортреты","highlights":["Новогодняя ёлка и праздничный реквизит","Праздничная фотосъёмка"],"mins":null,"people":"до 4 человек","weekday":4800,"weekend":5600,"season":"new-year"};
- const seasonalPhotos=Array.from({length:9},(_,i)=>`assets/special-sets/new-year-20261221-${String(i+1).padStart(2,'0')}.webp`);
+ const seasonalPhotos=[2,3,4,5,6,7,9].map(n=>`assets/special-sets/new-year-20261221-${String(n).padStart(2,'0')}.webp`);
  // Focus points in the existing originals, ordered to match the gallery.
- const seasonalCrops=['41% 50%','52% 50%','46% 50%','50% 67%','34% 50%','50% 67%','54% 50%','45% 50%','50% 62%'];
+ const seasonalCrops=['52% 50%','46% 50%','50% 67%','34% 50%','50% 67%','54% 50%','50% 62%'];
  sets.unshift(newYearSet);photos.unshift(seasonalPhotos);
  const find=x=>section.querySelector(x),cards=Array.from(section.querySelectorAll('.ss-card')),dots=Array.from(section.querySelectorAll('.ss-dot'));
  const nav=find('.ss-photo-nav'),stack=find('.ss-stack');
