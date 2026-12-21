@@ -128,6 +128,8 @@ with sync_playwright() as pw:
             active_photo = sets.locator('.ss-card[aria-pressed="true"] img')
             assert active_photo.get_attribute('src').endswith(f'new-year-20261221-{index + 1:02}.webp')
             assert active_photo.evaluate('img=>img.decode().then(()=>img.naturalWidth>0)')
+            assert active_photo.evaluate('img=>getComputedStyle(img).objectFit') == 'cover'
+            assert active_photo.evaluate('img=>Math.abs(img.clientWidth / img.clientHeight - 0.8) < 0.015')
         sets.locator('.ss-dot').first.click()
         section.scroll_into_view_if_needed()
         if width>1000:
